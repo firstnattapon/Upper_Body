@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -72,8 +73,8 @@ div[data-testid="stTabs"] button[data-baseweb="tab"] {
   background: #141a22;
   border: 1px solid rgba(255,255,255,0.09);
   border-radius: 15px;
-  padding: 15px 17px 10px 17px;
-  margin-bottom: 10px;
+  padding: 15px 17px 12px 17px;
+  margin-bottom: 8px;
 }
 .ex-card.done {
   border-color: rgba(52,211,153,0.45);
@@ -90,9 +91,20 @@ div[data-testid="stTabs"] button[data-baseweb="tab"] {
   padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
   background: #1b232e; color: #d3dfec; border: 1px solid rgba(255,255,255,0.09);
 }
+.badge-rec {
+  padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  background: rgba(52,211,153,0.14); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.36);
+}
 .badge-up {
   padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
   background: rgba(245,166,35,0.18); color: #ffda8a; border: 1px solid rgba(245,166,35,0.42);
+}
+.ex-eq-tip {
+  font-size: 12.2px; color: #a7b8ca; margin-top: 7px; line-height: 1.48;
+}
+.ex-eq-tip b { color: #ffca6b; }
+.ex-eq-warn {
+  font-size: 12px; color: #fca5a5; margin-top: 4px; line-height: 1.4;
 }
 .ex-cue { font-size: 12.5px; color: #a7b8ca; margin: 7px 0 6px 0; line-height: 1.5; }
 .ex-last { font-size: 12.5px; color: #93a4b8; margin-bottom: 4px; }
@@ -101,8 +113,38 @@ div[data-testid="stTabs"] button[data-baseweb="tab"] {
   background: #1b232e; border: 1px solid rgba(255,255,255,0.12);
   border-radius: 10px; padding: 6px 8px; text-align: center;
   font-size: 15px; font-weight: 800; color: #ffffff;
+  min-height: 38px; display: flex; align-items: center; justify-content: center;
 }
 .stp-box small { font-size: 12px; font-weight: 500; color: #93a4b8; margin-left: 3px; }
+div[data-testid="stTextInput"] > div > div {
+  background: #1b232e !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  border-radius: 10px !important;
+}
+div[data-testid="stTextInput"] input {
+  background: transparent !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  padding: 6px 8px !important;
+  height: 36px !important;
+}
+div[data-testid="stTextInput"] > div > div:focus-within {
+  border-color: rgba(245,166,35,0.68) !important;
+  box-shadow: 0 0 0 1px rgba(245,166,35,0.38) !important;
+}
+div[data-testid="stRadio"] > div[role="radiogroup"] {
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+div[data-testid="stRadio"] label[data-baseweb="radio"] {
+  background: #141a22;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 9px;
+  padding: 4px 12px 4px 8px !important;
+  margin-right: 0 !important;
+}
 .week-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .w-pill {
   padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 650;
@@ -146,8 +188,10 @@ GROUPS = {
                 "target": "อกกลาง (Mid Pecs)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 90 วิ",
                 "cue": "กางศอก ~45° ถนอมข้อไหล่ ลดช้าลงแนวนมแล้วดันขึ้น (ไม่มีม้านั่งราบใช้ Floor Press 0° แทนได้)",
+                "eq_rec": "ดัมเบล",
+                "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> — บีบเข้ากลางอกได้สุด วางมุมศอก 45° สบายข้อไหล่ และปลอดภัยกว่าตอนเล่นคนเดียว (บาร์เบลใส่น้ำหนักรวมได้หนักกว่าถ้ามีแร็คเซฟ)",
                 "def_w": 10.0,
-                "def_r": 10,
+                "def_r": "10-15",
                 "max_r": 15,
             },
             {
@@ -158,8 +202,10 @@ GROUPS = {
                 "target": "อกบน (ไม่ใช้ม้านั่ง)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 90 วิ",
                 "cue": "หงายฝ่ามือเข้าหาใบหน้า หุบศอกชิดลำตัว ~25° แตะพื้นแถวชายโครงล่างแล้วดันเฉียงขึ้นเหนือไหปลาร้า (ตึงข้อมือใช้ 135°–150°)",
+                "eq_rec": "ดัมเบล",
+                "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> — หมุนข้อมือ 135°–180° ไม่ฝืนข้อมือ และขึ้น-ลงบนพื้นคนเดียวปลอดภัย (บาร์เบลล็อกข้อมือตรงและต้องมีแร็คเซฟ)",
                 "def_w": 8.0,
-                "def_r": 10,
+                "def_r": "10-15",
                 "max_r": 15,
             },
             {
@@ -170,8 +216,10 @@ GROUPS = {
                 "target": "หลังแขน (ไตรเซ็ปส์หัวยาว)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 75 วิ",
                 "cue": "ประคองดัมเบลหลังหัว กางศอกพอดี ~30° พับลงลึกยืดหัวยาวเต็มพิกัดแล้วเหยียดขึ้นเกือบสุด",
+                "eq_rec": "ดัมเบล",
+                "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> — ยกข้ามหัวคนเดียวง่าย ไม่ตึงข้อมือ และยืดหัวยาวได้ลึก (บาร์เบลควรใช้คานโค้ง EZ-Bar คานตรงมักตึงข้อศอก/ข้อมือ)",
                 "def_w": 8.0,
-                "def_r": 10,
+                "def_r": "10-15",
                 "max_r": 15,
             },
         ],
@@ -192,8 +240,10 @@ GROUPS = {
                 "target": "ปีก (Lats)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 90 วิ",
                 "cue": "ดึงลงหาสะโพก ศอกเฉียดลำตัว → เน้นปีก (Lats) เต็มๆ เล่นท่านี้ก่อนตอนแรงและหลังล่างยังสด",
+                "eq_rec": "ดัมเบล",
+                "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> — ดึงศอกเฉียดข้างสะโพกได้ลึกไม่ติดหน้าท้อง โดนปีก (Lats) เต็มช่วง (บาร์เบลโหลดหนักรวมได้ดี แต่คานชนลำตัวก่อนดึงสุด)",
                 "def_w": 10.0,
-                "def_r": 10,
+                "def_r": "10-15",
                 "max_r": 15,
             },
             {
@@ -204,8 +254,10 @@ GROUPS = {
                 "target": "หลังบน + ไหล่หลัง",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 90 วิ",
                 "cue": "ต้นแขนตั้งฉากลำตัว (90°) ดึงเข้าอกบนบีบสะบักค้าง 1 วิ (ลดน้ำหนักจากมุม 0° ลง ~15–20% เพื่อคุมฟอร์ม)",
+                "eq_rec": "บาร์เบล",
+                "eq_tip": "💡 แนะนำ <b>บาร์เบล (จับกว้าง)</b> — คานช่วยล็อกแนวศอกกาง 90° ซ้าย-ขวาสมมาตร บีบหลังบน+ไหล่หลังชัด (ดัมเบลเหมาะถ้าตึงข้อไหล่และอยากหมุนข้อมืออิสระ)",
                 "def_w": 8.0,
-                "def_r": 10,
+                "def_r": "10-15",
                 "max_r": 15,
             },
             {
@@ -216,8 +268,10 @@ GROUPS = {
                 "target": "หน้าแขน (Biceps)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 75 วิ",
                 "cue": "หงายฝ่ามือสุดตลอดท่า ล็อกต้นแขนนิ่งข้างลำตัว คุมจังหวะลงช้าผ่านมุมศอก 90° (แรงบิดสูงสุด 100%)",
+                "eq_rec": "ดัมเบล",
+                "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> — บิดหงายฝ่ามือสุด 180° ตามสรีระ ไม่ฝืนข้อมือและคุมซ้าย-ขวาเท่ากัน (บาร์เบลโหลดหนักรวมได้ดี เหมาะกับคานโค้ง EZ-Bar)",
                 "def_w": 8.0,
-                "def_r": 10,
+                "def_r": "10-15",
                 "max_r": 15,
             },
         ],
@@ -238,8 +292,10 @@ GROUPS = {
                 "target": "ไหล่หน้า + ไหล่รวม",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 90 วิ",
                 "cue": "วางศอกเฉียงมาข้างหน้า ~30° (ระนาบสะบัก 60°) สบายข้อไหล่กว่ากางแบน 90° คุม RIR 1–2 เก็บแรงให้วันอกพรุ่งนี้",
+                "eq_rec": "ดัมเบล",
+                "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> — วางศอกระนาบสะบัก 60° ถนอมข้อไหล่และไม่ต้องหลบคาง (บาร์เบล OHP เหมาะเมื่ออยากฝึกแกนกลางและโหลดหนักเพิ่ม)",
                 "def_w": 8.0,
-                "def_r": 10,
+                "def_r": "10-15",
                 "max_r": 15,
             },
             {
@@ -250,8 +306,11 @@ GROUPS = {
                 "target": "ไหล่ข้าง (Side Delt)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 75 วิ",
                 "cue": "เหวี่ยงแขนเฉียงไปด้านหน้า ~30° ยกถึงระดับไหล่ นำด้วยข้อศอก (ไม่ยักบ่า) สร้างความกว้างช่วงไหล่เต็มๆ",
+                "eq_rec": "ดัมเบล",
+                "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> (ดีที่สุด) — กางแขนแยกซ้าย-ขวาโดนไหล่ข้างตรงจุด บาร์เบลกางข้างไม่ได้ (หากมีแค่บาร์เบลให้เปลี่ยนเป็น Wide Upright Row)",
+                "eq_warn_bb": "⚠️ ท่า Lateral Raise กางแขนด้วยบาร์เบลไม่ได้ — แนะนำใช้ดัมเบล หรือเปลี่ยนเป็น Wide-Grip Upright Row แทนครับ",
                 "def_w": 5.0,
-                "def_r": 10,
+                "def_r": "10-15",
                 "max_r": 15,
             },
             {
@@ -262,8 +321,10 @@ GROUPS = {
                 "target": "Trapezius บน (สะพานคอ)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 75 วิ",
                 "cue": "แขนเหยียดตรง ยักบ่าขึ้นตรงๆ หาใบหู ค้างจุดบน 1 วิ ห้ามหมุนไหล่เป็นวงกลม",
+                "eq_rec": "บาร์เบล",
+                "eq_tip": "💡 แนะนำ <b>บาร์เบล</b> — ใส่น้ำหนักหนักๆ ปั้นสะพานคอได้เต็มที่ (โน้มตัว ~10° กันคานครูดขา) · ส่วน <b>ดัมเบล</b> ยักแนวดิ่งข้างลำตัวได้ลื่นไม่ติดต้นขา",
                 "def_w": 12.5,
-                "def_r": 10,
+                "def_r": "10-15",
                 "max_r": 15,
             },
         ],
@@ -431,6 +492,43 @@ def format_weight(w: float) -> str:
     return f"{int(w)}" if float(w).is_integer() else f"{w:g}"
 
 
+def clean_reps_storage(val: object) -> str:
+    s = str(val or "").strip()
+    s = re.sub(r"\s*(ครั้ง|ที)\s*$", "", s).strip()
+    return s if s and s != "0" else "10-15"
+
+
+def format_reps_input(val: object) -> str:
+    return f"{clean_reps_storage(val)} ครั้ง"
+
+
+def step_reps_text(val: object, delta: int) -> str:
+    core = clean_reps_storage(val)
+    nums = [int(x) for x in re.findall(r"\d+", core)]
+    if not nums:
+        target = 10 if delta < 0 else 15
+    elif len(nums) >= 2:
+        # From a range like "10-15": minus -> low bound (10), plus -> high bound (15)
+        target = nums[0] if delta < 0 else nums[-1]
+    else:
+        target = max(1, min(50, nums[0] + delta))
+    return f"{target} ครั้ง"
+
+
+def reps_hit_ceiling(val: object, max_r: int) -> bool:
+    nums = [int(x) for x in re.findall(r"\d+", str(val or ""))]
+    return bool(nums) and min(nums) >= max_r
+
+
+def _step_weight_cb(w_key: str, delta: int) -> None:
+    cur_w = float(st.session_state.get(w_key, 10.0))
+    st.session_state[w_key] = step_weight(cur_w, delta)
+
+
+def _step_reps_cb(r_key: str, delta: int) -> None:
+    st.session_state[r_key] = step_reps_text(st.session_state.get(r_key, "10-15 ครั้ง"), delta)
+
+
 def get_today_th() -> dict:
     now = dt.datetime.now(TZ_TH)
     dow = now.weekday()  # 0=Mon .. 6=Sun
@@ -521,42 +619,55 @@ with tab_today:
                     fetch_sheet_rows.clear()
                     st.rerun()
 
-        # Render 3 Clean Zero-Typing Automatic Exercise Cards
+        # Render 3 Clean Automatic Exercise Cards (Editable 10-15 reps + BB/DB Selector)
         for idx, it in enumerate(grp["items"], start=1):
             ex_id = it["id"]
             last = find_last_log(logs, ex_id)
             t_log = find_today_log(logs, ex_id, today["iso"])
             w_key = f"w_{ex_id}"
             r_key = f"r_{ex_id}"
+            eq_key = f"eq_{ex_id}"
             s_key = f"sets_{today['iso']}_{ex_id}"
 
             if w_key not in st.session_state:
                 st.session_state[w_key] = float(last["weight_kg"]) if last and last.get("weight_kg") else float(it["def_w"])
             if r_key not in st.session_state:
-                st.session_state[r_key] = int(last["reps"]) if last and last.get("reps") else int(it["def_r"])
+                last_reps = last.get("reps") if last else ""
+                st.session_state[r_key] = format_reps_input(last_reps if str(last_reps or "").strip() not in ("", "0") else it["def_r"])
+            if eq_key not in st.session_state:
+                last_eq = str(last.get("equipment", "")).strip() if last else ""
+                st.session_state[eq_key] = last_eq if last_eq in ("ดัมเบล", "บาร์เบล") else it["eq_rec"]
             if s_key not in st.session_state:
                 st.session_state[s_key] = [bool(t_log), bool(t_log), bool(t_log)]
 
             cur_w = float(st.session_state[w_key])
-            cur_r = int(st.session_state[r_key])
+            cur_eq = str(st.session_state[eq_key])
             sets_done = st.session_state[s_key]
 
             up_badge = ""
-            if last and str(last.get("date", ""))[:10] != today["iso"] and int(last.get("reps", 0)) >= it["max_r"]:
+            if last and str(last.get("date", ""))[:10] != today["iso"] and reps_hit_ceiling(last.get("reps", ""), it["max_r"]):
                 up_badge = '<span class="badge-up">🔥 +1 ขั้น</span>'
 
             if t_log:
+                t_eq = f' · {t_log["equipment"]}' if str(t_log.get("equipment", "")).strip() else ""
                 last_html = (
                     f'<div class="ex-last ok">✓ บันทึกแล้ว: {format_weight(float(t_log["weight_kg"]))} กก. × '
-                    f'{int(t_log["reps"])}</div>'
+                    f'{clean_reps_storage(t_log.get("reps"))}{t_eq}</div>'
                 )
             elif last:
+                l_eq = f' · {last["equipment"]}' if str(last.get("equipment", "")).strip() else ""
                 last_html = (
                     f'<div class="ex-last">ล่าสุด ({str(last.get("date", ""))[:10]}): '
-                    f'<b>{format_weight(float(last["weight_kg"]))} กก. × {int(last["reps"])}</b></div>'
+                    f'<b>{format_weight(float(last["weight_kg"]))} กก. × {clean_reps_storage(last.get("reps"))}{l_eq}</b></div>'
                 )
             else:
                 last_html = f'<div class="ex-last">{it["rx"]}</div>'
+
+            warn_html = (
+                f'<div class="ex-eq-warn">{it["eq_warn_bb"]}</div>'
+                if cur_eq == "บาร์เบล" and it.get("eq_warn_bb")
+                else ""
+            )
 
             st.markdown(
                 f"""
@@ -568,35 +679,47 @@ with tab_today:
                   <div class="ex-badges">
                     <span class="badge-ang">{it["angle_lbl"]}</span>
                     <span class="badge-tgt">{it["target"]}</span>
+                    <span class="badge-rec">★ แนะนำ: {it["eq_rec"]}</span>
                     {up_badge}
                   </div>
+                  <div class="ex-eq-tip">{it["eq_tip"]}</div>
+                  {warn_html}
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
 
-            # Row 1: Zero-Typing Weight & Reps Stepper Buttons
-            col_wm, col_wv, col_wp, col_sp, col_rm, col_rv, col_rp = st.columns([0.65, 1.35, 0.65, 0.25, 0.65, 1.35, 0.65])
+            # Row 0: Dumbbell / Barbell Equipment Selector
+            cur_eq = st.radio(
+                f"อุปกรณ์ {it['name']}",
+                options=["ดัมเบล", "บาร์เบล"],
+                format_func=lambda x, rec=it["eq_rec"]: f"{x} ★ แนะนำ" if x == rec else x,
+                horizontal=True,
+                key=eq_key,
+                label_visibility="collapsed",
+            )
+
+            # Row 1: Weight Stepper & Editable 10-15 Reps Input + Stepper
+            col_wm, col_wv, col_wp, col_sp, col_rm, col_rv, col_rp = st.columns([0.6, 1.35, 0.6, 0.2, 0.6, 1.55, 0.6])
             with col_wm:
-                if st.button("−", key=f"wm_{ex_id}", use_container_width=True):
-                    st.session_state[w_key] = step_weight(cur_w, -1)
-                    st.rerun()
+                st.button("−", key=f"wm_{ex_id}", use_container_width=True, on_click=_step_weight_cb, args=(w_key, -1))
             with col_wv:
                 st.markdown(f'<div class="stp-box">{format_weight(cur_w)}<small>กก.</small></div>', unsafe_allow_html=True)
             with col_wp:
-                if st.button("＋", key=f"wp_{ex_id}", use_container_width=True):
-                    st.session_state[w_key] = step_weight(cur_w, 1)
-                    st.rerun()
+                st.button("＋", key=f"wp_{ex_id}", use_container_width=True, on_click=_step_weight_cb, args=(w_key, 1))
             with col_rm:
-                if st.button("−", key=f"rm_{ex_id}", use_container_width=True):
-                    st.session_state[r_key] = max(4, cur_r - 1)
-                    st.rerun()
+                st.button("−", key=f"rm_{ex_id}", use_container_width=True, on_click=_step_reps_cb, args=(r_key, -1))
             with col_rv:
-                st.markdown(f'<div class="stp-box">{cur_r}<small>ครั้ง</small></div>', unsafe_allow_html=True)
+                cur_r_raw = st.text_input(
+                    f"จำนวนครั้ง {it['name']}",
+                    key=r_key,
+                    label_visibility="collapsed",
+                    placeholder="10-15 ครั้ง",
+                )
             with col_rp:
-                if st.button("＋", key=f"rp_{ex_id}", use_container_width=True):
-                    st.session_state[r_key] = min(25, cur_r + 1)
-                    st.rerun()
+                st.button("＋", key=f"rp_{ex_id}", use_container_width=True, on_click=_step_reps_cb, args=(r_key, 1))
+
+            cur_r_clean = clean_reps_storage(cur_r_raw)
 
             # Row 2: Automatic 3-Set Buttons (Set 3 Auto-Saves!) + 1-Tap Instant Log
             c_s1, c_s2, c_s3, c_go = st.columns([1, 1, 1, 1.55])
@@ -628,17 +751,24 @@ with tab_today:
                     "group": grp["code"],
                     "exercise_id": ex_id,
                     "exercise": it["name"],
+                    "equipment": cur_eq,
                     "angle": it["angle"],
                     "weight_kg": cur_w,
-                    "reps": cur_r,
+                    "reps": cur_r_clean,
                     "sets": 3,
                     "source": "streamlit-auto",
                 }
                 ok, status = save_workout_entry(sheet_url, sheet_key, entry)
                 if ok and status == "synced":
-                    st.toast(f"☁️ บันทึกเข้า Google Sheets แล้ว: {it['name']} ({format_weight(cur_w)} กก. × {cur_r})", icon="✅")
+                    st.toast(
+                        f"☁️ บันทึกเข้า Google Sheets แล้ว: {it['name']} ({cur_eq} {format_weight(cur_w)} กก. × {cur_r_clean} ครั้ง)",
+                        icon="✅",
+                    )
                 elif ok:
-                    st.toast(f"💾 บันทึกแล้ว: {it['name']} ({format_weight(cur_w)} กก. × {cur_r})", icon="✅")
+                    st.toast(
+                        f"💾 บันทึกแล้ว: {it['name']} ({cur_eq} {format_weight(cur_w)} กก. × {cur_r_clean} ครั้ง)",
+                        icon="✅",
+                    )
                 else:
                     st.error(f"ซิงก์เข้า Google Sheets ไม่สำเร็จ ({status}) แต่เก็บไว้ในหน้าจอนี้แล้ว")
                 st.rerun()
@@ -715,14 +845,15 @@ with tab_stats:
             st.rerun()
 
     if not logs:
-        st.info("ยังไม่มีข้อมูลการฝึก — กลับไปที่แท็บ **วันนี้เล่นอะไร** แล้วกดปุ่มเซต 1-2-3 หรือ **⚡ บันทึกครบ 3 เซต** ได้เลยครับ")
+        st.info("ยังไม่มีข้อมูลการฝึก — กลับไปที่แท็บ **วันนี้เล่นอะไร** แล้วกดปุ่มเซต 1-2-3 หรือ **⚡ จบ 3 เซต** ได้เลยครับ")
     else:
         df = pd.DataFrame(logs)
-        for col in ["date", "group", "exercise", "angle", "weight_kg", "reps", "sets"]:
+        for col in ["date", "group", "exercise", "equipment", "angle", "weight_kg", "reps", "sets"]:
             if col not in df.columns:
                 df[col] = ""
+        df["equipment"] = df["equipment"].fillna("").astype(str).str.strip()
         df["weight_kg"] = pd.to_numeric(df["weight_kg"], errors="coerce").fillna(0.0)
-        df["reps"] = pd.to_numeric(df["reps"], errors="coerce").fillna(0).astype(int)
+        df["reps"] = df["reps"].fillna("").astype(str).str.strip()
         df["sets"] = pd.to_numeric(df["sets"], errors="coerce").fillna(3).astype(int)
         df = df.sort_values("date")
 
@@ -742,13 +873,14 @@ with tab_stats:
             if len(sub) >= 1:
                 st.line_chart(sub.set_index("date")["weight_kg"], height=260)
 
-        show_cols = ["date", "group", "exercise", "angle", "weight_kg", "reps", "sets"]
+        show_cols = ["date", "group", "exercise", "equipment", "angle", "weight_kg", "reps", "sets"]
         st.dataframe(
             df[show_cols].iloc[::-1].rename(
                 columns={
                     "date": "วันที่",
                     "group": "กลุ่ม",
                     "exercise": "ท่าฝึก",
+                    "equipment": "อุปกรณ์",
                     "angle": "มุม",
                     "weight_kg": "น้ำหนัก (กก.)",
                     "reps": "ครั้ง",

@@ -622,6 +622,33 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
   display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;
   background:var(--accent-soft);color:#ffca6b;border:1px solid rgba(245,166,35,.32);
 }
+.p-rec{
+  padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;
+  background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.34);
+}
+.eq-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.eq-chk{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;
+  font-size:12px;font-weight:700;color:#b8c7d8;background:var(--surface);
+  border:1px solid var(--border-strong);transition:all .14s ease;cursor:pointer;
+}
+.eq-chk:hover{border-color:rgba(245,166,35,.55);color:#fff}
+.eq-chk[aria-checked=true]{
+  background:rgba(245,166,35,.15);border-color:rgba(245,166,35,.55);color:#ffda8a;
+}
+.eq-chk .eq-box{
+  width:14px;height:14px;border-radius:4px;display:grid;place-items:center;
+  border:1.5px solid rgba(255,255,255,.32);font-size:10px;line-height:1;
+}
+.eq-chk[aria-checked=true] .eq-box{
+  background:var(--accent);border-color:var(--accent);color:#0c1015;font-weight:900;
+}
+.eq-chk small{
+  font-size:10.5px;font-weight:700;color:#6ee7b7;margin-left:1px;
+}
+.eq-tip{font-size:11.8px;color:#9eb0c4;line-height:1.45;margin-top:6px}
+.eq-tip b{color:#ffca6b}
+.eq-warn{font-size:11.6px;color:#fca5a5;line-height:1.4;margin-top:4px}
 .p-steppers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .stp{
   display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;
@@ -635,6 +662,16 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
 .stp button:active{background:rgba(245,166,35,.26)}
 .stp-val{text-align:center;font-size:12px;color:var(--muted);white-space:nowrap;padding:0 4px}
 .stp-val b{font-size:14.5px;color:#fff;font-variant-numeric:tabular-nums}
+.stp-inp-wrap{
+  display:flex;align-items:center;justify-content:center;gap:3px;padding:0 4px;min-width:0;
+}
+.stp-inp{
+  width:56px;min-width:38px;max-width:74px;background:transparent;border:none;outline:none;
+  color:#fff;font-size:14px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;
+  border-bottom:1px dashed rgba(255,255,255,.22);padding:2px 0;font-family:inherit;
+}
+.stp-inp:focus{border-bottom-color:var(--accent);color:#ffda8a}
+.stp-inp-wrap span{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .p-sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .set-btn{
   padding:8px 4px;border-radius:9px;font-size:12px;font-weight:700;text-align:center;
@@ -1766,27 +1803,33 @@ const WORKOUT_PLAN={
       meta:'3 ท่า × 3 เซต = 9 เซต · ~27–29 นาที',
       items:[
         {
-          id:'d1_bench',cat:'chest',ex:'bench',deg:45,defW:10,defR:10,maxR:15,restSec:90,
+          id:'d1_bench',cat:'chest',ex:'bench',deg:45,defW:10,defR:'10-15',maxR:15,restSec:90,
           name:'Dumbbell Bench Press',
           angle:'มุมศอก 45°',
           target:'อกกลาง (Mid Pecs)',
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 90 วิ',eq:'ดัมเบล',
+          eqRec:'ดัมเบล',
+          eqTip:'💡 แนะนำ <b>ดัมเบล</b> — บีบเข้ากลางอกได้สุด วางมุมศอก 45° สบายข้อไหล่ และปลอดภัยกว่าตอนเล่นคนเดียว (บาร์เบลใส่น้ำหนักรวมได้หนักกว่าถ้ามีแร็คเซฟ)',
           cue:'กางศอก ~45° ถนอมข้อไหล่ ลดช้าลงแนวนมแล้วดันขึ้น (ไม่มีม้านั่งราบใช้ Floor Press 0° คว่ำมือ · ศอก 45° แทนได้)'
         },
         {
-          id:'d1_upper_floor',cat:'chest',ex:'upper_floor',deg:180,defW:8,defR:10,maxR:15,restSec:90,
+          id:'d1_upper_floor',cat:'chest',ex:'upper_floor',deg:180,defW:8,defR:'10-15',maxR:15,restSec:90,
           name:'Reverse-Grip Dumbbell Floor Press',
           angle:'หงายมือ 180° · ศอก 25°',
           target:'อกบน (ไม่ใช้ม้านั่ง)',
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 90 วิ',eq:'ดัมเบลบนพื้น',
+          eqRec:'ดัมเบล',
+          eqTip:'💡 แนะนำ <b>ดัมเบล</b> — หมุนข้อมือ 135°–180° ไม่ฝืนข้อมือ และขึ้น-ลงบนพื้นคนเดียวปลอดภัย (บาร์เบลล็อกข้อมือตรงและต้องมีแร็คเซฟ)',
           cue:'หงายฝ่ามือเข้าหาใบหน้า หุบศอกชิดลำตัว ~25° แตะพื้นแถวชายโครงล่างแล้วดันเฉียงขึ้นเหนือไหปลาร้า (ตึงข้อมือใช้ 135°–150°)'
         },
         {
-          id:'d1_triceps',cat:'arms',ex:'triceps',deg:30,defW:8,defR:10,maxR:15,restSec:75,
+          id:'d1_triceps',cat:'arms',ex:'triceps',deg:30,defW:8,defR:'10-15',maxR:15,restSec:75,
           name:'Overhead Dumbbell Triceps Extension',
           angle:'มุมศอก 30°',
           target:'หลังแขน (ไตรเซ็ปส์หัวยาว)',
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 75 วิ',eq:'ดัมเบล 1 อัน',
+          eqRec:'ดัมเบล',
+          eqTip:'💡 แนะนำ <b>ดัมเบล</b> — ยกข้ามหัวคนเดียวง่าย ไม่ตึงข้อมือ และยืดหัวยาวได้ลึก (บาร์เบลควรใช้คานโค้ง EZ-Bar คานตรงมักตึงข้อศอก/ข้อมือ)',
           cue:'ประคองดัมเบลหลังหัว กางศอกพอดี ~30° พับลงลึกยืดหัวยาวเต็มพิกัดแล้วเหยียดขึ้นเกือบสุด'
         }
       ]
@@ -1801,27 +1844,33 @@ const WORKOUT_PLAN={
       meta:'3 ท่า × 3 เซต = 9 เซต · ~27–29 นาที',
       items:[
         {
-          id:'d2_row0',cat:'back',ex:'row',deg:0,defW:10,defR:10,maxR:15,restSec:90,
+          id:'d2_row0',cat:'back',ex:'row',deg:0,defW:10,defR:'10-15',maxR:15,restSec:90,
           name:'ยืนโน้ม 45° · Bent-Over Row (ศอกแนบตัว)',
           angle:'0° · ศอกแนบตัว',
           target:'ปีก (Lats)',
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 90 วิ',eq:'ดัมเบล / บาร์เบล',
+          eqRec:'ดัมเบล',
+          eqTip:'💡 แนะนำ <b>ดัมเบล</b> — ดึงศอกเฉียดข้างสะโพกได้ลึกไม่ติดหน้าท้อง โดนปีก (Lats) เต็มช่วง (บาร์เบลโหลดหนักรวมได้ดี แต่คานชนลำตัวก่อนดึงสุด)',
           cue:'ดึงลงหาสะโพก ศอกเฉียดลำตัว → เน้นปีก (Lats) เต็มๆ เล่นท่านี้ก่อนตอนแรงและหลังล่างยังสด'
         },
         {
-          id:'d2_row90',cat:'back',ex:'row',deg:90,defW:8,defR:10,maxR:15,restSec:90,
+          id:'d2_row90',cat:'back',ex:'row',deg:90,defW:8,defR:'10-15',maxR:15,restSec:90,
           name:'ยืนโน้ม 45° · Bent-Over Row (ศอกกางออกข้าง)',
           angle:'90° · ศอกกางออกข้าง',
           target:'หลังบน + ไหล่หลัง',
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 90 วิ',eq:'ดัมเบล / บาร์เบล',
+          eqRec:'บาร์เบล',
+          eqTip:'💡 แนะนำ <b>บาร์เบล (จับกว้าง)</b> — คานช่วยล็อกแนวศอกกาง 90° ซ้าย-ขวาสมมาตร บีบหลังบน+ไหล่หลังชัด (ดัมเบลเหมาะถ้าตึงข้อไหล่และอยากหมุนข้อมืออิสระ)',
           cue:'ต้นแขนตั้งฉากลำตัว (90°) ดึงเข้าอกบนบีบสะบักค้าง 1 วิ (ลดน้ำหนักจากมุม 0° ลง ~15–20% เพื่อคุมฟอร์ม)'
         },
         {
-          id:'d2_curl',cat:'arms',ex:'curl',deg:180,defW:8,defR:10,maxR:15,restSec:75,
+          id:'d2_curl',cat:'arms',ex:'curl',deg:180,defW:8,defR:'10-15',maxR:15,restSec:75,
           name:'Dumbbell Biceps Curl',
           angle:'หงายมือ 180°',
           target:'หน้าแขน (Biceps)',
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 75 วิ',eq:'ดัมเบล',
+          eqRec:'ดัมเบล',
+          eqTip:'💡 แนะนำ <b>ดัมเบล</b> — บิดหงายฝ่ามือสุด 180° ตามสรีระ ไม่ฝืนข้อมือและคุมซ้าย-ขวาเท่ากัน (บาร์เบลโหลดหนักรวมได้ดี เหมาะกับคานโค้ง EZ-Bar)',
           cue:'หงายฝ่ามือสุดตลอดท่า ล็อกต้นแขนนิ่งข้างลำตัว คุมจังหวะลงช้าผ่านมุมศอก 90° (แรงบิดสูงสุด 100%)'
         }
       ]
@@ -1836,27 +1885,34 @@ const WORKOUT_PLAN={
       meta:'3 ท่า × 3 เซต = 9 เซต · ~25–27 นาที',
       items:[
         {
-          id:'d3_press',cat:'shoulders',ex:'press',deg:60,defW:8,defR:10,maxR:15,restSec:90,
+          id:'d3_press',cat:'shoulders',ex:'press',deg:60,defW:8,defR:'10-15',maxR:15,restSec:90,
           name:'Dumbbell Shoulder Press',
           angle:'มุมศอก 60°',
           target:'ไหล่หน้า + ไหล่รวม',
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 90 วิ',eq:'ดัมเบล',
+          eqRec:'ดัมเบล',
+          eqTip:'💡 แนะนำ <b>ดัมเบล</b> — วางศอกระนาบสะบัก 60° ถนอมข้อไหล่และไม่ต้องหลบคาง (บาร์เบล OHP เหมาะเมื่ออยากฝึกแกนกลางและโหลดหนักเพิ่ม)',
           cue:'วางศอกเฉียงมาข้างหน้า ~30° (ระนาบสะบัก 60°) สบายข้อไหล่กว่ากางแบน 90° คุม RIR 1–2 เก็บแรงให้วันอกพรุ่งนี้'
         },
         {
-          id:'d3_lateral',cat:'shoulders',ex:'lateral',deg:30,defW:5,defR:10,maxR:15,restSec:75,
+          id:'d3_lateral',cat:'shoulders',ex:'lateral',deg:30,defW:5,defR:'10-15',maxR:15,restSec:75,
           name:'Dumbbell Lateral Raise',
           angle:'มุมแขน 30°',
           target:'ไหล่ข้าง (Side Delt)',
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 75 วิ',eq:'ดัมเบล',
+          eqRec:'ดัมเบล',
+          eqTip:'💡 แนะนำ <b>ดัมเบล</b> (ดีที่สุด) — กางแขนแยกซ้าย-ขวาโดนไหล่ข้างตรงจุด บาร์เบลกางข้างไม่ได้ (หากมีแค่บาร์เบลให้เปลี่ยนเป็น Wide Upright Row)',
+          eqWarnBB:'⚠️ ท่า Lateral Raise กางแขนด้วยบาร์เบลไม่ได้ — แนะนำใช้ดัมเบล หรือเปลี่ยนเป็น Wide-Grip Upright Row แทนครับ',
           cue:'เหวี่ยงแขนเฉียงไปด้านหน้า ~30° ยกถึงระดับไหล่ นำด้วยข้อศอก (ไม่ยักบ่า) สร้างความกว้างช่วงไหล่เต็มๆ'
         },
         {
-          id:'d3_shrug',cat:'back',ex:'shrug',deg:0,defW:12.5,defR:10,maxR:15,restSec:75,
+          id:'d3_shrug',cat:'back',ex:'shrug',deg:0,defW:12.5,defR:'10-15',maxR:15,restSec:75,
           name:'Shrug · สะพานคอ',
           angle:'มุมโน้ม 0° (ยืนตรง)',
           target:'Trapezius บน (สะพานคอ)',
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 75 วิ',eq:'ดัมเบล / บาร์เบล',
+          eqRec:'บาร์เบล',
+          eqTip:'💡 แนะนำ <b>บาร์เบล</b> — ใส่น้ำหนักหนักๆ ปั้นสะพานคอได้เต็มที่ (โน้มตัว ~10° กันคานครูดขา) · ส่วน <b>ดัมเบล</b> ยักแนวดิ่งข้างลำตัวได้ลื่นไม่ติดต้นขา',
           cue:'แขนเหยียดตรง ยักบ่าขึ้นตรงๆ หาใบหู ค้างจุดบน 1 วิ ห้ามหมุนไหล่เป็นวงกลม'
         }
       ]
@@ -1937,11 +1993,39 @@ function getTodayLog(exItemId,iso){
   }
   return null;
 }
+function cleanRepsStorage(v){
+  const s=String(v==null?'':v).trim().replace(/\s*(ครั้ง|ที)\s*$/,'').trim();
+  return (s&&s!=='0')?s:'10-15';
+}
+function stepRepsText(v,dir){
+  const core=cleanRepsStorage(v);
+  const nums=(core.match(/\d+/g)||[]).map(Number);
+  let target;
+  if(!nums.length)target=dir<0?10:15;
+  else if(nums.length>=2)target=dir<0?nums[0]:nums[nums.length-1];
+  else target=Math.max(1,Math.min(50,nums[0]+dir));
+  return String(target);
+}
+function repsHitCeiling(v,maxR){
+  const nums=(String(v==null?'':v).match(/\d+/g)||[]).map(Number);
+  return nums.length>0&&Math.min(...nums)>=maxR;
+}
+function escAttr(v){
+  return String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+}
 function getExDraft(it){
-  if(planDraft[it.id])return planDraft[it.id];
+  const defEq=it.eqRec||'ดัมเบล';
+  if(planDraft[it.id]){
+    const d=planDraft[it.id];
+    const eq=(d.eq==='ดัมเบล'||d.eq==='บาร์เบล')?d.eq:defEq;
+    return {w:+d.w||it.defW,r:cleanRepsStorage(d.r),eq};
+  }
   const last=getLastLog(it.id);
-  if(last)return {w:+last.weight_kg,r:+last.reps};
-  return {w:it.defW,r:it.defR};
+  if(last){
+    const eq=(last.equipment==='ดัมเบล'||last.equipment==='บาร์เบล')?last.equipment:defEq;
+    return {w:+last.weight_kg||it.defW,r:cleanRepsStorage(last.reps),eq};
+  }
+  return {w:it.defW,r:cleanRepsStorage(it.defR),eq:defEq};
 }
 function stepWeight(curW,dir){
   let idx=WEIGHT_LADDER.findIndex(v=>v>=curW-0.001);
@@ -2020,10 +2104,12 @@ async function pullFromSheet(){
     const res=await fetch(url);
     const data=await res.json();
     if(!data.ok)throw new Error(data.error||'Invalid key');
-    const seen=new Set(workoutLogs.map(x=>`${x.date}|${x.exercise_id}|${x.weight_kg}|${x.reps}|${x.sets}`));
+    const seen=new Set(workoutLogs.map(x=>`${x.date}|${x.exercise_id}|${x.weight_kg}|${x.reps}|${x.sets}|${x.equipment||''}`));
     let added=0;
     for(const r of (data.rows||[])){
-      const k=`${r.date}|${r.exercise_id}|${r.weight_kg}|${r.reps}|${r.sets}`;
+      const rReps=cleanRepsStorage(r.reps);
+      const rEq=String(r.equipment||'').trim();
+      const k=`${r.date}|${r.exercise_id}|${r.weight_kg}|${rReps}|${r.sets}|${rEq}`;
       if(!seen.has(k)){
         workoutLogs.push({
           id:r.timestamp||`${r.date}_${r.exercise_id}_${Math.random().toString(36).slice(2,6)}`,
@@ -2032,9 +2118,10 @@ async function pullFromSheet(){
           group:r.group||'',
           exercise_id:r.exercise_id||'',
           exercise:r.exercise||'',
+          equipment:rEq,
           angle:r.angle||'',
           weight_kg:+r.weight_kg||0,
-          reps:+r.reps||0,
+          reps:rReps,
           sets:+r.sets||3,
           source:r.source||'sheets',
           synced:true
@@ -2052,7 +2139,7 @@ async function pullFromSheet(){
 }
 
 function exportLogsCsv(){
-  const headers=['date','group','exercise_id','exercise','angle','weight_kg','reps','sets','source'];
+  const headers=['date','group','exercise_id','exercise','equipment','angle','weight_kg','reps','sets','source'];
   const esc=v=>`"${String(v??'').replace(/"/g,'""')}"`;
   const lines=[headers.join(',')].concat(
     workoutLogs.map(r=>headers.map(h=>esc(r[h])).join(','))
@@ -2071,13 +2158,15 @@ function exportLogsCsv(){
 function logExerciseAuto(day,it){
   const today=getTodayInfo();
   const dr=getExDraft(it);
+  const rClean=cleanRepsStorage(dr.r);
+  const eqVal=dr.eq||it.eqRec||'ดัมเบล';
   todaySets.sets[it.id]=[true,true,true];
   saveStore('bio3d_sets_v1',todaySets);
   stopRestTimer(true);
   // Update existing entry for same exercise today, or append a new entry
   let entry=getTodayLog(it.id,today.iso);
   if(entry){
-    entry.weight_kg=dr.w;entry.reps=dr.r;entry.sets=3;entry.timestamp=new Date().toISOString();entry.synced=false;
+    entry.weight_kg=dr.w;entry.reps=rClean;entry.equipment=eqVal;entry.sets=3;entry.timestamp=new Date().toISOString();entry.synced=false;
   }else{
     entry={
       id:`${today.iso}_${it.id}_${Date.now()}`,
@@ -2086,9 +2175,10 @@ function logExerciseAuto(day,it){
       group:day.code,
       exercise_id:it.id,
       exercise:it.name,
+      equipment:eqVal,
       angle:it.deg+'°',
       weight_kg:dr.w,
-      reps:dr.r,
+      reps:rClean,
       sets:3,
       source:'html-auto',
       synced:false
@@ -2097,16 +2187,16 @@ function logExerciseAuto(day,it){
   }
   saveStore('bio3d_logs_v1',workoutLogs);
   if(planCfg.sheetUrl){
-    syncToast=`⏳ บันทึก ${it.name} (${dr.w} กก. × ${dr.r} ครั้ง) แล้ว · กำลังซิงก์ Google Sheets...`;
+    syncToast=`⏳ บันทึก ${it.name} (${eqVal} ${dr.w} กก. × ${rClean} ครั้ง) แล้ว · กำลังซิงก์ Google Sheets...`;
     renderPlanView();
     syncRowToSheet(entry).then(ok=>{
       syncToast=ok
-        ?`✅ บันทึก & ซิงก์เข้า Google Sheets แล้ว: ${it.name} (${dr.w} กก. × ${dr.r} ครั้ง × 3 เซต)`
-        :`💾 บันทึกในเครื่องแล้ว (${dr.w} กก. × ${dr.r} ครั้ง) · รอซิงก์เมื่อออนไลน์`;
+        ?`✅ บันทึก & ซิงก์เข้า Google Sheets แล้ว: ${it.name} (${eqVal} ${dr.w} กก. × ${rClean} ครั้ง × 3 เซต)`
+        :`💾 บันทึกในเครื่องแล้ว (${eqVal} ${dr.w} กก. × ${rClean} ครั้ง) · รอซิงก์เมื่อออนไลน์`;
       if(curCat==='plan')renderPlanView();
     });
   }else{
-    syncToast=`✅ บันทึกอัตโนมัติแล้ว: ${it.name} (${dr.w} กก. × ${dr.r} ครั้ง × 3 เซต)`;
+    syncToast=`✅ บันทึกอัตโนมัติแล้ว: ${it.name} (${eqVal} ${dr.w} กก. × ${rClean} ครั้ง × 3 เซต)`;
     renderPlanView();
   }
 }
@@ -2208,11 +2298,19 @@ function renderPlanView(){
       const last=getLastLog(it.id);
       const setsArr=todaySets.sets[it.id]||[!!tLog,!!tLog,!!tLog];
       const isDone=!!tLog;
-      const upHint=(last&&last.date!==today.iso&&+last.reps>=it.maxR)?'<span class="up-hint">🔥 +1 ขั้น</span>':'';
+      const upHint=(last&&last.date!==today.iso&&repsHitCeiling(last.reps,it.maxR))?'<span class="up-hint">🔥 +1 ขั้น</span>':'';
+      const tEq=tLog&&tLog.equipment?` · ${tLog.equipment}`:'';
+      const lEq=last&&last.equipment?` · ${last.equipment}`:'';
       const lastLine=tLog
-        ?`<span class="last-ok">✓ บันทึกแล้ว: <b>${tLog.weight_kg} กก. × ${tLog.reps}</b></span>`
-        :(last?`<span class="last-prev">ล่าสุด (${fmtDateTh(last.date)}): <b>${last.weight_kg} กก. × ${last.reps}</b> ${upHint}</span>`
+        ?`<span class="last-ok">✓ บันทึกแล้ว: <b>${tLog.weight_kg} กก. × ${cleanRepsStorage(tLog.reps)}${tEq}</b></span>`
+        :(last?`<span class="last-prev">ล่าสุด (${fmtDateTh(last.date)}): <b>${last.weight_kg} กก. × ${cleanRepsStorage(last.reps)}${lEq}</b> ${upHint}</span>`
         :`<span class="last-prev">${it.sets} · ${it.rest}</span>`);
+      const eqRec=it.eqRec||'ดัมเบล';
+      const eqBtns=['ดัมเบล','บาร์เบล'].map(opt=>{
+        const on=dr.eq===opt;
+        return `<button type="button" class="eq-chk" role="radio" aria-checked="${on}" data-eqpick="${opt}" data-id="${it.id}"><span class="eq-box">${on?'✓':''}</span><span>${opt}</span>${opt===eqRec?'<small>★ แนะนำ</small>':''}</button>`;
+      }).join('');
+      const eqWarn=(dr.eq==='บาร์เบล'&&it.eqWarnBB)?`<div class="eq-warn">${it.eqWarnBB}</div>`:'';
       return `
         <div class="p-item${isDone?' is-done':''}">
           <div class="p-main-row">
@@ -2224,9 +2322,13 @@ function renderPlanView(){
               <div class="p-tags">
                 <span class="p-ang">${it.angle}</span>
                 <span class="p-tgt">${it.target}</span>
+                <span class="p-rec">★ แนะนำ: ${eqRec}</span>
               </div>
+              <div class="eq-row" role="radiogroup" aria-label="เลือกอุปกรณ์">${eqBtns}</div>
+              ${it.eqTip?`<div class="eq-tip">${it.eqTip}</div>`:''}
+              ${eqWarn}
             </div>
-            <button class="p-jump" type="button" data-cat="${it.cat}" data-ex="${it.ex}" data-deg="${it.deg}">
+            <button class="p-jump" type="button" data-cat="${it.cat}" data-ex="${it.ex}" data-deg="${it.deg}" data-bb="${dr.eq==='บาร์เบล'?'1':'0'}">
               ${ICO_CUBE}<span>ดู 3D</span><small>${it.deg}°</small>
             </button>
           </div>
@@ -2241,7 +2343,10 @@ function renderPlanView(){
               </div>
               <div class="stp" aria-label="ปรับจำนวนครั้ง">
                 <button type="button" data-rstep="-1" data-id="${it.id}" aria-label="ลดจำนวนครั้ง">−</button>
-                <span class="stp-val"><b>${dr.r}</b> ครั้ง</span>
+                <label class="stp-inp-wrap">
+                  <input type="text" class="stp-inp" data-rinp="${it.id}" value="${escAttr(dr.r)}" placeholder="10-15" aria-label="พิมพ์จำนวนครั้ง">
+                  <span>ครั้ง</span>
+                </label>
                 <button type="button" data-rstep="1" data-id="${it.id}" aria-label="เพิ่มจำนวนครั้ง">+</button>
               </div>
             </div>
@@ -2282,8 +2387,8 @@ function renderPlanView(){
         <div class="log-row">
           <span class="log-dt">${fmtDateTh(r.date)}</span>
           <span class="log-grp ${r.group==='A'?'push':r.group==='B'?'pull':'shld'}">${r.group||'-'}</span>
-          <div class="log-ex"><b>${r.exercise}</b><small>${r.angle}</small></div>
-          <span class="log-wt"><b>${r.weight_kg} กก.</b> × ${r.reps} (${r.sets} เซต)</span>
+          <div class="log-ex"><b>${r.exercise}</b><small>${r.equipment?`${r.equipment} · `:''}${r.angle}</small></div>
+          <span class="log-wt"><b>${r.weight_kg} กก.</b> × ${cleanRepsStorage(r.reps)} (${r.sets} เซต)</span>
           <span class="log-sync" title="${r.synced?'ซิงก์เข้า Google Sheets แล้ว':'บันทึกในเครื่อง'}">${r.synced?'☁️':'💾'}</span>
           <button type="button" class="log-del" data-del="${r.id}" aria-label="ลบรายการ">×</button>
         </div>
@@ -2419,8 +2524,17 @@ function renderPlanView(){
     };
   });
 
-  // Wire zero-typing steppers (Weight ladder & Reps ±1)
+  // Wire equipment selector (Dumbbell / Barbell), Weight ladder & Editable Reps
   const findItem=id=>WORKOUT_PLAN.days.flatMap(d=>d.items).find(x=>x.id===id);
+  pv.querySelectorAll('[data-eqpick]').forEach(btn=>{
+    btn.onclick=()=>{
+      const it=findItem(btn.dataset.id);if(!it)return;
+      const dr={...getExDraft(it)};
+      dr.eq=btn.dataset.eqpick;
+      planDraft[it.id]=dr;saveStore('bio3d_draft_v1',planDraft);
+      renderPlanView();
+    };
+  });
   pv.querySelectorAll('[data-wstep]').forEach(btn=>{
     btn.onclick=()=>{
       const it=findItem(btn.dataset.id);if(!it)return;
@@ -2434,9 +2548,24 @@ function renderPlanView(){
     btn.onclick=()=>{
       const it=findItem(btn.dataset.id);if(!it)return;
       const dr={...getExDraft(it)};
-      dr.r=Math.max(4,Math.min(25,dr.r+(+btn.dataset.rstep)));
+      dr.r=stepRepsText(dr.r,+btn.dataset.rstep);
       planDraft[it.id]=dr;saveStore('bio3d_draft_v1',planDraft);
       renderPlanView();
+    };
+  });
+  pv.querySelectorAll('[data-rinp]').forEach(inp=>{
+    inp.oninput=()=>{
+      const it=findItem(inp.dataset.rinp);if(!it)return;
+      const dr={...getExDraft(it)};
+      dr.r=inp.value;
+      planDraft[it.id]=dr;saveStore('bio3d_draft_v1',planDraft);
+    };
+    inp.onblur=()=>{
+      const it=findItem(inp.dataset.rinp);if(!it)return;
+      const dr={...getExDraft(it)};
+      dr.r=cleanRepsStorage(inp.value);
+      inp.value=dr.r;
+      planDraft[it.id]=dr;saveStore('bio3d_draft_v1',planDraft);
     };
   });
 
@@ -2476,7 +2605,7 @@ function renderPlanView(){
 
   // Wire Jump to 3D
   pv.querySelectorAll('.p-jump').forEach(btn=>{
-    btn.onclick=()=>jumpFromPlan(btn.dataset.cat,btn.dataset.ex,+btn.dataset.deg);
+    btn.onclick=()=>jumpFromPlan(btn.dataset.cat,btn.dataset.ex,+btn.dataset.deg,btn.dataset.bb==='1');
   });
 
   // Wire History, Export CSV & Sheets Settings (when 'log' drawer is open)
@@ -2507,9 +2636,13 @@ function renderPlanView(){
   });
 }
 
-function jumpFromPlan(catId,exId,targetDeg){
+function jumpFromPlan(catId,exId,targetDeg,wantBB){
   fromPlan=true;
   selectCategory(catId,exId,targetDeg);
+  if(wantBB&&EXERCISES[curEx]&&EXERCISES[curEx].hasBB){
+    bb=true;
+    updateEquipmentUI();
+  }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 

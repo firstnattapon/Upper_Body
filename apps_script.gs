@@ -24,7 +24,8 @@ const HEADERS = [
   "weight_kg",
   "reps",
   "sets",
-  "source"
+  "source",
+  "equipment"
 ];
 
 function getOrCreateSheet_() {
@@ -36,6 +37,13 @@ function getOrCreateSheet_() {
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
     sh.setFrozenRows(1);
     sh.getRange("B:B").setNumberFormat("@"); // เก็บวันที่เป็น YYYY-MM-DD ตรงตัว
+    sh.getRange("H:H").setNumberFormat("@"); // เก็บจำนวนครั้งเช่น "10-15" เป็นข้อความ ไม่แปลงเป็นวันที่
+  } else {
+    // อัปเกรดชีตเดิมที่มี 10 คอลัมน์ให้รองรับคอลัมน์ equipment อัตโนมัติ
+    const eqHead = sh.getRange(1, HEADERS.length).getDisplayValue();
+    if (!eqHead) {
+      sh.getRange(1, HEADERS.length).setValue("equipment").setFontWeight("bold");
+    }
   }
   return sh;
 }
@@ -67,8 +75,9 @@ function doGet(e) {
       obj[head[c]] = r[c];
     }
     obj.weight_kg = Number(obj.weight_kg) || 0;
-    obj.reps = Number(obj.reps) || 0;
+    obj.reps = String(obj.reps == null ? "" : obj.reps).trim();
     obj.sets = Number(obj.sets) || 3;
+    obj.equipment = String(obj.equipment || "").trim();
     rows.push(obj);
   }
   return jsonOut_({ ok: true, rows: rows });
@@ -92,9 +101,10 @@ function doPost(e) {
       String(row.exercise || ""),
       String(row.angle || ""),
       Number(row.weight_kg) || 0,
-      Number(row.reps) || 0,
+      String(row.reps == null ? "10-15" : row.reps).trim() || "10-15",
       Number(row.sets) || 3,
-      String(row.source || "web")
+      String(row.source || "web"),
+      String(row.equipment || "").trim()
     ];
 
     // Upsert: ถ้าวันนี้ + exercise_id เดิมมีอยู่แล้ว ให้แก้แถวเดิมแทนการเพิ่มซ้ำ
@@ -111,11 +121,10 @@ function doPost(e) {
       }
     }
 
-    if (updatedRow > 0) {
-      sh.getRange(updatedRow, 1, 1, HEADERS.length).setValues([record]);
-    } else {
-      sh.appendRow(record);
-    }
+    const targetRow = updatedRow > 0 ? updatedRow : lastRow + 1;
+    sh.getRange(targetRow, 2).setNumberFormat("@"); // date
+    sh.getRange(targetRow, 8).setNumberFormat("@"); // reps (กัน "10-15" แปลงเป็นวันที่)
+    sh.getRange(targetRow, 1, 1, HEADERS.length).setValues([record]);
 
     return jsonOut_({ ok: true, updated: updatedRow > 0, row: row });
   } catch (err) {
