@@ -877,6 +877,20 @@ with tab_3d:
     html_path = Path(__file__).parent / "upper-body-biomechanics-3d.html"
     if html_path.exists():
         html_src = html_path.read_text(encoding="utf-8")
+        cfg_payload = json.dumps(
+            {
+                "url": sheet_url,
+                "key": sheet_key,
+                "logs": logs,
+                "inStreamlit": True,
+            },
+            ensure_ascii=False,
+        ).replace("</", "<\\/")
+        inject_tag = f"<script>window.__BIO3D_SHEET_CFG__={cfg_payload};</script>\n"
+        if "</head>" in html_src:
+            html_src = html_src.replace("</head>", inject_tag + "</head>", 1)
+        else:
+            html_src = inject_tag + html_src
         components.html(html_src, height=920, scrolling=True)
     else:
         st.error("ไม่พบไฟล์ `upper-body-biomechanics-3d.html` ในโฟลเดอร์เดียวกับ `app.py`")

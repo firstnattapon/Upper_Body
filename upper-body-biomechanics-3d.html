@@ -1959,13 +1959,44 @@ function loadStore(k,fallback){
 function saveStore(k,val){try{localStorage.setItem(k,JSON.stringify(val));}catch(_){}}
 
 planCfg={...planCfg,...(loadStore('bio3d_cfg_v2',{})||{})};
-if(typeof window.__BIO3D_SHEET_CFG__==='object'&&window.__BIO3D_SHEET_CFG__){
-  if(window.__BIO3D_SHEET_CFG__.url&&!planCfg.sheetUrl)planCfg.sheetUrl=window.__BIO3D_SHEET_CFG__.url;
-  if(window.__BIO3D_SHEET_CFG__.key&&!planCfg.sheetKey)planCfg.sheetKey=window.__BIO3D_SHEET_CFG__.key;
-}
 workoutLogs=Array.isArray(loadStore('bio3d_logs_v1',[]))?loadStore('bio3d_logs_v1',[]):[];
 todaySets=loadStore('bio3d_sets_v1',{date:'',sets:{}})||{date:'',sets:{}};
 planDraft=loadStore('bio3d_draft_v1',{})||{};
+if(typeof window.__BIO3D_SHEET_CFG__==='object'&&window.__BIO3D_SHEET_CFG__){
+  const sc=window.__BIO3D_SHEET_CFG__;
+  if(sc.url)planCfg.sheetUrl=String(sc.url).trim();
+  if(sc.key!==undefined&&sc.key!==null&&String(sc.key).trim())planCfg.sheetKey=String(sc.key).trim();
+  if(Array.isArray(sc.logs)&&sc.logs.length){
+    const byKey=new Map();
+    for(const r of workoutLogs){
+      const k=`${String(r.date||'').slice(0,10)}|${r.exercise_id||''}`;
+      byKey.set(k,r);
+    }
+    for(const r of sc.logs){
+      const d=String(r.date||'').slice(0,10),eid=r.exercise_id||'';
+      if(!d&&!eid)continue;
+      const k=`${d}|${eid}`;
+      const existing=byKey.get(k);
+      if(existing&&existing.synced===false)continue;
+      byKey.set(k,{
+        id:r.timestamp||`${d}_${eid}_${Math.random().toString(36).slice(2,6)}`,
+        timestamp:r.timestamp||new Date().toISOString(),
+        date:d,
+        group:r.group||'',
+        exercise_id:eid,
+        exercise:r.exercise||'',
+        equipment:String(r.equipment||'').trim(),
+        angle:r.angle||'',
+        weight_kg:Math.round((+r.weight_kg||0)*100)/100,
+        reps:String(r.reps==null?'10-15':r.reps).trim().replace(/\s*(ครั้ง|ที)\s*$/,'').trim()||'10-15',
+        sets:+r.sets||3,
+        source:r.source||'sheets',
+        synced:true
+      });
+    }
+    workoutLogs=Array.from(byKey.values()).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  }
+}
 
 function getTodayInfo(){
   const now=new Date();
@@ -2107,62 +2138,142 @@ function startRestTimer(sec,label){
   },1000);
 }
 
+function validateSheetUrl(url){
+  const u=String(url||'').trim();
+  if(!u)return 'ยังไม่ได้ใส่ลิงก์ Google Apps Script (กด "⚙️ ตั้งค่า Sheets" หรือตั้งค่าใน Streamlit Secrets)';
+  if(u.includes('docs.google.com/spreadsheets'))return 'ลิงก์เป็นหน้า Google Sheets ไม่ใช่ลิงก์ Web App — ต้องใช้ลิงก์จาก Apps Script ที่ลงท้ายด้วย /exec';
+  if(u.includes('/edit')||u.endsWith('/dev'))return 'ลิงก์ต้องเป็น Web App URL ที่ลงท้ายด้วย /exec (ไม่ใช่ /edit หรือ /dev)';
+  if(!/^https:\/\/script\.google\.com\/macros\//i.test(u)&&!/^https?:\/\//i.test(u))return 'รูปแบบ Web App URL ไม่ถูกต้อง';
+  return '';
+}
+
+async function parseAppsScriptResponse(res){
+  const raw=(await res.text()||'').trim();
+  const low=raw.slice(0,600).toLowerCase();
+  if(low.includes('servicelogin')||low.includes('accounts.google.com')||low.includes('<html')||low.includes('<!doctype html')){
+    if(low.includes('script function not found'))return {ok:false,error:'ไม่พบฟังก์ชัน doGet/doPost ใน Apps Script — ตรวจสอบว่าวางโค้ด apps_script.gs ครบแล้ว'};
+    return {ok:false,error:'Google Apps Script ส่งหน้าล็อกอินกลับมา — ไปที่ Deploy → Manage deployments → ตั้ง Who has access เป็น Anyone'};
+  }
+  if(!raw)return {ok:false,error:'Google Apps Script ตอบกลับเป็นค่าว่าง'};
+  try{
+    const data=JSON.parse(raw);
+    if(!data||!data.ok)return {ok:false,error:(data&&data.error)?`Apps Script: ${data.error}`:'Secret Key ไม่ตรงหรือ API ผิดพลาด'};
+    return {ok:true,data};
+  }catch(_){
+    return {ok:false,error:'Google Apps Script ตอบกลับไม่ใช่ JSON'};
+  }
+}
+
 async function syncRowToSheet(entry){
-  if(!planCfg.sheetUrl)return false;
+  const urlErr=validateSheetUrl(planCfg.sheetUrl);
+  if(urlErr)return {ok:false,error:urlErr};
+  const body=JSON.stringify({action:'append',key:planCfg.sheetKey||'',row:entry});
   try{
     const res=await fetch(planCfg.sheetUrl,{
       method:'POST',
+      redirect:'follow',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({action:'append',key:planCfg.sheetKey||'',row:entry})
+      body
     });
-    if(res.ok||res.type==='opaque'){
+    if(res.type==='opaque'){
       entry.synced=true;
       saveStore('bio3d_logs_v1',workoutLogs);
-      return true;
+      return {ok:true,opaque:true};
     }
-  }catch(_){}
-  return false;
+    const parsed=await parseAppsScriptResponse(res);
+    if(parsed.ok){
+      entry.synced=true;
+      saveStore('bio3d_logs_v1',workoutLogs);
+      return {ok:true,opaque:false};
+    }
+    return {ok:false,error:parsed.error};
+  }catch(_corsErr){
+    // Fallback สำหรับ iframe ของ Streamlit หรือเบราว์เซอร์ (เช่น Brave) ที่บล็อก CORS ตอน 302 redirect จาก Apps Script
+    try{
+      await fetch(planCfg.sheetUrl,{
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body
+      });
+      entry.synced=true;
+      saveStore('bio3d_logs_v1',workoutLogs);
+      return {ok:true,opaque:true};
+    }catch(err2){
+      return {ok:false,error:'ส่งข้อมูลไม่สำเร็จ (ตรวจสอบอินเทอร์เน็ตหรือปิด AdBlock/Shield ชั่วคราว)'};
+    }
+  }
 }
 
 async function pullFromSheet(){
-  if(!planCfg.sheetUrl){syncToast='ยังไม่ได้ใส่ลิงก์ Google Apps Script (กด "ตั้งค่า Google Sheets")';renderPlanView();return;}
-  syncToast='🔄 กำลังดึงข้อมูลจาก Google Sheets...';renderPlanView();
+  const urlErr=validateSheetUrl(planCfg.sheetUrl);
+  if(urlErr){syncToast=`⚠️ ${urlErr}`;renderPlanView();return;}
+  syncToast='🔄 กำลังซิงก์ข้อมูลกับ Google Sheets...';renderPlanView();
+
+  // 1) ดันรายการที่ยังไม่ซิงก์ขึ้น Google Sheets ก่อน
+  let pushed=0;
+  for(const item of workoutLogs){
+    if(!item.synced){
+      const r=await syncRowToSheet(item);
+      if(r.ok)pushed++;
+    }
+  }
+
+  // 2) ดึงข้อมูลล่าสุดจาก Google Sheets แล้วรวมแบบ upsert ตาม (date + exercise_id)
   try{
     const sep=planCfg.sheetUrl.includes('?')?'&':'?';
     const url=`${planCfg.sheetUrl}${sep}key=${encodeURIComponent(planCfg.sheetKey||'')}`;
-    const res=await fetch(url);
-    const data=await res.json();
-    if(!data.ok)throw new Error(data.error||'Invalid key');
-    const seen=new Set(workoutLogs.map(x=>`${x.date}|${x.exercise_id}|${x.weight_kg}|${x.reps}|${x.sets}|${x.equipment||''}`));
-    let added=0;
-    for(const r of (data.rows||[])){
+    const res=await fetch(url,{redirect:'follow'});
+    const parsed=await parseAppsScriptResponse(res);
+    if(!parsed.ok){
+      syncToast=`⚠️ ${parsed.error}`;
+      renderPlanView();
+      return;
+    }
+    const rows=parsed.data.rows||[];
+    const byKey=new Map();
+    for(const x of workoutLogs){
+      byKey.set(`${String(x.date||'').slice(0,10)}|${x.exercise_id||''}`,x);
+    }
+    let added=0,updated=0;
+    for(const r of rows){
+      const d=String(r.date||'').slice(0,10),eid=r.exercise_id||'';
+      if(!d&&!eid)continue;
+      const k=`${d}|${eid}`;
       const rReps=cleanRepsStorage(r.reps);
       const rEq=String(r.equipment||'').trim();
-      const k=`${r.date}|${r.exercise_id}|${r.weight_kg}|${rReps}|${r.sets}|${rEq}`;
-      if(!seen.has(k)){
-        workoutLogs.push({
-          id:r.timestamp||`${r.date}_${r.exercise_id}_${Math.random().toString(36).slice(2,6)}`,
-          timestamp:r.timestamp||new Date().toISOString(),
-          date:String(r.date||'').slice(0,10),
-          group:r.group||'',
-          exercise_id:r.exercise_id||'',
-          exercise:r.exercise||'',
-          equipment:rEq,
-          angle:r.angle||'',
-          weight_kg:+r.weight_kg||0,
-          reps:rReps,
-          sets:+r.sets||3,
-          source:r.source||'sheets',
-          synced:true
-        });
-        seen.add(k);added++;
+      const rW=Math.round((+r.weight_kg||0)*100)/100;
+      const nextObj={
+        id:r.timestamp||`${d}_${eid}_${Math.random().toString(36).slice(2,6)}`,
+        timestamp:r.timestamp||new Date().toISOString(),
+        date:d,
+        group:r.group||'',
+        exercise_id:eid,
+        exercise:r.exercise||'',
+        equipment:rEq,
+        angle:r.angle||'',
+        weight_kg:rW,
+        reps:rReps,
+        sets:+r.sets||3,
+        source:r.source||'sheets',
+        synced:true
+      };
+      const prev=byKey.get(k);
+      if(!prev){byKey.set(k,nextObj);added++;}
+      else if(prev.weight_kg!==rW||cleanRepsStorage(prev.reps)!==rReps||(prev.equipment||'')!==rEq){
+        byKey.set(k,nextObj);updated++;
       }
     }
-    workoutLogs.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+    workoutLogs=Array.from(byKey.values()).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
     saveStore('bio3d_logs_v1',workoutLogs);
-    syncToast=`✅ ซิงก์สำเร็จ! ดึงข้อมูลจาก Google Sheets (${data.rows.length} แถว, เพิ่มใหม่ ${added} แถว)`;
-  }catch(err){
-    syncToast=`⚠️ ดึงข้อมูลไม่สำเร็จ: ตรวจสอบ Web App URL / Secret Key และสิทธิ์ Deploy = Anyone`;
+    const pushTxt=pushed?` · อัปโหลด ${pushed} รายการ`:'';
+    syncToast=`✅ ซิงก์ Google Sheets สำเร็จ (${rows.length} แถว, ใหม่ ${added}, อัปเดต ${updated}${pushTxt})`;
+  }catch(_err){
+    if(pushed>0){
+      syncToast=`☁️ ส่งข้อมูลใหม่ ${pushed} รายการขึ้น Sheets แล้ว (เบราว์เซอร์บล็อกการดึงกลับใน iframe — ดูประวัติครบในแท็บ 📈 สถิติ หรือรีเฟรชหน้า)`;
+    }else{
+      syncToast='⚠️ เบราว์เซอร์บล็อกการดึงข้อมูลจาก Apps Script ใน iframe (เช่น Brave Shield) — แต่การกด ⚡ จบ 3 เซต ยังส่งขึ้น Sheets ได้ หรือใช้แท็บ 📅 วันนี้เล่นอะไร / 📈 สถิติ แทนครับ';
+    }
   }
   renderPlanView();
 }
@@ -2187,6 +2298,8 @@ function exportLogsCsv(){
 function logExerciseAuto(day,it){
   const today=getTodayInfo();
   const dr=getExDraft(it);
+  const wVal=parseWeightValue(dr.w,it.defW);
+  const wTxt=formatWeight(wVal);
   const rClean=cleanRepsStorage(dr.r);
   const eqVal=dr.eq||it.eqRec||'ดัมเบล';
   todaySets.sets[it.id]=[true,true,true];
@@ -2195,7 +2308,7 @@ function logExerciseAuto(day,it){
   // Update existing entry for same exercise today, or append a new entry
   let entry=getTodayLog(it.id,today.iso);
   if(entry){
-    entry.weight_kg=dr.w;entry.reps=rClean;entry.equipment=eqVal;entry.sets=3;entry.timestamp=new Date().toISOString();entry.synced=false;
+    entry.weight_kg=wVal;entry.reps=rClean;entry.equipment=eqVal;entry.sets=3;entry.timestamp=new Date().toISOString();entry.synced=false;
   }else{
     entry={
       id:`${today.iso}_${it.id}_${Date.now()}`,
@@ -2206,7 +2319,7 @@ function logExerciseAuto(day,it){
       exercise:it.name,
       equipment:eqVal,
       angle:it.deg+'°',
-      weight_kg:dr.w,
+      weight_kg:wVal,
       reps:rClean,
       sets:3,
       source:'html-auto',
@@ -2216,16 +2329,16 @@ function logExerciseAuto(day,it){
   }
   saveStore('bio3d_logs_v1',workoutLogs);
   if(planCfg.sheetUrl){
-    syncToast=`⏳ บันทึก ${it.name} (${eqVal} ${dr.w} กก. × ${rClean} ครั้ง) แล้ว · กำลังซิงก์ Google Sheets...`;
+    syncToast=`⏳ บันทึก ${it.name} (${eqVal} ${wTxt} กก. × ${rClean} ครั้ง) แล้ว · กำลังอัปเดต Google Sheets...`;
     renderPlanView();
-    syncRowToSheet(entry).then(ok=>{
-      syncToast=ok
-        ?`✅ บันทึก & ซิงก์เข้า Google Sheets แล้ว: ${it.name} (${eqVal} ${dr.w} กก. × ${rClean} ครั้ง × 3 เซต)`
-        :`💾 บันทึกในเครื่องแล้ว (${eqVal} ${dr.w} กก. × ${rClean} ครั้ง) · รอซิงก์เมื่อออนไลน์`;
+    syncRowToSheet(entry).then(res=>{
+      syncToast=res.ok
+        ?`✅ อัปเดต Google Sheets แล้ว: ${it.name} (${eqVal} ${wTxt} กก. × ${rClean} ครั้ง × 3 เซต)`
+        :`⚠️ บันทึกในเครื่องแล้ว แต่ซิงก์ Sheets ไม่สำเร็จ: ${res.error||'ตรวจสอบการตั้งค่า'}`;
       if(curCat==='plan')renderPlanView();
     });
   }else{
-    syncToast=`✅ บันทึกอัตโนมัติแล้ว: ${it.name} (${eqVal} ${dr.w} กก. × ${rClean} ครั้ง × 3 เซต)`;
+    syncToast=`💾 บันทึกในเครื่องแล้ว: ${it.name} (${eqVal} ${wTxt} กก. × ${rClean} ครั้ง) · ตั้งค่า Sheets ในปุ่ม 📋 ประวัติ & Sheets เพื่อซิงก์คลาวด์`;
     renderPlanView();
   }
 }
@@ -2422,7 +2535,7 @@ function renderPlanView(){
           <span class="log-dt">${fmtDateTh(r.date)}</span>
           <span class="log-grp ${r.group==='A'?'push':r.group==='B'?'pull':'shld'}">${r.group||'-'}</span>
           <div class="log-ex"><b>${r.exercise}</b><small>${r.equipment?`${r.equipment} · `:''}${r.angle}</small></div>
-          <span class="log-wt"><b>${r.weight_kg} กก.</b> × ${cleanRepsStorage(r.reps)} (${r.sets} เซต)</span>
+          <span class="log-wt"><b>${formatWeight(r.weight_kg)} กก.</b> × ${cleanRepsStorage(r.reps)} (${r.sets} เซต)</span>
           <span class="log-sync" title="${r.synced?'ซิงก์เข้า Google Sheets แล้ว':'บันทึกในเครื่อง'}">${r.synced?'☁️':'💾'}</span>
           <button type="button" class="log-del" data-del="${r.id}" aria-label="ลบรายการ">×</button>
         </div>
@@ -2433,7 +2546,7 @@ function renderPlanView(){
         <div class="log-head">
           <div>
             <h2>ประวัติการฝึก (${workoutLogs.length})</h2>
-            <span class="sheet-pill ${planCfg.sheetUrl?'on':'off'}">${planCfg.sheetUrl?'☁️ ซิงก์ Google Sheets แล้ว':'💾 บันทึกในเครื่อง'}</span>
+            <span class="sheet-pill ${planCfg.sheetUrl?'on':'off'}">${planCfg.sheetUrl?'☁️ เชื่อมต่อ Google Sheets แล้ว':'💾 บันทึกในเครื่อง'}</span>
           </div>
           <div class="log-acts">
             <button type="button" id="btnExportCsv" class="act-btn">📥 Export CSV</button>
@@ -2445,8 +2558,8 @@ function renderPlanView(){
           <div class="cfg-box">
             <p>วาง <b>Web App URL</b> และ <b>Secret Key</b> จาก <code>apps_script.gs</code>:</p>
             <div class="cfg-fields">
-              <input id="inpSheetUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="${planCfg.sheetUrl||''}">
-              <input id="inpSheetKey" type="text" placeholder="Secret Key (เช่น my-gym-2026)" value="${planCfg.sheetKey||''}">
+              <input id="inpSheetUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="${escAttr(planCfg.sheetUrl||'')}">
+              <input id="inpSheetKey" type="password" placeholder="Secret Key (เช่น my-gym-2026)" value="${escAttr(planCfg.sheetKey||'')}">
               <button type="button" id="btnSaveCfg" class="cfg-save">บันทึก &amp; ซิงก์</button>
             </div>
           </div>
@@ -2683,8 +2796,8 @@ function renderPlanView(){
   const btnCfg=$('#btnToggleCfg');if(btnCfg)btnCfg.onclick=()=>{showSheetCfg=!showSheetCfg;renderPlanView();};
   const btnSaveCfg=$('#btnSaveCfg');
   if(btnSaveCfg)btnSaveCfg.onclick=()=>{
-    planCfg.sheetUrl=($('#inpSheetUrl').value||'').trim();
-    planCfg.sheetKey=($('#inpSheetKey').value||'').trim();
+    planCfg.sheetUrl=($('#inpSheetUrl').value||'').trim().replace(/^["']|["']$/g,'').trim();
+    planCfg.sheetKey=($('#inpSheetKey').value||'').trim().replace(/^["']|["']$/g,'').trim();
     saveStore('bio3d_cfg_v2',planCfg);
     showSheetCfg=false;
     if(planCfg.sheetUrl)pullFromSheet();
