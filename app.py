@@ -1,0 +1,674 @@
+from __future__ import annotations
+
+import datetime as dt
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import requests
+import streamlit as st
+import streamlit.components.v1 as components
+
+# ---------------------------------------------------------------------------
+# Page Config & Warm Obsidian Custom CSS (matches upper-body-biomechanics-3d.html)
+# ---------------------------------------------------------------------------
+st.set_page_config(
+    page_title="Biomechanics 3D · ตารางฝึกทุกวัน 30 นาที",
+    page_icon="🏋️",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
+
+st.markdown(
+    """
+<style>
+:root {
+  --bg: #0c1015;
+  --surface: #141a22;
+  --surface-2: #1b232e;
+  --border: rgba(255,255,255,0.09);
+  --accent: #f5a623;
+  --text: #edf2f7;
+  --muted: #93a4b8;
+}
+.stApp { background-color: var(--bg); color: var(--text); }
+.block-container { max-width: 1120px; padding-top: 1.2rem; padding-bottom: 3rem; }
+.today-banner {
+  background: linear-gradient(180deg, rgba(245,166,35,0.09), rgba(20,26,34,0.96) 72%);
+  border: 1px solid rgba(245,166,35,0.34);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.today-date-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #1b232e;
+  border: 1px solid rgba(255,255,255,0.14);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #dce6f1;
+  margin-bottom: 6px;
+}
+.today-title { margin: 0 0 4px 0; font-size: 24px; font-weight: 800; line-height: 1.25; }
+.today-sub { margin: 0; font-size: 13.5px; color: #9eb0c4; }
+.ex-card {
+  background: #141a22;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 15px;
+  padding: 15px 17px 10px 17px;
+  margin-bottom: 10px;
+}
+.ex-card.done {
+  border-color: rgba(52,211,153,0.45);
+  background: linear-gradient(180deg, rgba(52,211,153,0.06), #141a22 50%);
+}
+.ex-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.ex-title { font-size: 16px; font-weight: 750; color: #edf2f7; }
+.ex-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+.badge-ang {
+  padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: rgba(245,166,35,0.14); color: #ffca6b; border: 1px solid rgba(245,166,35,0.34);
+}
+.badge-tgt {
+  padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: #1b232e; color: #d3dfec; border: 1px solid rgba(255,255,255,0.09);
+}
+.badge-up {
+  padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  background: rgba(245,166,35,0.18); color: #ffda8a; border: 1px solid rgba(245,166,35,0.42);
+}
+.ex-cue { font-size: 12.5px; color: #a7b8ca; margin: 7px 0 6px 0; line-height: 1.5; }
+.ex-last { font-size: 12.5px; color: #93a4b8; margin-bottom: 4px; }
+.ex-last.ok { color: #6ee7b7; font-weight: 650; }
+.stp-box {
+  background: #1b232e; border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px; padding: 6px 8px; text-align: center;
+  font-size: 15px; font-weight: 800; color: #ffffff;
+}
+.stp-box small { font-size: 12px; font-weight: 500; color: #93a4b8; margin-left: 3px; }
+.week-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.w-pill {
+  padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 650;
+  border: 1px solid rgba(255,255,255,0.1); background: #1b232e; color: #9eb0c4;
+}
+.w-pill.push { background: rgba(245,166,35,0.14); border-color: rgba(245,166,35,0.36); color: #ffca6b; }
+.w-pill.pull { background: rgba(96,165,250,0.14); border-color: rgba(96,165,250,0.36); color: #93c5fd; }
+.w-pill.shld { background: rgba(52,211,153,0.13); border-color: rgba(52,211,153,0.35); color: #6ee7b7; }
+.w-pill.today { box-shadow: 0 0 0 2px #ffffff; color: #ffffff; }
+div[data-testid="stButton"] > button {
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+}
+</style>
+""",
+    unsafe_allow_html=True,
+)
+
+# ---------------------------------------------------------------------------
+# Workout Split Data (Exact 3 Groups × 3 Exercises × 3 Sets = 30 min/day)
+# ---------------------------------------------------------------------------
+TZ_TH = ZoneInfo("Asia/Bangkok")
+WEIGHT_LADDER = [1, 2, 3, 4, 5, 6, 7.5, 8, 9, 10, 12, 12.5, 14, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 40, 45, 50, 55, 60]
+TH_DAYS = ["จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์", "อาทิตย์"]  # weekday(): 0=Mon..6=Sun
+TH_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
+
+GROUPS = {
+    "A": {
+        "code": "A",
+        "tone": "push",
+        "color": "#ffca6b",
+        "tag": "กลุ่ม A · อก + หลังแขน",
+        "title": "อกกลาง + อกบน (ไม่ใช้ม้านั่ง) + หลังแขน",
+        "meta": "3 ท่า × 3 เซต = 9 เซต · ~27–29 นาที",
+        "items": [
+            {
+                "id": "d1_bench",
+                "name": "Dumbbell Bench Press",
+                "angle": "45°",
+                "angle_lbl": "มุมศอก 45°",
+                "target": "อกกลาง (Mid Pecs)",
+                "rx": "3 เซต × 8–10 ครั้ง · พัก 90 วิ",
+                "cue": "กางศอก ~45° ถนอมข้อไหล่ ลดช้าลงแนวนมแล้วดันขึ้น (ไม่มีม้านั่งราบใช้ Floor Press 0° แทนได้)",
+                "def_w": 10.0,
+                "def_r": 10,
+                "max_r": 10,
+            },
+            {
+                "id": "d1_upper_floor",
+                "name": "Reverse-Grip Dumbbell Floor Press",
+                "angle": "180°",
+                "angle_lbl": "หงายมือ 180° · ศอก 25°",
+                "target": "อกบน (ไม่ใช้ม้านั่ง)",
+                "rx": "3 เซต × 8–12 ครั้ง · พัก 90 วิ",
+                "cue": "หงายฝ่ามือเข้าหาใบหน้า หุบศอกชิดลำตัว ~25° แตะพื้นแถวชายโครงล่างแล้วดันเฉียงขึ้นเหนือไหปลาร้า (ตึงข้อมือใช้ 135°–150°)",
+                "def_w": 8.0,
+                "def_r": 10,
+                "max_r": 12,
+            },
+            {
+                "id": "d1_triceps",
+                "name": "Overhead Dumbbell Triceps Extension",
+                "angle": "30°",
+                "angle_lbl": "มุมศอก 30°",
+                "target": "หลังแขน (ไตรเซ็ปส์หัวยาว)",
+                "rx": "3 เซต × 10–15 ครั้ง · พัก 75 วิ",
+                "cue": "ประคองดัมเบลหลังหัว กางศอกพอดี ~30° พับลงลึกยืดหัวยาวเต็มพิกัดแล้วเหยียดขึ้นเกือบสุด",
+                "def_w": 8.0,
+                "def_r": 12,
+                "max_r": 15,
+            },
+        ],
+    },
+    "B": {
+        "code": "B",
+        "tone": "pull",
+        "color": "#93c5fd",
+        "tag": "กลุ่ม B · หลัง + หน้าแขน",
+        "title": "ปีก (0°) + หลังบน/ไหล่หลัง (90°) + หน้าแขน",
+        "meta": "3 ท่า × 3 เซต = 9 เซต · ~27–29 นาที",
+        "items": [
+            {
+                "id": "d2_row0",
+                "name": "ยืนโน้ม 45° · Bent-Over Row (ศอกแนบตัว)",
+                "angle": "0°",
+                "angle_lbl": "0° · ศอกแนบตัว",
+                "target": "ปีก (Lats)",
+                "rx": "3 เซต × 8–12 ครั้ง · พัก 90 วิ",
+                "cue": "ดึงลงหาสะโพก ศอกเฉียดลำตัว → เน้นปีก (Lats) เต็มๆ เล่นท่านี้ก่อนตอนแรงและหลังล่างยังสด",
+                "def_w": 10.0,
+                "def_r": 10,
+                "max_r": 12,
+            },
+            {
+                "id": "d2_row90",
+                "name": "ยืนโน้ม 45° · Bent-Over Row (ศอกกางออกข้าง)",
+                "angle": "90°",
+                "angle_lbl": "90° · ศอกกางออกข้าง",
+                "target": "หลังบน + ไหล่หลัง",
+                "rx": "3 เซต × 10–12 ครั้ง · พัก 90 วิ",
+                "cue": "ต้นแขนตั้งฉากลำตัว (90°) ดึงเข้าอกบนบีบสะบักค้าง 1 วิ (ลดน้ำหนักจากมุม 0° ลง ~15–20% เพื่อคุมฟอร์ม)",
+                "def_w": 8.0,
+                "def_r": 10,
+                "max_r": 12,
+            },
+            {
+                "id": "d2_curl",
+                "name": "Dumbbell Biceps Curl",
+                "angle": "180°",
+                "angle_lbl": "หงายมือ 180°",
+                "target": "หน้าแขน (Biceps)",
+                "rx": "3 เซต × 10–12 ครั้ง · พัก 75 วิ",
+                "cue": "หงายฝ่ามือสุดตลอดท่า ล็อกต้นแขนนิ่งข้างลำตัว คุมจังหวะลงช้าผ่านมุมศอก 90° (แรงบิดสูงสุด 100%)",
+                "def_w": 8.0,
+                "def_r": 10,
+                "max_r": 12,
+            },
+        ],
+    },
+    "C": {
+        "code": "C",
+        "tone": "shld",
+        "color": "#6ee7b7",
+        "tag": "กลุ่ม C · ไหล่ + สะพานคอ",
+        "title": "ไหล่หน้า + ไหล่ข้าง + สะพานคอ (Shrug)",
+        "meta": "3 ท่า × 3 เซต = 9 เซต · ~25–27 นาที",
+        "items": [
+            {
+                "id": "d3_press",
+                "name": "Dumbbell Shoulder Press",
+                "angle": "60°",
+                "angle_lbl": "มุมศอก 60°",
+                "target": "ไหล่หน้า + ไหล่รวม",
+                "rx": "3 เซต × 8–12 ครั้ง · พัก 90 วิ",
+                "cue": "วางศอกเฉียงมาข้างหน้า ~30° (ระนาบสะบัก 60°) สบายข้อไหล่กว่ากางแบน 90° คุม RIR 1–2 เก็บแรงให้วันอกพรุ่งนี้",
+                "def_w": 8.0,
+                "def_r": 10,
+                "max_r": 12,
+            },
+            {
+                "id": "d3_lateral",
+                "name": "Dumbbell Lateral Raise",
+                "angle": "30°",
+                "angle_lbl": "มุมแขน 30°",
+                "target": "ไหล่ข้าง (Side Delt)",
+                "rx": "3 เซต × 12–15 ครั้ง · พัก 75 วิ",
+                "cue": "เหวี่ยงแขนเฉียงไปด้านหน้า ~30° ยกถึงระดับไหล่ นำด้วยข้อศอก (ไม่ยักบ่า) สร้างความกว้างช่วงไหล่เต็มๆ",
+                "def_w": 5.0,
+                "def_r": 12,
+                "max_r": 15,
+            },
+            {
+                "id": "d3_shrug",
+                "name": "Shrug · สะพานคอ",
+                "angle": "0°",
+                "angle_lbl": "มุมโน้ม 0° (ยืนตรง)",
+                "target": "Trapezius บน (สะพานคอ)",
+                "rx": "3 เซต × 12–15 ครั้ง · พัก 75 วิ",
+                "cue": "แขนเหยียดตรง ยักบ่าขึ้นตรงๆ หาใบหู ค้างจุดบน 1 วิ ห้ามหมุนไหล่เป็นวงกลม",
+                "def_w": 12.5,
+                "def_r": 12,
+                "max_r": 15,
+            },
+        ],
+    },
+}
+
+# ---------------------------------------------------------------------------
+# Google Sheets (Apps Script) Helpers + Safe Local Fallback
+# ---------------------------------------------------------------------------
+def get_sheet_secrets() -> tuple[str, str]:
+    try:
+        url = str(st.secrets.get("SHEET_URL", "")).strip()
+        key = str(st.secrets.get("SHEET_KEY", "")).strip()
+        return url, key
+    except Exception:
+        return "", ""
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def fetch_sheet_rows(url: str, key: str) -> tuple[list[dict], str]:
+    if not url:
+        return [], ""
+    try:
+        resp = requests.get(url, params={"key": key}, timeout=12)
+        resp.raise_for_status()
+        data = resp.json()
+        if not data.get("ok"):
+            return [], f"Google Sheets ตอบกลับผิดพลาด: {data.get('error', 'Invalid key')}"
+        return list(data.get("rows", [])), ""
+    except Exception as exc:
+        return [], f"เชื่อมต่อ Google Sheets ไม่ได้ชั่วคราว ({exc})"
+
+
+def post_sheet_row(url: str, key: str, row: dict) -> tuple[bool, str]:
+    if not url:
+        return False, "local"
+    try:
+        resp = requests.post(url, json={"action": "append", "key": key, "row": row}, timeout=12)
+        resp.raise_for_status()
+        data = resp.json()
+        if data.get("ok"):
+            fetch_sheet_rows.clear()
+            return True, "synced"
+        return False, str(data.get("error", "API error"))
+    except Exception as exc:
+        return False, str(exc)
+
+
+def get_logs(url: str, key: str) -> tuple[list[dict], str]:
+    if "local_logs" not in st.session_state:
+        st.session_state.local_logs = []
+    if url:
+        rows, err = fetch_sheet_rows(url, key)
+        if not err:
+            return rows, ""
+        return st.session_state.local_logs, err
+    return st.session_state.local_logs, ""
+
+
+def save_workout_entry(url: str, key: str, row: dict) -> tuple[bool, str]:
+    # Always mirror in session state for instant zero-lag UI feedback
+    logs = st.session_state.setdefault("local_logs", [])
+    updated = False
+    for i in range(len(logs) - 1, -1, -1):
+        if logs[i].get("date") == row["date"] and logs[i].get("exercise_id") == row["exercise_id"]:
+            logs[i] = row
+            updated = True
+            break
+    if not updated:
+        logs.append(row)
+
+    if url:
+        return post_sheet_row(url, key, row)
+    return True, "local"
+
+
+def step_weight(cur_w: float, direction: int) -> float:
+    idx = len(WEIGHT_LADDER) - 1
+    for i, val in enumerate(WEIGHT_LADDER):
+        if val >= cur_w - 0.001:
+            idx = i
+            break
+    if abs(WEIGHT_LADDER[idx] - cur_w) > 0.01 and direction < 0:
+        idx = max(0, idx - 1)
+    else:
+        idx = max(0, min(len(WEIGHT_LADDER) - 1, idx + direction))
+    return float(WEIGHT_LADDER[idx])
+
+
+def format_weight(w: float) -> str:
+    return f"{int(w)}" if float(w).is_integer() else f"{w:g}"
+
+
+def get_today_th() -> dict:
+    now = dt.datetime.now(TZ_TH)
+    dow = now.weekday()  # 0=Mon .. 6=Sun
+    iso = now.strftime("%Y-%m-%d")
+    thai_date = f"วัน{TH_DAYS[dow]}ที่ {now.day} {TH_MONTHS[now.month - 1]} {now.year + 543}"
+    return {"now": now, "date": now.date(), "dow": dow, "iso": iso, "thai_date": thai_date}
+
+
+def resolve_today_group(today: dict, mode: str) -> str:
+    if mode == "6d":
+        # Mon/Thu -> A, Tue/Fri -> B, Wed/Sat -> C, Sun -> REST
+        return {0: "A", 1: "B", 2: "C", 3: "A", 4: "B", 5: "C", 6: "REST"}[today["dow"]]
+    # Continuous 7-day cycle anchored on Mon 2026-12-28 = A
+    anchor = dt.date(2026, 12, 28)
+    diff = (today["date"] - anchor).days
+    return ["A", "B", "C"][diff % 3]
+
+
+def find_last_log(logs: list[dict], ex_id: str) -> dict | None:
+    for r in reversed(logs):
+        if r.get("exercise_id") == ex_id:
+            return r
+    return None
+
+
+def find_today_log(logs: list[dict], ex_id: str, iso: str) -> dict | None:
+    for r in reversed(logs):
+        if r.get("exercise_id") == ex_id and str(r.get("date", ""))[:10] == iso:
+            return r
+    return None
+
+
+# ---------------------------------------------------------------------------
+# App Initialization
+# ---------------------------------------------------------------------------
+sheet_url, sheet_key = get_sheet_secrets()
+today = get_today_th()
+logs, sheet_err = get_logs(sheet_url, sheet_key)
+
+tab_today, tab_3d, tab_stats = st.tabs(
+    [
+        "📅 วันนี้เล่นอะไร · บันทึกอัตโนมัติ",
+        "🧊 โมเดล 3D ชีวกลศาสตร์",
+        "📈 สถิติ & ประวัติ (Sheets / Excel)",
+    ]
+)
+
+# ===========================================================================
+# TAB 1: Calendar-Aware Zero-Typing Auto Logger
+# ===========================================================================
+with tab_today:
+    mode_choice = st.session_state.get("cal_mode", "6d")
+    override = st.session_state.get("group_override", "AUTO")
+    auto_group = resolve_today_group(today, mode_choice)
+    active_code = auto_group if override == "AUTO" else override
+
+    if active_code == "REST":
+        st.markdown(
+            f"""
+            <div class="today-banner">
+              <span class="today-date-pill">📅 {today["thai_date"]}</span>
+              <h1 class="today-title">วันพักฟื้น / ยืดเหยียด 15 นาที</h1>
+              <p class="today-sub">ครบ 2 รอบในสัปดาห์นี้แล้ว หรือกดสลับกลุ่มฝึกได้ในเมนูด้านล่าง</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    else:
+        grp = GROUPS[active_code]
+        done_today = sum(1 for it in grp["items"] if find_today_log(logs, it["id"], today["iso"]))
+        st.markdown(
+            f"""
+            <div class="today-banner">
+              <span class="today-date-pill">📅 {today["thai_date"]} · ทำแล้ว {done_today}/3 ท่า</span>
+              <h1 class="today-title" style="color:{grp['color']};">{grp["tag"]}</h1>
+              <p class="today-sub">{grp["meta"]} · แตะเซต 1-2-3 บันทึกอัตโนมัติ</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        if sheet_err:
+            st.warning(sheet_err)
+
+        # Render 3 Clean Zero-Typing Automatic Exercise Cards
+        for idx, it in enumerate(grp["items"], start=1):
+            ex_id = it["id"]
+            last = find_last_log(logs, ex_id)
+            t_log = find_today_log(logs, ex_id, today["iso"])
+            w_key = f"w_{ex_id}"
+            r_key = f"r_{ex_id}"
+            s_key = f"sets_{today['iso']}_{ex_id}"
+
+            if w_key not in st.session_state:
+                st.session_state[w_key] = float(last["weight_kg"]) if last and last.get("weight_kg") else float(it["def_w"])
+            if r_key not in st.session_state:
+                st.session_state[r_key] = int(last["reps"]) if last and last.get("reps") else int(it["def_r"])
+            if s_key not in st.session_state:
+                st.session_state[s_key] = [bool(t_log), bool(t_log), bool(t_log)]
+
+            cur_w = float(st.session_state[w_key])
+            cur_r = int(st.session_state[r_key])
+            sets_done = st.session_state[s_key]
+
+            up_badge = ""
+            if last and str(last.get("date", ""))[:10] != today["iso"] and int(last.get("reps", 0)) >= it["max_r"]:
+                up_badge = '<span class="badge-up">🔥 +1 ขั้น</span>'
+
+            if t_log:
+                last_html = (
+                    f'<div class="ex-last ok">✓ บันทึกแล้ว: {format_weight(float(t_log["weight_kg"]))} กก. × '
+                    f'{int(t_log["reps"])}</div>'
+                )
+            elif last:
+                last_html = (
+                    f'<div class="ex-last">ล่าสุด ({str(last.get("date", ""))[:10]}): '
+                    f'<b>{format_weight(float(last["weight_kg"]))} กก. × {int(last["reps"])}</b></div>'
+                )
+            else:
+                last_html = f'<div class="ex-last">{it["rx"]}</div>'
+
+            st.markdown(
+                f"""
+                <div class="ex-card{' done' if t_log else ''}">
+                  <div class="ex-head">
+                    <div class="ex-title">{'✓ ' if t_log else f'{idx}. '}{it["name"]}</div>
+                    {last_html}
+                  </div>
+                  <div class="ex-badges">
+                    <span class="badge-ang">{it["angle_lbl"]}</span>
+                    <span class="badge-tgt">{it["target"]}</span>
+                    {up_badge}
+                  </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+            # Row 1: Zero-Typing Weight & Reps Stepper Buttons
+            col_wm, col_wv, col_wp, col_sp, col_rm, col_rv, col_rp = st.columns([0.65, 1.35, 0.65, 0.25, 0.65, 1.35, 0.65])
+            with col_wm:
+                if st.button("−", key=f"wm_{ex_id}", use_container_width=True):
+                    st.session_state[w_key] = step_weight(cur_w, -1)
+                    st.rerun()
+            with col_wv:
+                st.markdown(f'<div class="stp-box">{format_weight(cur_w)}<small>กก.</small></div>', unsafe_allow_html=True)
+            with col_wp:
+                if st.button("＋", key=f"wp_{ex_id}", use_container_width=True):
+                    st.session_state[w_key] = step_weight(cur_w, 1)
+                    st.rerun()
+            with col_rm:
+                if st.button("−", key=f"rm_{ex_id}", use_container_width=True):
+                    st.session_state[r_key] = max(4, cur_r - 1)
+                    st.rerun()
+            with col_rv:
+                st.markdown(f'<div class="stp-box">{cur_r}<small>ครั้ง</small></div>', unsafe_allow_html=True)
+            with col_rp:
+                if st.button("＋", key=f"rp_{ex_id}", use_container_width=True):
+                    st.session_state[r_key] = min(25, cur_r + 1)
+                    st.rerun()
+
+            # Row 2: Automatic 3-Set Buttons (Set 3 Auto-Saves!) + 1-Tap Instant Log
+            c_s1, c_s2, c_s3, c_go = st.columns([1, 1, 1, 1.55])
+            trigger_save = False
+            for s_idx, col_s in enumerate([c_s1, c_s2, c_s3]):
+                with col_s:
+                    lbl = f"{'✓ ' if sets_done[s_idx] else ''}เซต {s_idx + 1}"
+                    if st.button(lbl, key=f"s{s_idx}_{ex_id}", use_container_width=True):
+                        sets_done[s_idx] = not sets_done[s_idx]
+                        st.session_state[s_key] = sets_done
+                        if all(sets_done):
+                            trigger_save = True
+                        else:
+                            st.rerun()
+            with c_go:
+                go_lbl = (
+                    f"✓ อัปเดต ({format_weight(cur_w)} กก.)"
+                    if t_log
+                    else f"⚡ จบ 3 เซต ({format_weight(cur_w)} กก.)"
+                )
+                if st.button(go_lbl, key=f"go_{ex_id}", type="primary", use_container_width=True):
+                    st.session_state[s_key] = [True, True, True]
+                    trigger_save = True
+
+            if trigger_save:
+                entry = {
+                    "timestamp": dt.datetime.now(TZ_TH).isoformat(timespec="seconds"),
+                    "date": today["iso"],
+                    "group": grp["code"],
+                    "exercise_id": ex_id,
+                    "exercise": it["name"],
+                    "angle": it["angle"],
+                    "weight_kg": cur_w,
+                    "reps": cur_r,
+                    "sets": 3,
+                    "source": "streamlit-auto",
+                }
+                ok, status = save_workout_entry(sheet_url, sheet_key, entry)
+                if ok and status == "synced":
+                    st.toast(f"☁️ บันทึกเข้า Google Sheets แล้ว: {it['name']} ({format_weight(cur_w)} กก. × {cur_r})", icon="✅")
+                elif ok:
+                    st.toast(f"💾 บันทึกแล้ว: {it['name']} ({format_weight(cur_w)} กก. × {cur_r})", icon="✅")
+                else:
+                    st.error(f"ซิงก์เข้า Google Sheets ไม่สำเร็จ ({status}) แต่เก็บไว้ในหน้าจอนี้แล้ว")
+                st.rerun()
+
+            st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+    # Collapsed Drawer for Calendar Mode, Day Override, Week Strip & Google Sheets Setup
+    with st.expander("⚙️ ปฏิทิน · เปลี่ยนกลุ่มวันนี้ & ตั้งค่า Sheets", expanded=False):
+        c_mode, c_pick = st.columns([1.3, 1.4])
+        with c_mode:
+            st.radio(
+                "โหมดปฏิทิน",
+                options=["6d", "7d"],
+                format_func=lambda x: "6 วัน + พักอาทิตย์" if x == "6d" else "7 วันต่อเนื่อง (A→B→C)",
+                horizontal=True,
+                key="cal_mode",
+            )
+        with c_pick:
+            st.radio(
+                "กลุ่มวันนี้",
+                options=["AUTO", "A", "B", "C"],
+                format_func=lambda x: "อัตโนมัติ" if x == "AUTO" else f"กลุ่ม {x}",
+                horizontal=True,
+                key="group_override",
+            )
+        week_days = [
+            (0, "จ.", "A อก", "push"),
+            (1, "อ.", "B หลัง", "pull"),
+            (2, "พ.", "C ไหล่", "shld"),
+            (3, "พฤ.", "A อก", "push"),
+            (4, "ศ.", "B หลัง", "pull"),
+            (5, "ส.", "C ไหล่", "shld"),
+            (6, "อา.", "พักฟื้น" if mode_choice == "6d" else "วนต่อ", "" if mode_choice == "6d" else "push"),
+        ]
+        pills_html = "".join(
+            f'<span class="w-pill {cls}{" today" if d_idx == today["dow"] else ""}">{dow_lbl} {lbl}</span>'
+            for d_idx, dow_lbl, lbl, cls in week_days
+        )
+        st.markdown(f'<div class="week-strip">{pills_html}</div>', unsafe_allow_html=True)
+        if sheet_url:
+            st.caption("☁️ เชื่อมต่อ Google Sheets แล้ว (ซิงก์อัตโนมัติทุกครั้งที่กดบันทึก)")
+        else:
+            st.markdown(
+                """
+วาง 2 บรรทัดนี้ใน **Streamlit Cloud → Settings → Secrets** เพื่อซิงก์เข้า Google Sheets:
+```toml
+SHEET_URL = "https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec"
+SHEET_KEY = "my-gym-2026"
+```
+"""
+            )
+
+# ===========================================================================
+# TAB 2: Embedded 3D Biomechanics Studio
+# ===========================================================================
+with tab_3d:
+    html_path = Path(__file__).parent / "upper-body-biomechanics-3d.html"
+    if html_path.exists():
+        html_src = html_path.read_text(encoding="utf-8")
+        components.html(html_src, height=920, scrolling=True)
+    else:
+        st.error("ไม่พบไฟล์ `upper-body-biomechanics-3d.html` ในโฟลเดอร์เดียวกับ `app.py`")
+
+# ===========================================================================
+# TAB 3: Statistics, Progression Chart & Excel CSV Export
+# ===========================================================================
+with tab_stats:
+    h_left, h_right = st.columns([3, 1])
+    with h_left:
+        st.subheader("📈 สถิติ & พัฒนาการน้ำหนัก (Google Sheets / Excel)")
+    with h_right:
+        if st.button("🔄 รีเฟรชจาก Sheets", use_container_width=True):
+            fetch_sheet_rows.clear()
+            st.rerun()
+
+    if not logs:
+        st.info("ยังไม่มีข้อมูลการฝึก — กลับไปที่แท็บ **วันนี้เล่นอะไร** แล้วกดปุ่มเซต 1-2-3 หรือ **⚡ บันทึกครบ 3 เซต** ได้เลยครับ")
+    else:
+        df = pd.DataFrame(logs)
+        for col in ["date", "group", "exercise", "angle", "weight_kg", "reps", "sets"]:
+            if col not in df.columns:
+                df[col] = ""
+        df["weight_kg"] = pd.to_numeric(df["weight_kg"], errors="coerce").fillna(0.0)
+        df["reps"] = pd.to_numeric(df["reps"], errors="coerce").fillna(0).astype(int)
+        df["sets"] = pd.to_numeric(df["sets"], errors="coerce").fillna(3).astype(int)
+        df = df.sort_values("date")
+
+        week_ago = (today["date"] - dt.timedelta(days=6)).strftime("%Y-%m-%d")
+        sets_7d = int(df.loc[df["date"] >= week_ago, "sets"].sum())
+
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("จำนวนวันที่ฝึก", f"{df['date'].nunique()} วัน")
+        m2.metric("เซตรวม 7 วันล่าสุด", f"{sets_7d} เซต")
+        m3.metric("บันทึกทั้งหมด", f"{len(df)} รายการ")
+        m4.metric("น้ำหนักสูงสุดที่บันทึก", f"{format_weight(float(df['weight_kg'].max()))} กก.")
+
+        ex_list = list(dict.fromkeys(df["exercise"].dropna().tolist()))
+        if ex_list:
+            picked_ex = st.selectbox("ดูกราฟพัฒนาการน้ำหนักตามท่าฝึก", ex_list)
+            sub = df[df["exercise"] == picked_ex].groupby("date", as_index=False)["weight_kg"].max()
+            if len(sub) >= 1:
+                st.line_chart(sub.set_index("date")["weight_kg"], height=260)
+
+        show_cols = ["date", "group", "exercise", "angle", "weight_kg", "reps", "sets"]
+        st.dataframe(
+            df[show_cols].iloc[::-1].rename(
+                columns={
+                    "date": "วันที่",
+                    "group": "กลุ่ม",
+                    "exercise": "ท่าฝึก",
+                    "angle": "มุม",
+                    "weight_kg": "น้ำหนัก (กก.)",
+                    "reps": "ครั้ง",
+                    "sets": "เซต",
+                }
+            ),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+        csv_bytes = df[show_cols].to_csv(index=False).encode("utf-8-sig")
+        st.download_button(
+            label="📥 ดาวน์โหลด CSV (เปิดใน Microsoft Excel)",
+            data=csv_bytes,
+            file_name=f"workout-log-{today['iso']}.csv",
+            mime="text/csv",
+            use_container_width=True,
+        )
