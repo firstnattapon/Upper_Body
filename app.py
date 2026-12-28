@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -32,7 +33,21 @@ st.markdown(
   --muted: #93a4b8;
 }
 .stApp { background-color: var(--bg); color: var(--text); }
-.block-container { max-width: 1120px; padding-top: 1.2rem; padding-bottom: 3rem; }
+header[data-testid="stHeader"] {
+  background: rgba(12,16,21,0.88) !important;
+  backdrop-filter: blur(10px);
+}
+.block-container {
+  max-width: 1120px;
+  padding-top: 3.75rem !important;
+  padding-bottom: 3rem !important;
+}
+div[data-testid="stTabs"] button[data-baseweb="tab"] {
+  padding-top: 8px !important;
+  padding-bottom: 10px !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
 .today-banner {
   background: linear-gradient(180deg, rgba(245,166,35,0.09), rgba(20,26,34,0.96) 72%);
   border: 1px solid rgba(245,166,35,0.34);
@@ -260,39 +275,113 @@ GROUPS = {
 # ---------------------------------------------------------------------------
 def get_sheet_secrets() -> tuple[str, str]:
     try:
-        url = str(st.secrets.get("SHEET_URL", "")).strip()
-        key = str(st.secrets.get("SHEET_KEY", "")).strip()
+        url = str(st.secrets.get("SHEET_URL", "")).strip().strip('"').strip("'")
+        key = str(st.secrets.get("SHEET_KEY", "")).strip().strip('"').strip("'")
         return url, key
     except Exception:
         return "", ""
 
 
+def _validate_sheet_url(url: str) -> str:
+    if not url:
+        return ""
+    if "docs.google.com/spreadsheets" in url:
+        return (
+            "ลิงก์ SHEET_URL เป็นลิงก์หน้า Google Sheets ไม่ใช่ลิงก์ Web App — "
+            "ไปที่ Apps Script → การทำให้ใช้งานได้ (Deploy) → ก๊อป Web app URL ที่ลงท้ายด้วย /exec"
+        )
+    if "/edit" in url or url.endswith("/dev"):
+        return (
+            "ลิงก์ SHEET_URL ต้องเป็น Web app URL ที่ลงท้ายด้วย /exec "
+            "(ไม่ใช่ /edit หรือ /dev)"
+        )
+    return ""
+
+
+def _parse_apps_script_response(resp: requests.Response) -> tuple[dict | None, str]:
+    raw = (resp.text or "").strip()
+    final_url = str(getattr(resp, "url", "") or "")
+    low = raw[:600].lower()
+    if (
+        "accounts.google.com" in final_url
+        or "servicelogin" in low
+        or "<html" in low
+        or "<!doctype html" in low
+    ):
+        if "script function not found" in low:
+            return None, "ไม่พบฟังก์ชัน doGet/doPost ใน Apps Script — ตรวจสอบว่าวางโค้ด apps_script.gs ครบและกดบันทึกแล้ว"
+        return (
+            None,
+            "Google Apps Script ส่งหน้าล็อกอินกลับมาแทน JSON — "
+            "ไปที่ Apps Script → การทำให้ใช้งานได้ (Deploy) → จัดการการทำให้ใช้งานได้ → "
+            "แก้ 'ผู้ที่มีสิทธิ์เข้าถึง (Who has access)' เป็น 'ทุกคน (Anyone)' แล้วกดบันทึก (จากนั้นกด 🔄 ลองใหม่)",
+        )
+    if not raw:
+        return None, "Google Apps Script ตอบกลับเป็นค่าว่าง — ตรวจสอบการ Deploy เป็น Web App อีกครั้ง"
+    try:
+        return json.loads(raw), ""
+    except Exception as exc:
+        return None, f"Google Apps Script ตอบกลับไม่ใช่ JSON ({exc})"
+
+
 @st.cache_data(ttl=60, show_spinner=False)
+def _fetch_sheet_rows_cached(url: str, key: str) -> list[dict]:
+    resp = requests.get(
+        url,
+        params={"key": key},
+        headers={"Accept": "application/json"},
+        allow_redirects=True,
+        timeout=15,
+    )
+    resp.raise_for_status()
+    data, parse_err = _parse_apps_script_response(resp)
+    if parse_err:
+        raise ValueError(parse_err)
+    if not data or not data.get("ok"):
+        raise ValueError(f"Google Sheets ตอบกลับผิดพลาด: {(data or {}).get('error', 'Invalid key')}")
+    return list(data.get("rows", []))
+
+
 def fetch_sheet_rows(url: str, key: str) -> tuple[list[dict], str]:
     if not url:
         return [], ""
+    url_err = _validate_sheet_url(url)
+    if url_err:
+        return [], url_err
     try:
-        resp = requests.get(url, params={"key": key}, timeout=12)
-        resp.raise_for_status()
-        data = resp.json()
-        if not data.get("ok"):
-            return [], f"Google Sheets ตอบกลับผิดพลาด: {data.get('error', 'Invalid key')}"
-        return list(data.get("rows", [])), ""
+        return _fetch_sheet_rows_cached(url, key), ""
+    except ValueError as exc:
+        return [], str(exc)
     except Exception as exc:
         return [], f"เชื่อมต่อ Google Sheets ไม่ได้ชั่วคราว ({exc})"
+
+
+fetch_sheet_rows.clear = _fetch_sheet_rows_cached.clear
 
 
 def post_sheet_row(url: str, key: str, row: dict) -> tuple[bool, str]:
     if not url:
         return False, "local"
+    url_err = _validate_sheet_url(url)
+    if url_err:
+        return False, url_err
     try:
-        resp = requests.post(url, json={"action": "append", "key": key, "row": row}, timeout=12)
+        payload = json.dumps({"action": "append", "key": key, "row": row}, ensure_ascii=False)
+        resp = requests.post(
+            url,
+            data=payload.encode("utf-8"),
+            headers={"Content-Type": "text/plain; charset=utf-8", "Accept": "application/json"},
+            allow_redirects=True,
+            timeout=15,
+        )
         resp.raise_for_status()
-        data = resp.json()
-        if data.get("ok"):
+        data, parse_err = _parse_apps_script_response(resp)
+        if parse_err:
+            return False, parse_err
+        if data and data.get("ok"):
             fetch_sheet_rows.clear()
             return True, "synced"
-        return False, str(data.get("error", "API error"))
+        return False, str((data or {}).get("error", "API error"))
     except Exception as exc:
         return False, str(exc)
 
@@ -424,7 +513,13 @@ with tab_today:
         )
 
         if sheet_err:
-            st.warning(sheet_err)
+            w_col, r_col = st.columns([4.2, 1])
+            with w_col:
+                st.warning(sheet_err)
+            with r_col:
+                if st.button("🔄 ลองใหม่", key="retry_sheets", use_container_width=True):
+                    fetch_sheet_rows.clear()
+                    st.rerun()
 
         # Render 3 Clean Zero-Typing Automatic Exercise Cards
         for idx, it in enumerate(grp["items"], start=1):
