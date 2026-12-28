@@ -55,29 +55,37 @@ p{margin:0}
 .brand-txt strong{font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--text)}
 .brand-txt span{font-size:11px;color:var(--muted);letter-spacing:.01em}
 
-/* Top 5 Segmented Control (4 Body Parts + 2-Day Plan) */
+/* Top 6 Segmented Control (4 Body Parts + Plan + Learning Guide) */
 .cat-tabs{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;
   background:var(--surface);border:1px solid var(--border);
-  border-radius:12px;padding:3px;min-width:min(100%,520px);flex:1 1 460px;max-width:650px;
+  border-radius:12px;padding:3px;min-width:min(100%,580px);flex:1 1 520px;max-width:780px;
 }
 .cat-tabs button{
-  padding:7px 6px;border-radius:9px;text-align:center;min-width:0;
+  padding:7px 5px;border-radius:9px;text-align:center;min-width:0;
   transition:background .16s ease,color .16s ease,box-shadow .16s ease;
   color:var(--muted);
 }
 .cat-tabs button:hover{color:var(--text);background:rgba(255,255,255,.04)}
-.cat-tabs button b{display:block;font-size:12.5px;font-weight:650;line-height:1.25;white-space:nowrap}
-.cat-tabs button small{display:block;font-size:10.5px;opacity:.78;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-tabs button b{display:block;font-size:12px;font-weight:650;line-height:1.25;white-space:nowrap}
+.cat-tabs button small{display:block;font-size:10px;opacity:.78;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cat-tabs button[data-cat=plan]{
   background:rgba(245,166,35,.06);
 }
 .cat-tabs button[data-cat=plan] b{color:#f3d293}
+.cat-tabs button[data-cat=learn]{
+  background:rgba(52,211,153,.06);
+}
+.cat-tabs button[data-cat=learn] b{color:#7ee8c0}
 .cat-tabs button[aria-pressed=true]{
   background:var(--surface-3);color:var(--text);
   box-shadow:inset 0 0 0 1px rgba(245,166,35,.42),0 2px 8px rgba(0,0,0,.28);
 }
 .cat-tabs button[aria-pressed=true] b{color:var(--accent)}
+.cat-tabs button[data-cat=learn][aria-pressed=true]{
+  box-shadow:inset 0 0 0 1px rgba(52,211,153,.48),0 2px 8px rgba(0,0,0,.28);
+}
+.cat-tabs button[data-cat=learn][aria-pressed=true] b{color:#6ee7b7}
 
 /* Exercise Sub-Tab Strip */
 .subbar{
@@ -267,7 +275,25 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
 #tn{font-size:20px;font-weight:750;color:#ff6b6b;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
 .tq-track{height:8px;border-radius:999px;background:var(--surface-3);overflow:hidden}
 .tq-track u{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f5a623,#ff4d4f);transition:width .1s linear}
+.tq-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tq-phase{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.35;
+  border:1px solid rgba(255,255,255,.12);background:var(--surface-2);color:#d7e1ec;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.tq-phase.peak{background:rgba(255,77,79,.16);border-color:rgba(255,77,79,.42);color:#ff8a8a}
+.tq-phase.stretch{background:rgba(245,166,35,.15);border-color:rgba(245,166,35,.40);color:#ffd07a}
+.tq-phase.squeeze{background:rgba(250,204,21,.14);border-color:rgba(250,204,21,.38);color:#fde047}
+.tq-phase.stop{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.38);color:#6ee7b7}
+.tq-phase.mid{background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.28);color:#cbd5e1}
 #tqNote{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.tq-stop{
+  margin-top:8px;padding:8px 10px;border-radius:var(--radius-sm);
+  background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.26);
+  font-size:12px;line-height:1.5;color:#c7f5e4;
+}
+.tq-stop b{color:#6ee7b7}
 
 /* Muscle Activation Breakdown Card */
 .m-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
@@ -806,14 +832,268 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
   .plan-grid.cols3 .p-jump{min-width:56px;padding:6px 6px}
 }
 
+/* Learning Guide View */
+.learn-view{
+  max-width:1120px;margin:0 auto;padding:18px 16px 48px;
+  display:flex;flex-direction:column;gap:16px;
+}
+.learn-hero{
+  background:linear-gradient(155deg,rgba(52,211,153,.11),rgba(21,27,35,.96) 58%,rgba(245,166,35,.07));
+  border:1px solid rgba(52,211,153,.32);border-radius:var(--radius-xl);
+  padding:20px 22px;display:flex;flex-direction:column;gap:10px;
+}
+.learn-pill{
+  display:inline-flex;align-items:center;gap:6px;width:fit-content;
+  padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.38);color:#6ee7b7;
+}
+.learn-hero h1{margin:0;font-size:23px;font-weight:800;line-height:1.28;letter-spacing:-.015em;color:#f3f7fb}
+.learn-hero h1 em{font-style:normal;color:var(--accent)}
+.learn-hero p{margin:0;font-size:13.8px;line-height:1.68;color:#cdd8e5;max-width:86ch}
+.learn-hero p b{color:#ffffff}
+.learn-core{
+  margin-top:4px;padding:11px 14px;border-radius:var(--radius-md);
+  background:rgba(245,166,35,.09);border:1px solid rgba(245,166,35,.30);
+  font-size:13.2px;line-height:1.6;color:#f6e2bb;
+}
+.learn-core b{color:#ffca6b}
+.learn-sec{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-xl);padding:18px 20px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.learn-sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.learn-sec-head h2{margin:0;font-size:18px;font-weight:800;line-height:1.3;color:#f3f7fb}
+.learn-sec-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:25px;height:25px;border-radius:8px;margin-right:8px;vertical-align:middle;
+  background:rgba(245,166,35,.16);border:1px solid rgba(245,166,35,.4);
+  color:var(--accent);font-size:13px;font-weight:800;
+}
+.learn-sec-sub{margin:4px 0 0;font-size:13.2px;color:var(--muted);line-height:1.6}
+.plane-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.plane-card{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:15px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.plane-card.sag{border-top:3px solid #f5a623}
+.plane-card.fro{border-top:3px solid #34d399}
+.plane-card.tra{border-top:3px solid #60a5fa}
+.plane-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.plane-title b{display:block;font-size:15px;font-weight:750;color:#f2f6fa}
+.plane-title small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.plane-svg{width:64px;height:64px;flex:0 0 auto;border-radius:11px;background:#10151c;border:1px solid rgba(255,255,255,.08)}
+.plane-list{display:flex;flex-direction:column;gap:7px}
+.plane-item{
+  padding:8px 10px;border-radius:var(--radius-sm);
+  background:#121821;border:1px solid rgba(255,255,255,.07);
+  font-size:12.8px;line-height:1.5;color:#d6e0ea;
+}
+.plane-item b{color:#ffffff}
+.plane-item .m-tag{
+  display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;
+  font-size:11.5px;font-weight:700;background:rgba(245,166,35,.14);color:#ffca6b;
+  border:1px solid rgba(245,166,35,.32);
+}
+.plane-card.fro .m-tag{background:rgba(52,211,153,.14);color:#6ee7b7;border-color:rgba(52,211,153,.34)}
+.plane-card.tra .m-tag{background:rgba(96,165,250,.14);color:#93c5fd;border-color:rgba(96,165,250,.34)}
+.plane-trick{
+  padding:8px 10px;border-radius:var(--radius-sm);
+  background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.28);
+  font-size:12.2px;line-height:1.55;color:#c7f5e4;
+}
+.plane-trick b{color:#6ee7b7}
+.plane-jumps{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.learn-jump{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 10px;border-radius:9px;font-size:11.8px;font-weight:700;
+  background:#151c26;border:1px solid rgba(245,166,35,.35);color:#ffca6b;
+  transition:background .15s ease,transform .12s ease,border-color .15s ease;
+}
+.learn-jump:hover{background:rgba(245,166,35,.14);border-color:rgba(245,166,35,.6);transform:translateY(-1px)}
+.learn-jump svg{width:13px;height:13px;flex:0 0 auto}
+.equip-note{
+  padding:11px 14px;border-radius:var(--radius-md);
+  background:rgba(96,165,250,.09);border:1px solid rgba(96,165,250,.28);
+  font-size:12.8px;line-height:1.6;color:#d6e7fc;
+}
+.equip-note b{color:#93c5fd}
+.rule90-banner{
+  display:grid;grid-template-columns:1fr;gap:12px;align-items:center;
+  padding:14px;border-radius:var(--radius-lg);
+  background:#11161e;border:1px solid rgba(255,255,255,.08);
+}
+.rule90-svg{width:100%;max-width:340px;height:auto;justify-self:center;display:block}
+.rule90-copy p{margin:0 0 8px;font-size:13.2px;line-height:1.62;color:#ced9e5}
+.rule90-copy p:last-child{margin-bottom:0}
+.rule90-copy b{color:#ffffff}
+.mech-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.mech-card{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:var(--radius-md);padding:13px 14px;
+  display:flex;gap:11px;align-items:flex-start;
+}
+.mech-num{
+  width:26px;height:26px;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;font-size:12.5px;font-weight:800;
+  background:rgba(245,166,35,.16);border:1px solid rgba(245,166,35,.42);color:var(--accent);
+}
+.mech-body b{display:block;font-size:13.5px;color:#f3f7fb;margin-bottom:4px}
+.mech-body p{margin:0;font-size:12.6px;line-height:1.58;color:#b8c6d6}
+.mech-body strong{color:#ffca6b}
+.rule90-foot{
+  padding:10px 13px;border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.035);border-left:3px solid var(--accent);
+  font-size:12.4px;line-height:1.58;color:#c2cfdd;
+}
+.chk-list{display:grid;grid-template-columns:1fr;gap:10px}
+.chk-card{
+  padding:13px 15px;border-radius:var(--radius-md);
+  background:var(--surface-2);border:1px solid rgba(245,166,35,.26);
+  display:flex;gap:11px;align-items:flex-start;
+}
+.chk-q{
+  padding:3px 9px;border-radius:8px;flex:0 0 auto;
+  background:rgba(245,166,35,.16);color:#ffca6b;font-size:12px;font-weight:800;
+}
+.chk-txt b{display:block;font-size:13.8px;color:#f3f7fb;margin-bottom:3px}
+.chk-txt span{font-size:12.6px;color:#b6c4d4;line-height:1.55}
+.chk-sim{
+  margin-top:4px;padding:15px;border-radius:var(--radius-lg);
+  background:linear-gradient(180deg,rgba(245,166,35,.06),#11161e 65%);
+  border:1px solid rgba(245,166,35,.28);
+  display:flex;flex-direction:column;gap:12px;
+}
+.chk-sim-title{font-size:14px;font-weight:750;color:#ffca6b}
+.chk-step-lbl{font-size:12px;font-weight:700;color:#b6c4d4;margin-bottom:6px}
+.chk-opts{display:flex;flex-wrap:wrap;gap:6px}
+.chk-opt{
+  padding:7px 11px;border-radius:9px;font-size:12.2px;font-weight:650;
+  background:var(--surface-2);border:1px solid var(--border);color:#cfd9e5;
+  text-align:left;transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.chk-opt:hover{border-color:rgba(255,255,255,.22);color:#fff}
+.chk-opt[aria-pressed=true]{
+  background:rgba(245,166,35,.16);border-color:rgba(245,166,35,.55);color:#ffda8a;
+}
+.chk-res{
+  padding:13px 15px;border-radius:var(--radius-md);
+  background:#151c26;border:1px solid rgba(52,211,153,.34);
+  display:flex;flex-direction:column;gap:7px;
+}
+.chk-res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chk-res-muscles{font-size:15px;font-weight:800;color:#6ee7b7}
+.chk-res p{margin:0;font-size:12.6px;line-height:1.58;color:#cdd8e4}
+.chk-res p b{color:#f3f7fb}
+
+.learn-studio{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.learn-stage-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.learn-side-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.learn-stage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.learn-stage-head h2{margin:0;font-size:19px;font-weight:800;line-height:1.28;color:#f3f7fb}
+.learn-stage-head h2 em{display:block;margin-top:3px;font-style:normal;font-size:12.5px;font-weight:500;color:var(--muted)}
+.l-legend{
+  display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:#b8c7d8;
+  padding:8px 11px;border-radius:var(--radius-md);
+  background:#11161e;border:1px solid rgba(255,255,255,.07);
+}
+.l-legend span{display:inline-flex;align-items:center;gap:5px}
+.l-swatch{width:10px;height:10px;border-radius:3px;display:inline-block}
+.l-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.l-seg button{
+  padding:9px 10px;border-radius:10px;text-align:left;
+  background:var(--surface-2);border:1px solid var(--border);color:#cfd9e5;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.l-seg button:hover{border-color:rgba(255,255,255,.22);color:#fff}
+.l-seg button[aria-pressed=true]{
+  background:rgba(245,166,35,.15);border-color:rgba(245,166,35,.55);color:#ffda8a;
+}
+.l-seg button b{display:block;font-size:12.8px;line-height:1.3}
+.l-seg button small{display:block;font-size:11px;opacity:.82;margin-top:2px}
+.l-slider-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.l-slider-row label{font-size:12.5px;font-weight:650;color:#d6e0ea}
+.l-slider-row b{font-size:18px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.l-range{
+  -webkit-appearance:none;appearance:none;width:100%;height:26px;margin:0 0 8px;
+  background:transparent;cursor:pointer;
+}
+.l-range::-webkit-slider-runnable-track{
+  height:6px;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent) 0%,var(--accent) var(--fill,50%),#25303f var(--fill,50%),#25303f 100%);
+}
+.l-range::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;
+  margin-top:-7px;background:#fff;border:3px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.45);
+}
+.l-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}
+.l-presets button{
+  padding:7px 6px;border-radius:9px;text-align:center;
+  background:var(--surface-2);border:1px solid var(--border);color:#cfd9e5;
+}
+.l-presets button:hover{border-color:rgba(255,255,255,.22);color:#fff}
+.l-presets button[aria-pressed=true]{
+  background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.52);color:#6ee7b7;
+}
+.l-presets button b{display:block;font-size:13px;font-weight:750}
+.l-presets button small{display:block;font-size:10.5px;opacity:.82;margin-top:1px}
+.l-zone-banner{
+  padding:10px 12px;border-radius:var(--radius-md);font-size:12.8px;font-weight:700;line-height:1.45;
+  border:1px solid rgba(52,211,153,.38);background:rgba(52,211,153,.11);color:#8af0c9;
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.l-zone-banner.over90{
+  border-color:rgba(245,166,35,.48);background:rgba(245,166,35,.13);color:#ffd584;
+}
+.l-mech-list{display:flex;flex-direction:column;gap:7px}
+.l-mech-item{
+  padding:9px 11px;border-radius:var(--radius-sm);
+  background:var(--surface-2);border:1px solid var(--border);
+  font-size:12.2px;line-height:1.5;color:#b8c7d7;
+  transition:border-color .18s ease,background .18s ease;
+}
+.l-mech-item b{color:#edf2f7}
+.l-mech-item.lit{
+  border-color:rgba(245,166,35,.55);background:rgba(245,166,35,.10);color:#f3e2be;
+}
+.l-mech-item.lit b{color:#ffca6b}
+.l-bars{display:flex;flex-direction:column;gap:8px}
+.l-tip{margin:8px 0 0;font-size:12.4px;line-height:1.58;color:#c0cedd}
+.l-tip b{color:#f3f7fb}
+.l-summary-toggle{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  padding:12px 16px;border-radius:var(--radius-lg);
+  background:var(--surface);border:1px solid var(--border);color:#dfe8f2;
+  font-size:13.8px;font-weight:750;text-align:left;
+}
+.l-summary-toggle:hover{border-color:rgba(255,255,255,.2)}
+.l-summary-toggle small{font-size:12px;font-weight:500;color:var(--muted)}
+.learn-hero.compact{padding:15px 18px;gap:6px}
+.learn-hero.compact h1{font-size:20px}
+.learn-hero.compact p{font-size:13px}
+
+@media (min-width:860px){
+  .learn-view{padding:18px 20px 52px}
+  .learn-studio{grid-template-columns:minmax(0,1.22fr) minmax(320px,.92fr);gap:18px}
+  .plane-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rule90-banner{grid-template-columns:320px minmax(0,1fr);gap:18px}
+  .mech-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .chk-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 /* Narrow Mobile Tuning */
 @media (max-width:600px){
   .topbar-in{padding:9px 12px;gap:8px}
   .brand-txt span{display:none}
-  .cat-tabs{min-width:100%;max-width:none;grid-template-columns:1.12fr .76fr .72fr .76fr 1.34fr;gap:3px}
-  .cat-tabs button{padding:6px 2px}
+  .cat-tabs{min-width:100%;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .cat-tabs button{padding:6px 3px}
   .cat-tabs button b{font-size:11.5px}
   .cat-tabs button small{font-size:9.5px}
+  .learn-view{padding:12px 12px 40px;gap:12px}
+  .learn-hero{padding:15px}
+  .learn-hero h1{font-size:18.5px}
+  .learn-sec{padding:14px}
   .subbar{padding:0 12px 9px}
   .ex-tabs button{flex:0 0 auto;min-width:max-content;padding:7px 12px}
   .ex-tabs.cols3 button{min-width:max-content}
@@ -882,15 +1162,18 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
       <button class="back-plan hidden" id="backPlanBtn" type="button">← กลับตารางทุกวัน</button>
     </div>
 
-    <div id="v">
-      <div id="badge"></div>
-      <div id="ctrl"><button id="btnPause" aria-pressed="false"><span id="pauseIco" aria-hidden="true"></span><span id="pauseTxt">ค้างจุดสำคัญ</span></button></div>
-      <div id="hint">ลากหมุนดูได้ 360° · เส้นส้ม = แนวมุม · ลูกศรแดง = แรง g</div>
-      <div id="camCtrl" aria-label="มุมกล้อง">
-        <button data-cam="front">หน้า</button>
-        <button data-cam="side">ข้าง</button>
-        <button data-cam="back">หลัง</button>
-        <button data-cam="reset">รีเซ็ต</button>
+    <div id="studioStageSlot">
+      <div id="v">
+        <div id="badge"></div>
+        <div id="ctrl"><button id="btnPause" aria-pressed="false"><span id="pauseIco" aria-hidden="true"></span><span id="pauseTxt">ค้างจุดสำคัญ</span></button></div>
+        <div id="hint">ลากหมุนดูได้ 360° · เส้นส้ม = แนวมุม · ลูกศรแดง = แรง g</div>
+        <div id="camCtrl" aria-label="มุมกล้อง">
+          <button data-cam="front">หน้า</button>
+          <button data-cam="side">ข้าง</button>
+          <button data-cam="top">บน</button>
+          <button data-cam="back">หลัง</button>
+          <button data-cam="reset">รีเซ็ต</button>
+        </div>
       </div>
     </div>
 
@@ -918,7 +1201,9 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
         <b id="tn"></b>
       </div>
       <div class="tq-track"><u id="tq"></u></div>
+      <div class="tq-meta"><span id="tqPhase" class="tq-phase mid"></span></div>
       <p id="tqNote"></p>
+      <div id="tqStop" class="tq-stop"></div>
     </section>
 
     <section class="panel muscle-card">
@@ -962,6 +1247,23 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
 </main>
 
 <section class="plan-view hidden" id="planView" aria-label="ตารางฝึกทุกวัน วันละ 30 นาที"></section>
+<section class="learn-view hidden" id="learnView" aria-label="คู่มือการเรียนรู้ 3 มิติ จำระนาบ + องศา">
+  <div class="learn-hero compact" id="learnHero">
+    <span class="learn-pill">🧊 คู่มือการเรียนรู้ 3 มิติ · จำ "ระนาบ + องศา" ไม่ใช่จำ "ชื่อเครื่อง"</span>
+    <h1>ดูแค่ <em>"แขนขยับไปทางไหน"</em> + <em>"น้ำหนักดึงสวนมาจากทางไหน"</em></h1>
+    <p>กล้ามเนื้อไม่รู้จักชื่ออุปกรณ์ (ดัมเบล เคเบิล หรือแมชชีน) — ลองหมุนโมเดล 3 มิติ 360° และเลือกบทเรียน 5 บทด้านบนเพื่อเห็น <b>3 ระนาบหลัก · กฎ 90° ข้อไหล่ · และแรงดึงดัมเบล vs เคเบิล</b> แบบสดๆ</p>
+  </div>
+  <div class="learn-studio">
+    <div class="learn-stage-col">
+      <div class="learn-stage-head" id="learnStageHead"></div>
+      <div id="learnStageSlot"></div>
+      <div class="l-legend" id="learnLegend"></div>
+      <div class="dock" id="learnDock"></div>
+    </div>
+    <aside class="learn-side-col" id="learnSide"></aside>
+  </div>
+  <div id="learnSummary"></div>
+</section>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -1249,13 +1551,143 @@ for(let i=1;i<=8;i++){
   tagSprites.push(sp);
 }
 
+// 3D Learning Studio Props (Translucent Anatomical Planes, 90° Threshold Discs, Cable Rig & Labels)
+const learnGroup=new T.Group();
+learnGroup.visible=false;
+sc.add(learnGroup);
+
+function mkPlaneSheet(w,h,col,fillOp=.15,edgeOp=.78){
+  const grp=new T.Group();
+  const geo=new T.PlaneGeometry(w,h);
+  const fill=new T.Mesh(geo,new T.MeshBasicMaterial({color:col,transparent:true,opacity:fillOp,side:T.DoubleSide,depthWrite:false}));
+  const edges=new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:col,transparent:true,opacity:edgeOp}));
+  const crossGeo=new T.BufferGeometry().setFromPoints([
+    v([-w/2,0,0]),v([w/2,0,0]),v([0,-h/2,0]),v([0,h/2,0])
+  ]);
+  const cross=new T.LineSegments(crossGeo,new T.LineBasicMaterial({color:col,transparent:true,opacity:.26}));
+  grp.add(fill,edges,cross);
+  return grp;
+}
+
+function mk3DLabel(txt,borderCol,textCol){
+  const c=document.createElement('canvas');c.width=300;c.height=64;
+  const cx=c.getContext('2d');
+  cx.fillStyle='rgba(14,19,26,0.90)';
+  cx.beginPath();cx.roundRect(6,8,288,48,14);cx.fill();
+  cx.strokeStyle=borderCol;cx.lineWidth=3;cx.stroke();
+  cx.fillStyle=textCol;
+  cx.font='bold 24px system-ui,"Noto Sans Thai",sans-serif';
+  cx.textAlign='center';cx.textBaseline='middle';
+  cx.fillText(txt,150,33);
+  const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));
+  sp.scale.set(.74,.16,1);
+  return sp;
+}
+
+// 1. Sagittal Plane (Amber YZ sheets along arms)
+const sagGroup=new T.Group();learnGroup.add(sagGroup);
+const sagR=mkPlaneSheet(1.65,1.48,0xf5a623,.15,.82);
+sagR.rotation.y=Math.PI/2;sagR.position.set(.42,1.42,0);
+const sagL=mkPlaneSheet(1.65,1.48,0xf5a623,.07,.35);
+sagL.rotation.y=Math.PI/2;sagL.position.set(-.42,1.42,0);
+const sagLbl=mk3DLabel('Sagittal · แนวหน้า–หลัง','#f5a623','#ffca6b');
+sagLbl.position.set(.42,2.24,.22);
+sagGroup.add(sagR,sagL,sagLbl);
+
+// 2. Frontal Ghost 0° + Scapular Plane Emerald Wings (rotatable 0°–30°)
+const froGroup=new T.Group();learnGroup.add(froGroup);
+const froGhost=mkPlaneSheet(2.35,1.48,0x94a3b8,.05,.32);
+froGhost.position.set(0,1.42,0);
+const froGhostLbl=mk3DLabel('Frontal 0° (ข้างตรง)','#94a3b8','#cbd5e1');
+froGhostLbl.position.set(-.86,2.22,0);
+froGroup.add(froGhost,froGhostLbl);
+
+const scapPivotR=new T.Group();scapPivotR.position.set(.40,1.46,0);
+const scapWingR=mkPlaneSheet(1.06,1.48,0x34d399,.16,.84);
+scapWingR.position.set(.53,0,0);
+scapPivotR.add(scapWingR);
+const scapPivotL=new T.Group();scapPivotL.position.set(-.40,1.46,0);
+const scapWingL=mkPlaneSheet(1.06,1.48,0x34d399,.10,.45);
+scapWingL.position.set(-.53,0,0);
+scapPivotL.add(scapWingL);
+const scapLbl=mk3DLabel('Scapular · ระนาบสะบัก','#34d399','#6ee7b7');
+scapLbl.position.set(.92,2.26,.34);
+froGroup.add(scapPivotR,scapPivotL,scapLbl);
+
+// 3. Transverse / Horizontal Plane (Sky-blue XZ tabletop at shoulder height)
+const traGroup=new T.Group();learnGroup.add(traGroup);
+const traSheet=mkPlaneSheet(2.45,1.60,0x60a5fa,.16,.82);
+traSheet.rotation.x=-Math.PI/2;traSheet.position.set(0,1.52,.05);
+const traRing=new T.Mesh(
+  new T.RingGeometry(.86,.91,48),
+  new T.MeshBasicMaterial({color:0x60a5fa,transparent:true,opacity:.45,side:T.DoubleSide,depthWrite:false})
+);
+traRing.rotation.x=-Math.PI/2;traRing.position.set(.40,1.525,0);
+const traLbl=mk3DLabel('Transverse · แนวนอน','#60a5fa','#93c5fd');
+traLbl.position.set(0,1.72,-.78);
+traGroup.add(traSheet,traRing,traLbl);
+
+// 4. Rule 90° Threshold Discs & 90° Divider (attached at right shoulder along 30° Scapular plane)
+const r90Group=new T.Group();
+r90Group.position.set(.40,1.52,0);
+r90Group.rotation.y=-30*Math.PI/180; // Rotate +X forward (+Z) by 30°!
+learnGroup.add(r90Group);
+const r90Low=new T.Mesh(
+  new T.CircleGeometry(.90,32,-Math.PI/2,Math.PI/2),
+  new T.MeshBasicMaterial({color:0x34d399,transparent:true,opacity:.20,side:T.DoubleSide,depthWrite:false})
+);
+const r90High=new T.Mesh(
+  new T.CircleGeometry(.90,32,0,Math.PI/2),
+  new T.MeshBasicMaterial({color:0xf5a623,transparent:true,opacity:.22,side:T.DoubleSide,depthWrite:false})
+);
+const r90Line=new T.Line(
+  new T.BufferGeometry().setFromPoints([v([0,0,0]),v([1.06,0,0])]),
+  new T.LineBasicMaterial({color:0x6ee7b7})
+);
+const r90Lbl=mk3DLabel('เส้นแบ่ง 90° (ระดับไหล่)','#34d399','#6ee7b7');
+r90Lbl.scale.set(.68,.15,1);
+r90Lbl.position.set(1.06,.02,0);
+const r90TopLbl=mk3DLabel('เลย 90°: หน้า+บ่า+หลังแขน','#f5a623','#ffca6b');
+r90TopLbl.scale.set(.74,.15,1);
+r90TopLbl.position.set(.56,.82,0);
+const r90BotLbl=mk3DLabel('0°–90°: ไหล่ข้างเด่นสุด','#34d399','#6ee7b7');
+r90BotLbl.scale.set(.68,.15,1);
+r90BotLbl.position.set(.62,-.55,0);
+r90Group.add(r90Low,r90High,r90Line,r90Lbl,r90TopLbl,r90BotLbl);
+
+// 5. 3D Cable / Machine Resistance Rig (Pulley + Cyan Cable Line + Cyan Resistance Arrow per Arm)
+const cableGroup=new T.Group();
+cableGroup.visible=false;
+learnGroup.add(cableGroup);
+const cableRigs=[-1,1].map(()=>{
+  const pulley=new T.Mesh(new T.CylinderGeometry(.09,.09,.04,24),mat(0x38bdf8,.35,.6));
+  pulley.rotation.z=Math.PI/2;
+  const hub=mkBall(cableGroup,[0,0,0],.035,steel);
+  const line=new T.Line(
+    new T.BufferGeometry().setFromPoints([v([0,0,0]),v([0,1,0])]),
+    new T.LineBasicMaterial({color:0x38bdf8})
+  );
+  const arrow=new T.ArrowHelper(new T.Vector3(0,-1,0),new T.Vector3(),.48,0x38bdf8,.15,.12);
+  cableGroup.add(pulley,line,arrow);
+  return {pulley,hub,line,arrow};
+});
+const cableLbl=mk3DLabel('แรงดึงสายเคเบิล / แมชชีน','#38bdf8','#7dd3fc');
+cableLbl.scale.set(.72,.15,1);
+cableGroup.add(cableLbl);
+
+// 6. Orange Motion Direction Arrow at Right Hand (shows arm movement path vs resistance)
+const learnMotionArrow=new T.ArrowHelper(new T.Vector3(0,1,0),new T.Vector3(),.36,0xffb020,.12,.09);
+learnMotionArrow.visible=false;
+learnGroup.add(learnMotionArrow);
+
 // Category & Exercise Database
 const CATS=[
   {id:'back',name:'หลัง / ปีก',sub:'Row + Shrug',exercises:['row','shrug']},
   {id:'shoulders',name:'ไหล่',sub:'Press + Raise',exercises:['press','lateral']},
   {id:'chest',name:'อก',sub:'กลาง + บน',exercises:['bench','upper_scoop','upper_floor']},
   {id:'arms',name:'แขน',sub:'Curl + Triceps',exercises:['curl','triceps']},
-  {id:'plan',name:'ตารางทุกวัน',sub:'30 นาที · A/B/C',isPlan:true}
+  {id:'plan',name:'ตารางทุกวัน',sub:'30 นาที · A/B/C',isPlan:true},
+  {id:'learn',name:'คู่มือเรียนรู้',sub:'3 มิติ · ระนาบ+องศา',isLearn:true}
 ];
 
 const interp=(xs,ys,d)=>{
@@ -1311,7 +1743,8 @@ const EXERCISES={
     pauseLbl:'ค้างตอนดึงสุด',
     pauseT:1,
     tqLbl:'แรงบิดที่ไหล่ตอนนี้',
-    tqNote:'คิดจากระยะแนวราบจากไหล่ถึงมือ เทียบกับความยาวต้นแขน ช่วงแขนห้อยตรงแทบเป็นศูนย์ และหนักสุดเมื่อดึงศอกขึ้น',
+    tqNote:'คิดจากระยะแนวราบจากไหล่ถึงมือ ช่วงแขนห้อยตรงแรงต้านต่ำ และพุ่งแตะ 100% พอดีตอนดึงศอกถึงแนวลำตัว/หัวไหล่',
+    tqStop:'<b>จุดหยุดแนะนำ (ไม่เลยจุด 100%):</b> ดึงศอกถึงแนวลำตัว/ระดับหัวไหล่แล้วบีบสะบักค้าง 1 วิ — ไม่เหวี่ยงศอกสูงเลยแนวหลังจนแรงบิดตกและข้อไหล่หมุนคว่ำ',
     cam:{yaw:.55,pitch:.52,r:4.5,ty:1.05,tz:.18},
     info:(d,bb)=>{
       const k=d<30?0:d<70?1:d<105?2:3;
@@ -1367,6 +1800,7 @@ const EXERCISES={
     pauseT:1,
     tqLbl:'ระดับการยักบีบสะพานคอ',
     tqNote:'ท่า Shrug เป็นการยกแนวดิ่งต้านแรง g โดยตรง (cos θ) แรงต้านคงที่ตลอดช่วง และเน้นการบีบค้าง 1–2 วินาทีที่จุดสูงสุด',
+    tqStop:'<b>จุดหยุดแนะนำ:</b> ยักหัวไหล่ตรงขึ้นสุดแล้วค้างบีบ 1 วิ — ห้ามหมุนไหล่เป็นวงกลม เพราะแรง g แนวราบ = 0 และบดข้อไหล่',
     cam:{yaw:.68,pitch:.36,r:4.3,ty:1.22,tz:0},
     info:(d,bb)=>{
       const k=d<5?0:d<15?1:d<25?2:3;
@@ -1399,8 +1833,8 @@ const EXERCISES={
     ],
     guideRule:'จำง่ายๆ: <b>ศอกเฉียงมาด้านหน้านิดๆ (มุม 60° ระนาบสะบัก) = ดันแรงสุดและปลอดภัยต่อไหล่ที่สุด</b>',
     gravHtml:`<p><span style="color:#ff5d5d">ลูกศรแดง</span> ชี้ลงพื้นเสมอ — คุม <b>แขนท่อนล่างให้ตั้งฉากกับพื้น</b> ในช่วงล่าง-กลาง เพื่อให้แรง g ผ่านข้อมือลงสู่ข้อศอกตรงๆ<br>
-      • <b>หนักสุดที่จุดล่าง (ระดับหู):</b> ระยะแนวราบจากไหล่ถึงมือยาวสุด<br>
-      • <b>เบาลงตอนดันสุดเหนือหัว:</b> ดัมเบลมาอยู่เหนือแกนไหล่ แรงบิดที่ไหล่ลดลง (ไตรเซ็ปส์ช่วยล็อกปลายทาง)</p>`,
+      • <b>หนักสุดที่จุดล่าง (ระดับหู · แรงบิด ~100%):</b> ระยะแนวราบจากไหล่ถึงมือยาวสุด<br>
+      • <b>หยุดก่อนล็อกศอกด้านบน (~90% ROM):</b> ไม่ดันจนศอกล็อกค้างเหนือแกนไหล่ (จุดพักที่แรงบิดตกวูบ) เพื่อให้ไหล่และไตรเซ็ปส์ตึงต่อเนื่องตลอดเซต</p>`,
     hasBB:false,
     eqText:{
       db:['ดัมเบล: ปรับระนาบสะบักและหมุนข้อมือได้อิสระ','• ลดความตึงที่ข้อไหล่ได้ดีกว่าบาร์เบล เพราะไม่ต้องหลบคาง/ใบหน้า<br>• ฝึกความสมดุลซ้าย-ขวาและกล้ามเนื้อพยุงข้อไหล่ (Rotator Cuff + Serratus) ไปพร้อมกัน']
@@ -1418,9 +1852,10 @@ const EXERCISES={
       ['serratus',[2,2.2,2.5,2.5]]
     ],
     pauseLbl:'ค้างจุดหนักสุด (ล่าง)',
-    pauseT:.08,
+    pauseT:.10,
     tqLbl:'แรงบิดที่ไหล่ตอนนี้',
-    tqNote:'หนักสุดช่วงล่าง-ระดับหู (แขนงัดแนวนอนกว้างสุด) และลดลงเมื่อดันดัมเบลขึ้นเหนือไหล่',
+    tqNote:'หนักสุดช่วงล่าง-ระดับหู (100%) และค่อยๆ ลดลงเมื่อดันขึ้นเหนือหัว (ไตรเซ็ปส์ช่วยทำงานต่อช่วงบน)',
+    tqStop:'<b>จุดหยุดแนะนำ (Constant Tension):</b> ดันขึ้น<b>หยุดก่อนล็อกข้อศอกเล็กน้อย (~90% ROM)</b> ไม่ล็อกค้างพักด้านบน เพื่อกันแรงบิดตกเป็นจุดพัก',
     cam:{yaw:2.55,pitch:.36,r:4.5,ty:1.42,tz:0},
     info:(d)=>{
       const k=d<20?0:d<45?1:d<80?2:3;
@@ -1453,9 +1888,9 @@ const EXERCISES={
     ],
     guideRule:'จำง่ายๆ: <b>ยกเฉียงหน้านิดๆ 30° + หยุดที่ระดับไหล่ = ไหล่ข้างกลมชัด ไม่โดนสะพานคอแย่งงาน</b>',
     gravHtml:`<p><span style="color:#ff5d5d">ลูกศรแดง</span> ชี้ลงพื้นเสมอ — ท่านี้มีกราฟแรงต้าน <b>ตรงข้ามกับ Shoulder Press!</b><br>
-      • <b>ตอนแขนห้อยข้างตัว:</b> ระยะแนวนอน ≈ 0 → <b>แรงบิดเบาสุด (~15%)</b><br>
+      • <b>ตอนแขนห้อยข้างตัว:</b> ระยะแนวนอน ≈ 0 → <b>แรงบิดเบาสุด (~16–20%)</b><br>
       • <b>ตอนยกแขนขนานพื้น (90°):</b> ระยะแนวนอนยาวเต็มช่วงแขน → <b>แรงบิดพุ่งสูงสุด 100%!</b><br>
-      • หากยกสูงเลยระดับไหล่ <b>สะพานคอ (Upper Traps)</b> จะเข้ามารับภาระแทน</p>`,
+      • <b>หยุดพอดีที่ระดับไหล่ (90°):</b> หากยกสูงเกิน 90° แรงบิดที่ไหล่ข้างจะลดลง สะพานคอ (Upper Traps) แย่งงาน และเสี่ยงข้อไหล่ขัด</p>`,
     hasBB:false,
     eqText:{
       db:['ดัมเบล: เน้นน้ำหนักเบา–กลาง คุมจังหวะช้าๆ','• งอศอกเล็กน้อย (~15°) คงที่ตลอดท่า อย่าเหวี่ยงลำตัวช่วยยก<br>• คิดว่า "เหวี่ยงดัมเบลออกห่างลำตัวไปด้านข้าง" แทนการ "ยักไหล่ขึ้น" เพื่อกัน Upper Traps แย่งงาน']
@@ -1474,7 +1909,8 @@ const EXERCISES={
     pauseLbl:'ค้างจุดกางสุด (90°)',
     pauseT:1,
     tqLbl:'แรงบิดที่ไหล่ตอนนี้',
-    tqNote:'คิดจากระยะแนวราบจากไหล่ถึงมือ ช่วงล่างแทบไม่มีแรงต้าน และพุ่งถึง 100% เมื่อแขนยกขนานพื้น',
+    tqNote:'คิดจากระยะแนวราบจากไหล่ถึงมือ พุ่งถึง 100% พอดีเมื่อแขนยกขนานพื้นระดับไหล่ (90°)',
+    tqStop:'<b>จุดหยุดแนะนำ (ห้ามเกิน 100%):</b> <b>หยุดพอดีระดับไหล่ (90°)</b> — ไม่ยกสูงเกินระดับไหล่ เพราะแรงบิดไหล่ข้างจะลดลง สะพานคอแย่งงาน และเสี่ยงไหล่ขัด',
     cam:{yaw:2.62,pitch:.34,r:4.5,ty:1.25,tz:0},
     info:(d)=>{
       const k=d<15?0:d<45?1:d<75?2:3;
@@ -1507,8 +1943,8 @@ const EXERCISES={
     ],
     guideRule:'จำง่ายๆ: <b>ศอกกาง ~45°–60° + บีบสะบักลงม้า + แขนท่อนล่างตั้งฉากพื้น = อกโต ปลอดภัย!</b>',
     gravHtml:`<p><span style="color:#ff5d5d">ลูกศรแดง</span> ชี้ลงพื้นตั้งฉากกับหน้าอกโดยตรง<br>
-      • <b>หนักสุดตอนลดลงล่างสุด (อกยืดเต็มที่):</b> ระยะแนวราบจากข้อไหล่ถึงดัมเบลกว้างสุด → ช่วงยืดลึกสร้างกล้ามเนื้ออกได้ดีที่สุด<br>
-      • <b>เบาลงตอนดันขึ้นเหนืออก:</b> ดัมเบลหุบเข้าหากันเล็กน้อยเพื่อบีบอก (Horizontal Adduction) โดยไม่ต้องกระแทกกัน</p>`,
+      • <b>หนักสุดตอนลดลงล่างสุด (อกยืดเต็มที่ · ~96–100%):</b> ระยะแนวราบจากข้อไหล่ถึงดัมเบลกว้างสุด → ช่วงยืดลึกสร้างกล้ามเนื้ออกได้ดีที่สุด<br>
+      • <b>หยุดก่อนล็อกศอกด้านบน (~90% ROM):</b> ดันบีบอกเข้าหากันเล็กน้อยแล้วหยุดก่อนข้อศอกล็อกค้าง เพื่อไม่ให้แรงบิดตกเป็นจุดพักกลางเซต</p>`,
     hasBB:false,
     eqText:{
       db:['ดัมเบลนอนราบ: ยืดอกได้ลึกและบีบเข้าหากันได้มากกว่าบาร์เบล','• ไม่ติดคานที่หน้าอก ทำให้ลดศอกลงยืดกล้ามเนื้ออก (Stretch) ได้เต็มช่วงการเคลื่อนไหว<br>• ปรับมุมข้อมือให้เฉียงตามมุมศอก (~45°) ช่วยให้ข้อไหล่สบายขึ้นมาก']
@@ -1527,7 +1963,8 @@ const EXERCISES={
     pauseLbl:'ค้างจุดยืดสุด (ล่าง)',
     pauseT:0,
     tqLbl:'แรงบิดที่ไหล่ตอนนี้',
-    tqNote:'หนักสุดช่วงล่างตอนอกถูกยืดเต็มที่ (แขนงัดแนวนอนกว้างสุด) และลดลงเมื่อดันดัมเบลขึ้นมาอยู่เหนืออก',
+    tqNote:'หนักสุดช่วงล่างตอนอกถูกยืดเต็มที่ (~96–100%) และค่อยๆ ลดลงเมื่อดันขึ้นเหนืออก (ไตรเซ็ปส์และแรงบีบอกช่วยต่อช่วงบน)',
+    tqStop:'<b>จุดหยุดแนะนำ (Constant Tension):</b> ลดลงลึกยืดอกเต็มที่ แล้วดันขึ้น<b>หยุดก่อนล็อกข้อศอกเล็กน้อย (~90% ROM)</b> ไม่ล็อกค้างพักด้านบน',
     cam:{yaw:1.95,pitch:.76,r:4.4,ty:.78,tz:-.12},
     info:(d)=>{
       const k=d<38?0:d<60?1:d<80?2:3;
@@ -1560,8 +1997,9 @@ const EXERCISES={
     ],
     guideRule:'จำง่ายๆ: <b>ไม่มีม้านั่ง → หงายฝ่ามือ (ดูจุดทองนิ้วโป้ง) + กวาดเฉียงขึ้นหุบเข้าหากันระดับไหปลาร้า = โดน "อกบน" เต็มๆ!</b>',
     gravHtml:`<p><span style="color:#ff5d5d">ลูกศรแดง</span> ชี้ลงพื้นเสมอ — ต้านการยกแขนขึ้นด้านหน้า (Shoulder Flexion) โดยตรง!<br>
-      • <b>ตอนแขนอยู่ข้างสะโพก:</b> แขนงัดแนวนอนสั้น → แรงต้านเบา (~25%)<br>
-      • <b>ตอนยกเฉียงขึ้นมาถึงระดับไหปลาร้า (อกบนบีบสุด):</b> แขนยื่นหน้ายาวเต็มช่วง → <b>แรงบิดพุ่ง 100% พอดีตอนบีบอกบนสุด!</b></p>`,
+      • <b>ตอนแขนอยู่ข้างสะโพก:</b> แขนงัดแนวนอนสั้น → แรงต้านเบา (~24%)<br>
+      • <b>ตอนยกเฉียงขึ้นมาถึงระดับไหปลาร้า (อกบนบีบสุด):</b> แขนยื่นหน้ายาวเต็มช่วง → <b>แรงบิดพุ่ง 100% พอดีตอนบีบอกบนสุด!</b><br>
+      • <b>หยุดพอดีระดับไหปลาร้า:</b> ไม่เหวี่ยงสูงเลยระดับไหล่ เพราะแรงบิดจะลดลงและบ่า/ไหล่หน้าจะแย่งงานแทนอกบน</p>`,
     hasBB:false,
     eqText:{
       db:['Standing Dumbbell Scoop Fly (Low-to-High) — อกบนไม่ใช้ม้านั่ง','• <b>หงายฝ่ามือขึ้น (Supinated Grip)</b> เล็กน้อยตลอดท่า ช่วยหมุนไหล่เปิดและกระตุ้นอกบนได้สูงกว่าจับคว่ำ<br>• ใช้น้ำหนักเบา–กลาง กดไหล่ลงไม่ยักคอ และค้างบีบอกบน 1 วินาทีที่จุดบนสุด (หากอยากใส่น้ำหนักหนักขึ้น เลือกท่า <b>Reverse-Grip Floor Press</b> ด้านบนได้ทันที)']
@@ -1581,6 +2019,7 @@ const EXERCISES={
     pauseT:1,
     tqLbl:'แรงบิดที่ไหล่ตอนนี้',
     tqNote:'พุ่งสูงสุด 100% พอดีตอนยกดัมเบลขึ้นมาถึงระดับไหปลาร้าและบีบอกบนเข้าหากัน (Peak Contraction)',
+    tqStop:'<b>จุดหยุดแนะนำ (ห้ามเกิน 100%):</b> กวาดเฉียงขึ้น<b>หยุดพอดีระดับไหปลาร้า</b> ค้างบีบอกบน 1 วิ — ไม่เหวี่ยงสูงเลยระดับไหล่',
     cam:{yaw:2.55,pitch:.28,r:4.4,ty:1.28,tz:.15},
     info:(d)=>{
       const k=d<15?0:d<35?1:d<55?2:3;
@@ -1662,7 +2101,8 @@ const EXERCISES={
     pauseLbl:'ค้างจุดล่าง (ศอกแตะพื้น)',
     pauseT:0,
     tqLbl:'แรงบิดที่ไหล่ตอนนี้',
-    tqNote:'หนักสุดตอนศอกแตะพื้นเบาๆ และลดลงเมื่อดันดัมเบลขึ้นเหนืออกบน (คุมแรงบีบต้นแขนเข้าหากันตอนดันขึ้น)',
+    tqNote:'หนักสุดตอนศอกแตะพื้นเบาๆ (~98–100%) และค่อยๆ ลดลงเมื่อดันขึ้นเหนืออกบน (คุมแรงบีบต้นแขนเข้าหากัน)',
+    tqStop:'<b>จุดหยุดแนะนำ (Constant Tension):</b> ศอกแตะพื้นเบาๆ แล้วดันขึ้น<b>หยุดก่อนล็อกข้อศอกเล็กน้อย (~90% ROM)</b> เพื่อไม่ให้แรงบิดตกเป็นจุดพัก',
     cam:{yaw:1.95,pitch:.76,r:4.3,ty:.28,tz:-.06},
     info:(d)=>{
       const k=d<45?0:d<115?1:d<160?2:3;
@@ -1700,8 +2140,8 @@ const EXERCISES={
     ],
     guideRule:'จำง่ายๆ: <b>ยิ่งหงายฝ่ามือมาก = ยิ่งโดน Biceps เต็มลูก · ยิ่งคว่ำ/จับค้อน = ยิ่งได้แขนหนา & แขนท่อนล่าง</b>',
     gravHtml:`<p><span style="color:#ff5d5d">ลูกศรแดง</span> ชี้ลงพื้นเสมอ — แรงบิดเกิดขึ้นที่ <b>ข้อศอก</b> (ระยะแนวราบจากศอกถึงมือ)<br>
-      • <b>ช่วงล่างสุด (แขนห้อย) และช่วงบนสุด (ชิดไหล่):</b> ระยะแนวนอนสั้น → แรงบิดเบาลง<br>
-      • <b>หนักสุด 100% ที่มุมงอศอก 90° (แขนท่อนล่างขนานพื้น):</b> ค่อยๆ คุมจังหวะลงผ่านมุมนี้ให้ช้า ไม่ปล่อยตก!</p>`,
+      • <b>หนักสุด 100% ที่มุมงอศอก 90° (แขนท่อนล่างขนานพื้น):</b> ค่อยๆ คุมจังหวะลงผ่านมุมนี้ให้ช้า ไม่ปล่อยตก!<br>
+      • <b>หยุดบีบสุดที่ ~120° (ไม่เกิน 125°):</b> ช่วง 90°→120° ยังบีบ Biceps ได้ตึงเต็มที่ แต่หากพับเกิน 125°–135° หรือดีดศอกไปหน้า แรงบิดจะตกจนกลายเป็นจุดพักหน้าไหล่</p>`,
     hasBB:false,
     eqText:{
       db:['ดัมเบล: หงายข้อมือได้เต็มที่ (Full Supination)','• Biceps มี 2 หน้าที่คือ <b>งอศอก</b> และ <b>หงายฝ่ามือ</b> ดัมเบลช่วยให้หมุนข้อมือหงายสุดได้ดีกว่าบาร์ตรงและไม่ฝืนข้อมือ<br>• ล็อกต้นแขนนิ่งข้างลำตัว ไม่โยกหลังหรือเหวี่ยงศอกไปหน้ามากเกินไป']
@@ -1717,9 +2157,10 @@ const EXERCISES={
       ['front_delt',[1.2,1.2,1.3,1.4]]
     ],
     pauseLbl:'ค้างจุดหนักสุด (ศอก 90°)',
-    pauseT:.65,
+    pauseT:.722,
     tqLbl:'แรงบิดที่ข้อศอกตอนนี้',
-    tqNote:'คิดจากระยะแนวราบจากข้อศอกถึงดัมเบล พุ่งแตะ 100% พอดีตอนแขนท่อนล่างขนานพื้น (งอศอก 90°)',
+    tqNote:'คิดจากระยะแนวราบจากข้อศอกถึงดัมเบล พุ่งแตะ 100% พอดีตอนงอศอก 90° และบีบต่อถึง ~120° (87%)',
+    tqStop:'<b>จุดหยุดแนะนำ (ไม่เข้าจุดพัก):</b> ผ่าน 90° (100%) แล้วบีบต่อถึง <b>~120° พอ</b> — ไม่พับเกิน 125°–135° และล็อกศอกนิ่งไม่ดีดไปหน้า',
     cam:{yaw:2.48,pitch:.30,r:4.2,ty:1.18,tz:.08},
     info:(d)=>{
       const k=d<45?0:d<115?1:d<160?2:3;
@@ -1752,8 +2193,8 @@ const EXERCISES={
     ],
     guideRule:'จุดเด่นท่านี้: <b>ยกต้นแขนเหนือหัว = ยืด Triceps Long Head (หัวใหญ่สุดของแขน) ได้มากกว่าท่ากดเคเบิล!</b>',
     gravHtml:`<p><span style="color:#ff5d5d">ลูกศรแดง</span> ชี้ลงพื้นจากดัมเบลด้านหลังหัว<br>
-      • <b>หนักสุดช่วงล่าง–กลาง:</b> ตอนแขนท่อนล่างลดลงจนเกือบขนานพื้นหลังหัว → ได้ทั้ง <b>ยืดสุด + แรงบิดสูงสุด (~100%)</b> พร้อมกัน!<br>
-      • <b>เบาลงตอนเหยียดตรงสุดเหนือหัว:</b> น้ำหนักเรียงตรงเหนือข้อศอก แนะนำคุมจังหวะลงให้ลึกและช้า</p>`,
+      • <b>หนักสุดช่วงล่าง–กลาง (~90° = 100%) + ลงลึกสุด (~140°):</b> แม้ลงลึกกว่า 90° แรงบิดจะลดเหลือ ~62% แต่ได้ <b>ยืด Triceps หัวยาวเต็มพิกัด</b> ซึ่งสร้างกล้ามได้ดีที่สุด!<br>
+      • <b>หยุดก่อนล็อกศอกด้านบน (~90% ROM):</b> ไม่เหยียดจนศอกล็อกตรงค้างเหนือหัว (จุดพักที่แรงบิดตกวูบ) เพื่อคุมความตึงต่อเนื่อง</p>`,
     hasBB:false,
     eqText:{
       db:['ดัมเบลอันเดียว 2 มือประคองจานด้านบน (Diamond Grip)','• พับเฉพาะข้อศอก คุมต้นแขนให้นิ่งชิดแนวหู ไม่ขยับต้นแขนไปมา<br>• เกร็งหน้าท้อง/ก้นไว้เล็กน้อยเพื่อกันหลังล่างแอ่นขณะรับน้ำหนักด้านหลังหัว']
@@ -1770,9 +2211,10 @@ const EXERCISES={
       ['core',[2.0,2.0,2.2,2.2]]
     ],
     pauseLbl:'ค้างจุดหนักสุด (หลังหัว)',
-    pauseT:.42,
+    pauseT:.456,
     tqLbl:'แรงบิดที่ข้อศอกตอนนี้',
-    tqNote:'คิดจากแขนงัดแนวนอนในระนาบพับศอก พุ่งสูงสุดช่วงแขนท่อนล่างขนานพื้นด้านหลังหัว (จุดยืด + แรงต้านสูงสุด)',
+    tqNote:'พุ่ง 100% ตอนแขนท่อนล่างขนานพื้นหลังหัว (90°) · ช่วงลงลึกกว่า 90° ให้แรงยืดหัวยาวสูงสุด (ห้ามตัดทิ้ง)',
+    tqStop:'<b>จุดหยุดแนะนำ (Constant Tension):</b> ลงลึกกว่า 90° เพื่อยืดเต็มที่ แล้วเหยียดขึ้น<b>หยุดก่อนล็อกข้อศอก (~90% ROM)</b> ไม่ล็อกพักด้านบน',
     cam:{yaw:.72,pitch:.30,r:4.5,ty:1.58,tz:-.08},
     info:(d)=>{
       const k=d<22?0:d<48?1:d<72?2:3;
@@ -1827,7 +2269,7 @@ const WORKOUT_PLAN={
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 90 วิ',eq:'ดัมเบล',
           eqRec:'ดัมเบล',
           eqTip:'💡 แนะนำ <b>ดัมเบล</b> — บีบเข้ากลางอกได้สุด วางมุมศอก 45° สบายข้อไหล่ และปลอดภัยกว่าตอนเล่นคนเดียว (บาร์เบลใส่น้ำหนักรวมได้หนักกว่าถ้ามีแร็คเซฟ)',
-          cue:'กางศอก ~45° ถนอมข้อไหล่ ลดช้าลงแนวนมแล้วดันขึ้น (ไม่มีม้านั่งราบใช้ Floor Press 0° คว่ำมือ · ศอก 45° แทนได้)'
+          cue:'กางศอก ~45° ถนอมข้อไหล่ ลดช้าลงแนวนมแล้วยืดเต็มที่ ดันขึ้นหยุดก่อนล็อกข้อศอก (~90% ROM) ไม่ล็อกพักด้านบน (ไม่มีม้าใช้ Floor Press 0° แทนได้)'
         },
         {
           id:'d1_upper_scoop',cat:'chest',ex:'upper_scoop',deg:45,defW:5,defR:'10-15',maxR:15,restSec:75,
@@ -1838,7 +2280,7 @@ const WORKOUT_PLAN={
           eqRec:'ดัมเบล',
           eqTip:'💡 แนะนำ <b>ดัมเบล</b> (ดีที่สุด) — หงายฝ่ามือกวาดเฉียงขึ้นหุบเข้าหากันระดับไหปลาร้าได้อิสระ โดนอกบนตรงแนวใยกล้ามเนื้อ บาร์เบลหุบแขนเข้าหากันไม่ได้',
           eqWarnBB:'⚠️ ท่า Scoop Fly ต้องหุบแขนเข้าหากัน บาร์เบลทำไม่ได้ — แนะนำใช้ดัมเบล (หรือเปลี่ยนเป็น Landmine Press แทนครับ)',
-          cue:'ยืนอกผาย หงายฝ่ามือ กวาดดัมเบลจากข้างสะโพกเฉียงขึ้น-หุบเข้าหากันระดับไหปลาร้า (~45°) กดสะบักลง ค้างบีบอกบน 1 วิ'
+          cue:'ยืนอกผาย หงายฝ่ามือ กวาดเฉียงขึ้นหยุดพอดีระดับไหปลาร้า (~45° · แรงบิด 100%) ค้างบีบ 1 วิ ไม่เหวี่ยงสูงเลยระดับไหล่'
         },
         {
           id:'d1_triceps',cat:'arms',ex:'triceps',deg:30,defW:8,defR:'10-15',maxR:15,restSec:75,
@@ -1848,7 +2290,7 @@ const WORKOUT_PLAN={
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 75 วิ',eq:'ดัมเบล 1 อัน',
           eqRec:'ดัมเบล',
           eqTip:'💡 แนะนำ <b>ดัมเบล</b> — ยกข้ามหัวคนเดียวง่าย ไม่ตึงข้อมือ และยืดหัวยาวได้ลึก (บาร์เบลควรใช้คานโค้ง EZ-Bar คานตรงมักตึงข้อศอก/ข้อมือ)',
-          cue:'ประคองดัมเบลหลังหัว กางศอกพอดี ~30° พับลงลึกยืดหัวยาวเต็มพิกัดแล้วเหยียดขึ้นเกือบสุด'
+          cue:'ประคองดัมเบลหลังหัว กางศอก ~30° พับลงลึกกว่า 90° ยืดหัวยาวเต็มพิกัด แล้วเหยียดขึ้นหยุดก่อนล็อกข้อศอก (~90% ROM) ไม่ล็อกพักด้านบน'
         }
       ]
     },
@@ -1869,7 +2311,7 @@ const WORKOUT_PLAN={
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 90 วิ',eq:'ดัมเบล / บาร์เบล',
           eqRec:'ดัมเบล',
           eqTip:'💡 แนะนำ <b>ดัมเบล</b> — ดึงศอกเฉียดข้างสะโพกได้ลึกไม่ติดหน้าท้อง โดนปีก (Lats) เต็มช่วง (บาร์เบลโหลดหนักรวมได้ดี แต่คานชนลำตัวก่อนดึงสุด)',
-          cue:'ดึงลงหาสะโพก ศอกเฉียดลำตัว → เน้นปีก (Lats) เต็มๆ เล่นท่านี้ก่อนตอนแรงและหลังล่างยังสด'
+          cue:'ดึงลงหาสะโพก ศอกเฉียดลำตัวถึงแนวหลังแล้วบีบค้าง (ไม่เหวี่ยงศอกเลยแนว) → เน้นปีก (Lats) เต็มๆ'
         },
         {
           id:'d2_row90',cat:'back',ex:'row',deg:90,defW:8,defR:'10-15',maxR:15,restSec:90,
@@ -1879,7 +2321,7 @@ const WORKOUT_PLAN={
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 90 วิ',eq:'ดัมเบล / บาร์เบล',
           eqRec:'บาร์เบล',
           eqTip:'💡 แนะนำ <b>บาร์เบล (จับกว้าง)</b> — คานช่วยล็อกแนวศอกกาง 90° ซ้าย-ขวาสมมาตร บีบหลังบน+ไหล่หลังชัด (ดัมเบลเหมาะถ้าตึงข้อไหล่และอยากหมุนข้อมืออิสระ)',
-          cue:'ต้นแขนตั้งฉากลำตัว (90°) ดึงเข้าอกบนบีบสะบักค้าง 1 วิ (ลดน้ำหนักจากมุม 0° ลง ~15–20% เพื่อคุมฟอร์ม)'
+          cue:'ต้นแขนตั้งฉากลำตัว (90°) ดึงศอกถึงระดับแนวไหล่ (แรงบิด 100%) บีบสะบักค้าง 1 วิ ไม่เหวี่ยงศอกสูงเลยแนวหลัง'
         },
         {
           id:'d2_curl',cat:'arms',ex:'curl',deg:180,defW:8,defR:'10-15',maxR:15,restSec:75,
@@ -1889,7 +2331,7 @@ const WORKOUT_PLAN={
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 75 วิ',eq:'ดัมเบล',
           eqRec:'ดัมเบล',
           eqTip:'💡 แนะนำ <b>ดัมเบล</b> — บิดหงายฝ่ามือสุด 180° ตามสรีระ ไม่ฝืนข้อมือและคุมซ้าย-ขวาเท่ากัน (บาร์เบลโหลดหนักรวมได้ดี เหมาะกับคานโค้ง EZ-Bar)',
-          cue:'หงายฝ่ามือสุดตลอดท่า ล็อกต้นแขนนิ่งข้างลำตัว คุมจังหวะลงช้าผ่านมุมศอก 90° (แรงบิดสูงสุด 100%)'
+          cue:'หงายฝ่ามือสุด ล็อกศอกนิ่ง คุมลงช้าผ่านมุม 90° (100%) และหยุดบีบสุดที่ ~120° ไม่พับเกิน 125°–135° เข้าจุดพักหน้าไหล่'
         }
       ]
     },
@@ -1910,7 +2352,7 @@ const WORKOUT_PLAN={
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 90 วิ',eq:'ดัมเบล',
           eqRec:'ดัมเบล',
           eqTip:'💡 แนะนำ <b>ดัมเบล</b> — วางศอกระนาบสะบัก 60° ถนอมข้อไหล่และไม่ต้องหลบคาง (บาร์เบล OHP เหมาะเมื่ออยากฝึกแกนกลางและโหลดหนักเพิ่ม)',
-          cue:'วางศอกเฉียงมาข้างหน้า ~30° (ระนาบสะบัก 60°) สบายข้อไหล่กว่ากางแบน 90° คุม RIR 1–2 เก็บแรงให้วันอกพรุ่งนี้'
+          cue:'วางศอกระนาบสะบัก 60° ดันขึ้นหยุดก่อนล็อกข้อศอกเหนือหัว (~90% ROM) ไม่ล็อกพักด้านบน คุม RIR 1–2 เก็บแรงให้วันอกพรุ่งนี้'
         },
         {
           id:'d3_lateral',cat:'shoulders',ex:'lateral',deg:30,defW:5,defR:'10-15',maxR:15,restSec:75,
@@ -1921,7 +2363,7 @@ const WORKOUT_PLAN={
           eqRec:'ดัมเบล',
           eqTip:'💡 แนะนำ <b>ดัมเบล</b> (ดีที่สุด) — กางแขนแยกซ้าย-ขวาโดนไหล่ข้างตรงจุด บาร์เบลกางข้างไม่ได้ (หากมีแค่บาร์เบลให้เปลี่ยนเป็น Wide Upright Row)',
           eqWarnBB:'⚠️ ท่า Lateral Raise กางแขนด้วยบาร์เบลไม่ได้ — แนะนำใช้ดัมเบล หรือเปลี่ยนเป็น Wide-Grip Upright Row แทนครับ',
-          cue:'เหวี่ยงแขนเฉียงไปด้านหน้า ~30° ยกถึงระดับไหล่ นำด้วยข้อศอก (ไม่ยักบ่า) สร้างความกว้างช่วงไหล่เต็มๆ'
+          cue:'เหวี่ยงแขนเฉียงหน้า ~30° หยุดพอดีระดับไหล่ (90° = แรงบิด 100%) ห้ามยกเกินระดับไหล่ กันสะพานคอแย่งงานและไหล่ขัด'
         },
         {
           id:'d3_shrug',cat:'back',ex:'shrug',deg:0,defW:12.5,defR:'10-15',maxR:15,restSec:75,
@@ -1946,7 +2388,7 @@ const WORKOUT_PLAN={
 
 // State & Persistent Workout Log Store
 let curCat='back',curEx='row',bb=false,deg=45,paused=false;
-let planFilter='today',fromPlan=false,showSheetCfg=false,syncToast='',extraPanel='';
+let planFilter='today',fromPlan=false,returnCat='',learnLesson='sagittal',learnSagDir='flex',learnScapDeg=30,learnRuleDeg=90,learnRuleManual=false,learnShowRef=false,chkMove='fro_low',chkDir='grav',showSheetCfg=false,syncToast='',extraPanel='';
 let planCfg={mode:'6d',offset7d:0,overrideDate:'',overrideDay:'',sheetUrl:'',sheetKey:'',weightStep:1.25};
 let workoutLogs=[];
 let todaySets={date:'',sets:{}};
@@ -2818,8 +3260,799 @@ function renderPlanView(){
   });
 }
 
+const CHECKLIST_MOVES=[
+  {
+    id:'sag_fwd',
+    lbl:'หน้า–หลัง (Sagittal) · ยกแขนไปด้านหน้า (Flexion)',
+    muscles:'ไหล่หน้า (Front Delt) + อกบน (Upper Pecs)',
+    grav:'แรงโน้มถ่วงดึงลงตรงๆ → หนักสุด 100% ตอนแขนยื่นขนานพื้นด้านหน้า (ระดับไหล่/ไหปลาร้า)',
+    cable:'แรงดึงตามสายเคเบิล/แมชชีน → ปรับจุดตึงสุดได้ตั้งแต่ช่วงล่าง (ยืดสุด) จนถึงช่วงบนตามมุมสายที่ตั้งฉากแขน',
+    tip:'หงายฝ่ามือ + หุบแขนเฉียงเข้ากลางอกบน (~45°) จะย้ายแรงมาลงอกบนเด่นขึ้น · ถ้ายกตรงหน้า (0°) จะเน้นไหล่หน้าเป็นหลัก',
+    jump:['chest','upper_scoop',45,'ดู 3D: Scoop Fly (อกบน 45°)']
+  },
+  {
+    id:'sag_back',
+    lbl:'หน้า–หลัง (Sagittal) · ดึง/ดันแขนไปด้านหลัง (Extension)',
+    muscles:'ปีก (Lats) + ไหล่หลัง (Rear Delt)',
+    grav:'แรงโน้มถ่วงดึงลงพื้น (เช่น โน้มตัว 45° Row) → หนักสุดตอนดึงศอกชิดลำตัวถึงแนวหลัง/สะโพก',
+    cable:'แรงดึงจากด้านหน้า/ด้านบน (เช่น Cable Pullover / Seated Row ศอกแนบตัว) → ตึงตั้งแต่ช่วงยืดด้านหน้าต่อเนื่องถึงตอนดึงสุด',
+    tip:'หุบศอกแนบลำตัว (0°) แล้วดึงเฉียดเข้าหาสะโพก จะโฟกัสปีก (Lats) เต็มๆ โดยไม่โดนหลังบนแย่งงาน',
+    jump:['back','row',0,'ดู 3D: Row ศอกแนบตัว (0° ปีก)']
+  },
+  {
+    id:'fro_low',
+    lbl:'ซ้าย–ขวา / สะบัก (15°–30°) · กางแขน ต่ำกว่า 90°',
+    muscles:'ไหล่ข้าง (Side Delt) เป็นมัดหลัก!',
+    grav:'แรงโน้มถ่วงดึงลงตรงๆ (ดัมเบล) → ช่วงล่างเบา และพุ่งตึงสุด 100% พอดีตอนแขนขนานพื้น (90°)',
+    cable:'สายเคเบิลตั้งระดับข้อมือ/ต้นขา → ได้แรงตึงตั้งแต่ช่วงล่างที่ดัมเบลเบา (Stretch) ต่อเนื่องถึง 90°',
+    tip:'เอียงแขนมาด้านหน้า ~15°–30° (ระนาบสะบัก) และหยุดพอดีระดับไหล่ (90°) ข้อไหล่จะลื่นและกันสะพานคอแย่งงาน',
+    jump:['shoulders','lateral',30,'ดู 3D: Lateral Raise (30° · หยุด 90°)']
+  },
+  {
+    id:'fro_high',
+    lbl:'ซ้าย–ขวา / สะบัก (15°–30°) · ดันขึ้น เลย 90° เหนือหัว (90°–180°)',
+    muscles:'ไหล่หน้า + บ่าบน (Upper Traps) + หลังแขน (Triceps)',
+    grav:'แรงโน้มถ่วงดึงลงตรงๆ → หนักสุดช่วงล่างระดับหู แล้วภาระเอนไปไหล่หน้า + บ่าบน + ไตรเซ็ปส์เมื่อดันเลย 90° ขึ้นไป',
+    cable:'แมชชีน/เคเบิลดันเหนือหัว → แนวแรงคุมได้นิ่งกว่าดัมเบล แต่กฎ 90° (External Rotation + สะบักหมุน 2:1) ทำงานเหมือนกันเป๊ะ!',
+    tip:'วางศอกเฉียงหน้าในระนาบสะบัก (60°) และหยุดก่อนล็อกข้อศอก (~90% ROM) ไหล่ข้างยังช่วยทำงานร่วมแต่ไม่ใช่ผู้รับภาระหลักเพียงมัดเดียว',
+    jump:['shoulders','press',60,'ดู 3D: Shoulder Press (60° ระนาบสะบัก)']
+  },
+  {
+    id:'tra_back',
+    lbl:'แนวนอน (Transverse) · กวาดแขนขนานพื้นไปด้านหลัง',
+    muscles:'ไหล่หลัง (Rear Delt) + หลังบน (Mid Traps & Rhomboids)',
+    grav:'โน้มตัวกางศอก 90°–120° (ดัมเบล/บาร์เบล) → ตึงสุดตอนดึงศอกขึ้นระดับแนวหัวไหล่พอดี',
+    cable:'Reverse Pec Deck / Face Pull / Cable Rear Delt Fly → แรงตึงสม่ำเสมอตลอดแนวราบไม่ต้องเกร็งหลังล่างพยุงตัว',
+    tip:'กางศอก 90° เน้นหลังบน+ไหล่หลังสมดุล · กางสูง 120° (ดัมเบลเบา) โฟกัสไหล่หลัง+กล้ามหมุนไหล่ชัดขึ้น',
+    jump:['back','row',90,'ดู 3D: Row กางศอก 90° (หลังบน/ไหล่หลัง)']
+  }
+];
+
+function mountStage(slotId){
+  const slot=document.getElementById(slotId);
+  if(slot&&V.parentElement!==slot){
+    slot.appendChild(V);
+    requestAnimationFrame(size);
+  }
+}
+
+function getLearnCam(){
+  if(learnLesson==='sagittal'){
+    return learnSagDir==='flex'
+      ?{yaw:2.02,pitch:.26,r:4.35,ty:1.30,tz:.12}
+      :{yaw:.88,pitch:.28,r:4.35,ty:1.24,tz:-.08};
+  }
+  if(learnLesson==='frontal')return {yaw:2.58,pitch:.56,r:4.45,ty:1.32,tz:.08};
+  if(learnLesson==='transverse')return {yaw:.56,pitch:.66,r:4.45,ty:1.36,tz:-.05};
+  if(learnLesson==='rule90')return {yaw:2.55,pitch:.34,r:4.55,ty:1.44,tz:.04};
+  // checklist
+  if(chkMove==='sag_fwd')return {yaw:2.02,pitch:.26,r:4.45,ty:1.30,tz:.12};
+  if(chkMove==='sag_back')return {yaw:.88,pitch:.28,r:4.45,ty:1.24,tz:-.08};
+  if(chkMove==='fro_low')return {yaw:2.58,pitch:.46,r:4.50,ty:1.32,tz:.08};
+  if(chkMove==='fro_high')return {yaw:2.55,pitch:.34,r:4.55,ty:1.44,tz:.04};
+  return {yaw:.56,pitch:.62,r:4.50,ty:1.36,tz:-.05};
+}
+
+function getLearnActiveMode(){
+  if(learnLesson==='sagittal')return learnSagDir==='flex'?'sag_fwd':'sag_back';
+  if(learnLesson==='frontal')return 'fro_low';
+  if(learnLesson==='transverse')return 'tra_back';
+  if(learnLesson==='rule90')return 'rule90';
+  return chkMove;
+}
+
+function getLearnRuleMuscles(elevDeg){
+  const pOver=Math.max(0,Math.min(1,(elevDeg-90)/38));
+  const pPre=Math.max(0,Math.min(1,(elevDeg-70)/32));
+  const side=3.0-1.0*pOver;         // 3.0 -> 2.0 (ยังช่วยทำงานต่อ ไม่หยุดเป็น 0!)
+  const front=1.1+1.9*pPre;         // 1.1 -> 3.0 (External Rotation พลิกไหล่หน้าขึ้นรับแรง)
+  const traps=1.2+1.75*pOver;       // 1.2 -> 2.95 (Scapulohumeral Rhythm ~2:1)
+  const tri=0.7+2.25*pOver;         // 0.7 -> 2.95 (เหยียดศอกดันเหนือหัว)
+  return [
+    ['side_delt',side,'ไหล่ข้าง (Side Delt)'],
+    ['front_delt',front,'ไหล่หน้า (External Rotation)'],
+    ['upper_traps',traps,'บ่าบน (สะบักช่วยหมุน 2:1)'],
+    ['triceps_lat',tri,'หลังแขน (Triceps เหยียดศอก)']
+  ];
+}
+
+function getLearnMuscles(mode,elevDeg){
+  if(mode==='rule90')return getLearnRuleMuscles(elevDeg);
+  if(mode==='sag_fwd')return [
+    ['front_delt',3.0,'ไหล่หน้า (Front Delt)'],
+    ['pec_upper',2.8,'อกบน (Upper Pecs)'],
+    ['side_delt',1.2,'ไหล่ข้าง (ช่วยพยุง)']
+  ];
+  if(mode==='sag_back')return [
+    ['lats',3.0,'ปีก (Lats)'],
+    ['rear_delt',2.8,'ไหล่หลัง (Rear Delt)'],
+    ['triceps_long',1.8,'หลังแขนหัวยาว (ช่วยเหยียดไหล่)']
+  ];
+  if(mode==='fro_low')return [
+    ['side_delt',3.0,'ไหล่ข้าง (Side Delt)'],
+    ['front_delt',1.4,'ไหล่หน้า (ร่วมเล็กน้อย)'],
+    ['upper_traps',1.4,'บ่าบน (พยุงสะบัก)']
+  ];
+  if(mode==='fro_high')return [
+    ['front_delt',3.0,'ไหล่หน้า (External Rotation)'],
+    ['upper_traps',2.8,'บ่าบน (สะบักหมุน 2:1)'],
+    ['triceps_lat',2.8,'หลังแขน (Triceps)'],
+    ['side_delt',2.1,'ไหล่ข้าง (ยังช่วยทำงานร่วม)']
+  ];
+  return [
+    ['rear_delt',3.0,'ไหล่หลัง (Rear Delt)'],
+    ['mid_traps',3.0,'หลังบน (Mid Traps)'],
+    ['rhomboids',2.8,'สะบักใน (Rhomboids)'],
+    ['rotator_cuff',2.0,'กล้ามหมุนไหล่ (Rotator Cuff)']
+  ];
+}
+
+let lastLearnBarSig='';
+function syncLearnMusclesDOM(muscles,forceRebuild){
+  const sig=muscles.map(m=>m[0]).join(',');
+  const barsEl=$('#learnBars');
+  if(forceRebuild||sig!==lastLearnBarSig){
+    lastLearnBarSig=sig;
+    Object.values(muscleMeshes).forEach(entry=>{
+      entry.meshes.forEach(m=>{
+        m.visible=false;
+        if(m.userData.basePos)m.position.copy(m.userData.basePos);
+        if(m.userData.baseScale)m.scale.copy(m.userData.baseScale);
+      });
+    });
+    tagSprites.forEach(sp=>sp.visible=false);
+    if(barsEl)barsEl.innerHTML='';
+    muscles.forEach(([mId,,lbl],idx)=>{
+      if(muscleMeshes[mId])muscleMeshes[mId].meshes.forEach(m=>m.visible=true);
+      if(tagSprites[idx])tagSprites[idx].visible=true;
+      if(barsEl){
+        barsEl.insertAdjacentHTML('beforeend',`<div class="r"><div class="r-top"><span class="m-name"><em class="num">${idx+1}</em>${lbl||MUSCLE_DEFS[mId].name}</span><b class="lvl"></b></div><i><u></u></i></div>`);
+      }
+    });
+  }
+  const tierKeys=['low','mid','high'];
+  muscles.forEach(([mId,val],idx)=>{
+    const tier=val>=2.45?2:val>=1.55?1:0;
+    const col=HC[tier];
+    if(muscleMeshes[mId])muscleMeshes[mId].mat.color.set(col);
+    if(barsEl&&barsEl.children[idx]){
+      const row=barsEl.children[idx];
+      const u=row.querySelector('u');
+      u.style.width=(Math.min(3,Math.max(.3,val))/3*100)+'%';
+      u.style.background=col;
+      const lvl=row.querySelector('.lvl');
+      lvl.textContent=tier===2?'มาก':tier===1?'กลาง':'น้อย';
+      lvl.dataset.tier=tierKeys[tier];
+    }
+  });
+}
+
+function buildLearnSubTabs(){
+  const wrap=$('#exTabs');wrap.innerHTML='';
+  wrap.classList.remove('cols3');
+  const items=[
+    ['sagittal','1. แนวหน้า–หลัง (3D)','Sagittal · หน้า ↔ หลัง'],
+    ['frontal','2. แนวซ้าย–ขวา / สะบัก (3D)','Frontal · เอียง 15°–30°'],
+    ['transverse','3. แนวนอน (3D)','Transverse · กวาดหลัง'],
+    ['rule90','4. กฎ 90° ข้อไหล่ (3D)','Raise 0–90° vs Press >90°'],
+    ['checklist','5. เช็กลิสต์ 2 ข้อ (3D)','ดัมเบล vs เคเบิล/แมชชีน']
+  ];
+  for(const [lid,lbl,sub] of items){
+    const b=document.createElement('button');
+    b.dataset.lf=lid;
+    b.setAttribute('aria-pressed',learnLesson===lid);
+    b.innerHTML=`<b>${lbl}</b><small>${sub}</small>`;
+    b.onclick=()=>selectLearnLesson(lid);
+    wrap.append(b);
+  }
+}
+
+function selectLearnLesson(lid){
+  learnLesson=lid;
+  paused=false;
+  if(lid==='rule90')learnRuleManual=false;
+  document.querySelectorAll('#exTabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lf===lid));
+  clearCamActive();
+  targetCam=getLearnCam();
+  autoCam=true;
+  renderLearnView();
+  syncPauseBtn();
+}
+
+function renderLearnView(){
+  const mode=getLearnActiveMode();
+  const useCable=(learnLesson==='checklist'&&chkDir==='cable');
+  const mv=CHECKLIST_MOVES.find(x=>x.id===chkMove)||CHECKLIST_MOVES[2];
+
+  // Stage Title & Badge
+  const titles={
+    sagittal:['บทที่ 1 · แนวหน้า–หลัง (Sagittal Plane)','ระนาบสีส้มผ่าหน้า–หลัง · สลับดู ยกหน้า (Flexion) vs ดึงหลัง (Extension) ใน 3 มิติ'],
+    frontal:['บทที่ 2 · แนวซ้าย–ขวา / ระนาบสะบัก (Frontal / Scapular Plane)','เทียบระนาบข้างตรง 0° (สีเทา) กับระนาบสะบัก 15°–30° (สีเขียว) แบบ 3 มิติ'],
+    transverse:['บทที่ 3 · แนวนอน (Transverse / Horizontal Plane)','ระนาบสีฟ้าขนานพื้นระดับไหล่ · กวาดแขนไปด้านหลังโดนไหล่หลัง + หลังบนเต็มๆ'],
+    rule90:['บทที่ 4 · กฎ 90° ข้อไหล่ (ทำไม Press ไม่ได้โดนแค่ไหล่ข้าง?)','ดูการเปลี่ยนมัดกล้ามสดๆ ใน 3 มิติเมื่อแขนข้ามเส้นแบ่ง 90° (0°→90° vs 90°→160°)'],
+    checklist:['บทที่ 5 · เช็กลิสต์ 2 ข้อหน้าเครื่อง (จำลอง 3 มิติ ดัมเบล vs เคเบิล)','เลือก 1) ระนาบ+ความสูง และ 2) ทิศแรงดึง — สังเกตลูกศรแดง (แรง g) vs สายเคเบิลสีฟ้า!']
+  };
+  const [hTitle,hSub]=titles[learnLesson];
+  $('#learnStageHead').innerHTML=`<h2>${hTitle}<em>${hSub}</em></h2>`;
+
+  // 3D Stage overlay badge & hint
+  const badges={
+    sagittal:learnSagDir==='flex'?'3D · แนวหน้า–หลัง (Flexion ยกหน้า)':'3D · แนวหน้า–หลัง (Extension ดึงหลัง)',
+    frontal:`3D · ระนาบสะบัก ${learnScapDeg}° (Abduction)`,
+    transverse:'3D · แนวนอน (Horizontal Extension)',
+    rule90:'3D · กฎ 90° ข้อไหล่ (0°→160°)',
+    checklist:useCable?'3D · เช็กลิสต์ (สายเคเบิล / แมชชีน)':'3D · เช็กลิสต์ (ดัมเบล · แรง g)'
+  };
+  $('#badge').textContent=badges[learnLesson];
+  $('#hint').textContent=useCable
+    ?'ลากหมุนดู 360° · สีฟ้า = สายเคเบิล/แรงต้าน · สีส้ม = ทิศแขนขยับ'
+    :'ลากหมุนดู 360° · แผ่นใส = ระนาบเคลื่อนไหว · ลูกศรแดง = แรง g · สีส้ม = ทิศแขนขยับ';
+
+  // Legend below 3D viewport
+  const legItems=[];
+  if(mode==='sag_fwd'||mode==='sag_back')legItems.push(['#f5a623','แผ่นส้ม = แนวหน้า–หลัง (Sagittal)']);
+  if(mode==='fro_low'||mode==='fro_high'||mode==='rule90')legItems.push(['#34d399','แผ่นเขียว = ระนาบสะบัก (15°–30°)']);
+  if(mode==='tra_back')legItems.push(['#60a5fa','แผ่นฟ้า = แนวนอน (Transverse)']);
+  if(mode==='rule90')legItems.push(['#f5a623','โซนบน (>90°) = ไหล่หน้า+บ่า+หลังแขน']);
+  legItems.push(['#ffb020','ลูกศรส้ม = ทิศแขนขยับ']);
+  legItems.push(useCable?['#38bdf8','สาย/ลูกศรฟ้า = แรงดึงเคเบิล/แมชชีน']:['#ff5d5d','ลูกศรแดง = น้ำหนัก/แรง g ชี้ลงพื้น']);
+  $('#learnLegend').innerHTML=legItems.map(([c,t])=>`<span><i class="l-swatch" style="background:${c}"></i>${t}</span>`).join('');
+
+  // Interactive Controls Dock (under 3D Stage)
+  const dock=$('#learnDock');
+  if(learnLesson==='sagittal'){
+    dock.innerHTML=`
+      <div class="l-slider-row"><label>สลับทิศทางในแนวหน้า–หลัง (Sagittal Plane)</label><b>${learnSagDir==='flex'?'ยกไปด้านหน้า':'ดึงไปด้านหลัง'}</b></div>
+      <div class="l-seg">
+        <button type="button" data-sag="flex" aria-pressed="${learnSagDir==='flex'}"><b>ยกแขนไปด้านหน้า (Flexion)</b><small>→ โดน ไหล่หน้า + อกบน</small></button>
+        <button type="button" data-sag="ext" aria-pressed="${learnSagDir==='ext'}"><b>ดัน/ดึงแขนไปด้านหลัง (Extension)</b><small>→ โดน ไหล่หลัง + ปีก</small></button>
+      </div>`;
+    dock.querySelectorAll('[data-sag]').forEach(b=>{
+      b.onclick=()=>{
+        learnSagDir=b.dataset.sag;
+        targetCam=getLearnCam();autoCam=true;clearCamActive();
+        renderLearnView();
+      };
+    });
+  }else if(learnLesson==='frontal'){
+    const pct=(learnScapDeg/30)*100;
+    dock.innerHTML=`
+      <div class="l-slider-row"><label for="lScapRng">มุมเอียงแขนมาด้านหน้า (0° ข้างตรง → 30° ระนาบสะบัก)</label><b id="lScapVal">${learnScapDeg}°</b></div>
+      <input class="l-range" id="lScapRng" type="range" min="0" max="30" step="5" value="${learnScapDeg}" style="--fill:${pct}%">
+      <div class="l-presets">
+        <button type="button" data-sc="0" aria-pressed="${learnScapDeg===0}"><b>0°</b><small>ข้างตรง (ตึงไหล่)</small></button>
+        <button type="button" data-sc="15" aria-pressed="${learnScapDeg===15}"><b>15°</b><small>เริ่มเข้าสะบัก</small></button>
+        <button type="button" data-sc="30" aria-pressed="${learnScapDeg===30}"><b>30° ★</b><small>ระนาบสะบักลื่นสุด</small></button>
+      </div>`;
+    const rng=$('#lScapRng');
+    rng.oninput=e=>{
+      learnScapDeg=+e.target.value;
+      $('#lScapVal').textContent=learnScapDeg+'°';
+      $('#badge').textContent=`3D · ระนาบสะบัก ${learnScapDeg}° (Abduction)`;
+      rng.style.setProperty('--fill',(learnScapDeg/30*100)+'%');
+      dock.querySelectorAll('[data-sc]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sc===learnScapDeg));
+    };
+    dock.querySelectorAll('[data-sc]').forEach(b=>{
+      b.onclick=()=>{learnScapDeg=+b.dataset.sc;renderLearnView();};
+    });
+  }else if(learnLesson==='transverse'){
+    dock.innerHTML=`
+      <div class="l-slider-row"><label>มุมกล้องแนะนำสำหรับดูแนวนอน (Transverse Plane)</label><b>ขนานพื้น 90°</b></div>
+      <div class="l-presets">
+        <button type="button" data-tcam="top"><b>มองจากด้านบน ★</b><small>เห็นแนวระนาบชัดสุด</small></button>
+        <button type="button" data-tcam="back"><b>มองจากด้านหลัง</b><small>เห็นไหล่หลัง+สะบัก</small></button>
+        <button type="button" data-tcam="reset"><b>มุม 3/4 เริ่มต้น</b><small>เห็นทั้งแผ่นและหลัง</small></button>
+      </div>`;
+    dock.querySelectorAll('[data-tcam]').forEach(b=>{
+      b.onclick=()=>{
+        autoCam=true;clearCamActive();
+        if(b.dataset.tcam==='top'){targetCam={yaw:Math.PI,pitch:1.22,r:4.3,ty:1.45,tz:.05};}
+        else if(b.dataset.tcam==='back'){targetCam={yaw:0,pitch:.36,r:4.3,ty:1.36,tz:0};}
+        else{targetCam=getLearnCam();}
+      };
+    });
+  }else if(learnLesson==='rule90'){
+    const pct=((learnRuleDeg-15)/(160-15))*100;
+    dock.innerHTML=`
+      <div class="l-slider-row"><label for="lRuleRng">ลองเลื่อนมุมยกแขนข้ามเส้น 90° (ดูมัดกล้ามเปลี่ยนสีสดๆ!)</label><b id="lRuleVal">${Math.round(learnRuleDeg)}°</b></div>
+      <input class="l-range" id="lRuleRng" type="range" min="15" max="160" step="1" value="${Math.round(learnRuleDeg)}" style="--fill:${pct}%">
+      <div class="l-presets">
+        <button type="button" data-r90="45" aria-pressed="${learnRuleManual&&Math.abs(learnRuleDeg-45)<3}"><b>45°</b><small>ช่วง Raise</small></button>
+        <button type="button" data-r90="90" aria-pressed="${learnRuleManual&&Math.abs(learnRuleDeg-90)<3}"><b>90° ★</b><small>เส้นแบ่ง 90°</small></button>
+        <button type="button" data-r90="130" aria-pressed="${learnRuleManual&&Math.abs(learnRuleDeg-130)<3}"><b>130°</b><small>เลย 90° (Press)</small></button>
+        <button type="button" data-r90="155" aria-pressed="${learnRuleManual&&Math.abs(learnRuleDeg-155)<3}"><b>155°</b><small>เหนือหัวเกือบสุด</small></button>
+        <button type="button" data-r90="auto" aria-pressed="${!learnRuleManual&&!paused}"><b>▶ ออโต้</b><small>วิ่งข้าม 90° สด</small></button>
+      </div>`;
+    const rng=$('#lRuleRng');
+    rng.oninput=e=>{
+      learnRuleDeg=+e.target.value;
+      learnRuleManual=true;paused=true;syncPauseBtn();
+      rng.style.setProperty('--fill',((learnRuleDeg-15)/(160-15)*100)+'%');
+      $('#lRuleVal').textContent=Math.round(learnRuleDeg)+'°';
+      dock.querySelectorAll('[data-r90]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r90!=='auto'&&Math.abs(+x.dataset.r90-learnRuleDeg)<3));
+    };
+    dock.querySelectorAll('[data-r90]').forEach(b=>{
+      b.onclick=()=>{
+        if(b.dataset.r90==='auto'){learnRuleManual=false;paused=false;syncPauseBtn();renderLearnView();}
+        else{learnRuleDeg=+b.dataset.r90;learnRuleManual=true;paused=true;syncPauseBtn();renderLearnView();}
+      };
+    });
+  }else{
+    dock.innerHTML=`
+      <div class="chk-step-lbl">ข้อ 1 · แขนกำลังวิ่งอยู่ในระนาบไหน และกางสูงแค่ไหน?</div>
+      <div class="chk-opts" style="margin-bottom:10px">
+        ${CHECKLIST_MOVES.map(m=>`<button type="button" class="chk-opt" data-cm="${m.id}" aria-pressed="${m.id===chkMove}">${m.lbl}</button>`).join('')}
+      </div>
+      <div class="chk-step-lbl">ข้อ 2 · แรงดึงของน้ำหนักกำลังสวนทางแขนจากทิศไหน? (สังเกตใน 3 มิติ!)</div>
+      <div class="l-seg">
+        <button type="button" data-cd="grav" aria-pressed="${chkDir==='grav'}"><b>🔴 ดัมเบล / แรงโน้มถ่วง (g)</b><small>แรงดึงชี้ลงพื้นตรงๆ เสมอ</small></button>
+        <button type="button" data-cd="cable" aria-pressed="${chkDir==='cable'}"><b>🔵 สายเคเบิล / แมชชีน</b><small>แรงดึงสวนแนวแขน ตึงตั้งแต่เริ่ม!</small></button>
+      </div>`;
+    dock.querySelectorAll('[data-cm]').forEach(b=>{
+      b.onclick=()=>{chkMove=b.dataset.cm;targetCam=getLearnCam();autoCam=true;clearCamActive();renderLearnView();};
+    });
+    dock.querySelectorAll('[data-cd]').forEach(b=>{
+      b.onclick=()=>{chkDir=b.dataset.cd;renderLearnView();};
+    });
+  }
+
+  // Right-Hand Live Teaching Panel (#learnSide)
+  const initMuscles=getLearnMuscles(mode,learnRuleDeg);
+  let lessonBody='';
+  if(learnLesson==='sagittal'){
+    lessonBody=`
+      <div class="panel">
+        <div class="m-head">
+          <h2 style="margin:0;font-size:15.5px">แนวหน้า–หลัง (Sagittal Plane)</h2>
+          <div class="legend"><span><i class="dot" style="background:#ff2d2d"></i>หลัก</span><span><i class="dot" style="background:#ffd21f"></i>ร่วม</span><span><i class="dot" style="background:#566273"></i>พยุง</span></div>
+        </div>
+        <div class="l-bars" id="learnBars"></div>
+        <p class="l-tip">• <b>ยกแขนไปด้านหน้า (Flexion)</b> → โดน <b>ไหล่หน้า + อกบน</b><br>• <b>ดัน/ดึงแขนไปด้านหลัง (Extension)</b> → โดน <b>ไหล่หลัง + ปีก</b></p>
+        <div class="plane-jumps" style="margin-top:10px">
+          <button type="button" class="learn-jump" data-lj="chest|upper_scoop|45">${ICO_CUBE} เปิดท่าจริง: Scoop Fly (อกบน 45°)</button>
+          <button type="button" class="learn-jump" data-lj="back|row|0">${ICO_CUBE} เปิดท่าจริง: Row ปีก 0°</button>
+        </div>
+      </div>
+      <div class="equip-note"><b>*ข้อสังเกตเรื่องอุปกรณ์:</b> ดัมเบล เคเบิล หรือเครื่องแมชชีน ใช้ 3 ระนาบนี้เหมือนกันหมด ต่างกันแค่ว่า <b>"น้ำหนักไปตึงสุดที่องศาไหน"</b> ตามทิศทางของแรงต้าน</div>`;
+  }else if(learnLesson==='frontal'){
+    lessonBody=`
+      <div class="panel">
+        <div class="m-head">
+          <h2 style="margin:0;font-size:15.5px">แนวซ้าย–ขวา / ระนาบสะบัก</h2>
+          <div class="legend"><span><i class="dot" style="background:#ff2d2d"></i>หลัก</span><span><i class="dot" style="background:#ffd21f"></i>ร่วม</span><span><i class="dot" style="background:#566273"></i>พยุง</span></div>
+        </div>
+        <div class="l-bars" id="learnBars"></div>
+        <div class="plane-trick" style="margin-top:10px"><b>ทริคสำคัญ (ลองเลื่อนแถบ 0° → 30°):</b> เอียงแขนมาด้านหน้าเล็กน้อย <b>15°–30°</b> ให้ตรงแนวกระดูกสะบัก (แผ่นสีเขียว) แทนการกางแบน 0° (แผ่นสีเทา) ข้อไหล่จะเคลื่อนไหวได้ลื่นและลดโอกาสบาดเจ็บ</div>
+        <div class="plane-jumps" style="margin-top:10px">
+          <button type="button" class="learn-jump" data-lj="shoulders|lateral|30">${ICO_CUBE} เปิดท่าจริง: Lateral Raise 30°</button>
+        </div>
+      </div>
+      <div class="equip-note"><b>*ข้อสังเกตเรื่องอุปกรณ์:</b> ไม่ว่าเล่นด้วยดัมเบล เคเบิล หรือเครื่อง Lateral Raise Machine ให้ใช้ระนาบสะบัก 15°–30° และหยุดที่ระดับไหล่ 90° เหมือนกันทั้งหมด</div>`;
+  }else if(learnLesson==='transverse'){
+    lessonBody=`
+      <div class="panel">
+        <div class="m-head">
+          <h2 style="margin:0;font-size:15.5px">แนวนอน (Transverse Plane)</h2>
+          <div class="legend"><span><i class="dot" style="background:#ff2d2d"></i>หลัก</span><span><i class="dot" style="background:#ffd21f"></i>ร่วม</span><span><i class="dot" style="background:#566273"></i>พยุง</span></div>
+        </div>
+        <div class="l-bars" id="learnBars"></div>
+        <p class="l-tip">• <b>กวาดแขนขนานพื้นไปด้านหลัง (Horizontal Extension)</b> บนแผ่นสีฟ้า → โดน <b>ไหล่หลัง + หลังบน</b> (Mid Traps &amp; Rhomboids) เต็มๆ<br>• ท่ากลุ่มนี้คือ Reverse Pec Deck, Face Pull, Cable Rear Delt Fly และ Bent-Over Row กางศอก 90°–120°</p>
+        <div class="plane-jumps" style="margin-top:10px">
+          <button type="button" class="learn-jump" data-lj="back|row|90">${ICO_CUBE} เปิดท่าจริง: Row กางศอก 90°</button>
+          <button type="button" class="learn-jump" data-lj="back|row|120">${ICO_CUBE} เปิดท่าจริง: ไหล่หลัง 120°</button>
+        </div>
+      </div>`;
+  }else if(learnLesson==='rule90'){
+    lessonBody=`
+      <div class="panel">
+        <div class="l-zone-banner" id="lRuleZone">ช่วง 0°–90° · ไหล่ข้าง (Side Delt) รับภาระเด่นสุด</div>
+        <div class="m-head" style="margin-top:10px">
+          <h2 style="margin:0;font-size:15px">มัดกล้ามที่ทำงาน ณ มุมนี้ (เปลี่ยนสด!)</h2>
+          <div class="legend"><span><i class="dot" style="background:#ff2d2d"></i>หลัก</span><span><i class="dot" style="background:#ffd21f"></i>ร่วม</span><span><i class="dot" style="background:#566273"></i>น้อย</span></div>
+        </div>
+        <div class="l-bars" id="learnBars"></div>
+      </div>
+      <div class="panel">
+        <h2 style="margin:0 0 8px;font-size:15px">3 กลไกธรรมชาติเมื่อข้ามเส้น 90°</h2>
+        <div class="l-mech-list">
+          <div class="l-mech-item" id="lMech1"><b>(1) แขนหมุนออก (External Rotation):</b> พอดันขึ้น ข้อไหล่หมุนเอา <b>"ไหล่หน้า"</b> พลิกขึ้นมาอยู่ด้านบนรับแรงโน้มถ่วงโดยตรง (ดูจุดทองนิ้วโป้งหมุน!)</div>
+          <div class="l-mech-item" id="lMech2"><b>(2) เอียงมาด้านหน้า (Scapular Plane):</b> ศอกเอียงมาด้านหน้า <b>15°–30°</b> ในแผ่นสีเขียว แนวออกแรงเลยเอนไปทางด้านหน้าเพิ่มอีก</div>
+          <div class="l-mech-item" id="lMech3"><b>(3) สะบักช่วยหมุนรับช่วงต่อ (~2:1):</b> พอเลย 90° กระดูกสะบักหมุนขึ้นช่วยยกแขน <b>"บ่าบน"</b> กับ <b>"หลังแขน (Triceps)"</b> จึงรับภาระหนักคู่ไหล่หน้า</div>
+        </div>
+        <div class="rule90-foot" style="margin-top:9px"><b>หมายเหตุ:</b> ไหล่ข้างไม่ได้หยุดทำงานทันทีที่เลย 90° (สังเกตแถบเปลี่ยนจากแดงเป็นเหลือง) เพียงแต่ภาระหลักเอนไปทางไหล่หน้า บ่าบน และหลังแขนมากขึ้น</div>
+        <div class="plane-jumps" style="margin-top:10px">
+          <button type="button" class="learn-jump" data-lj="shoulders|lateral|30">${ICO_CUBE} เทียบ 3D: Lateral Raise</button>
+          <button type="button" class="learn-jump" data-lj="shoulders|press|60">${ICO_CUBE} เทียบ 3D: Shoulder Press</button>
+        </div>
+      </div>`;
+  }else{
+    lessonBody=`
+      <div class="panel">
+        <div class="m-head">
+          <h2 style="margin:0;font-size:15.5px">ผลวิเคราะห์จากเช็กลิสต์ 2 ข้อ</h2>
+          <div class="legend"><span><i class="dot" style="background:#ff2d2d"></i>หลัก</span><span><i class="dot" style="background:#ffd21f"></i>ร่วม</span></div>
+        </div>
+        <div class="l-bars" id="learnBars"></div>
+        <div class="chk-res" style="margin-top:10px">
+          <div class="chk-res-muscles">🎯 โดนมัดหลัก: ${mv.muscles}</div>
+          <p><b>จุดที่แรงต้านตึงสุด (${useCable?'เคเบิล/แมชชีน':'ดัมเบล · แรง g'}):</b> ${useCable?mv.cable:mv.grav}</p>
+          <p><b>ทริคจัดมุม:</b> ${mv.tip}</p>
+        </div>
+        <div class="plane-jumps" style="margin-top:10px">
+          <button type="button" class="learn-jump" data-lj="${mv.jump[0]}|${mv.jump[1]}|${mv.jump[2]}">${ICO_CUBE} ${mv.jump[3]}</button>
+        </div>
+      </div>`;
+  }
+
+  // Live resistance/torque card on top of #learnSide
+  $('#learnSide').innerHTML=`
+    <section class="panel torque-card">
+      <div class="tq-head">
+        <span id="ltqLbl">${useCable?'แรงตึงจากสายเคเบิล / แมชชีนตอนนี้':'แรงต้านจากแรงโน้มถ่วง (g) ตอนนี้'}</span>
+        <b id="ltn">0%</b>
+      </div>
+      <div class="tq-track"><u id="ltq" style="width:0%"></u></div>
+      <p id="ltqNote" style="margin:7px 0 0;font-size:12px;color:var(--muted);line-height:1.45">${
+        useCable
+          ?'สายเคเบิลดึงสวนแนวแขนโดยตรง (ลูกศรสีฟ้า) → แรงต้านตึงสม่ำเสมอแม้ในช่วงล่างที่ดัมเบลเบา!'
+          :'ลูกศรแดงชี้ลงพื้นเสมอ (แรง g) → แรงบิดพุ่งสูงสุด 100% เมื่อแขนตั้งฉากกับแนวดิ่ง (ขนานพื้น)'
+      }</p>
+    </section>
+    ${lessonBody}
+  `;
+
+  syncLearnMusclesDOM(initMuscles,true);
+
+  // Collapsible / Compact Full Written Summary Cheat-Sheet Below the 3D Stage
+  $('#learnSummary').innerHTML=`
+    <button type="button" class="l-summary-toggle" id="lSumToggle" aria-expanded="${learnShowRef}">
+      <span>📋 สรุปเนื้อหาฉบับเต็ม (อ่านทวน 3 ระนาบ + กฎ 90° + เช็กลิสต์ 2 ข้อ)</span>
+      <small>${learnShowRef?'ซ่อน ▲':'กดเปิดอ่าน ▼'}</small>
+    </button>
+    ${learnShowRef?`
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+      <section class="learn-sec">
+        <h2><span class="learn-sec-num">1</span>3 เส้นทางหลักของร่างกาย (กดเพื่อสลับโมเดล 3 มิติ)</h2>
+        <div class="plane-grid">
+          <article class="plane-card sag">
+            <div class="plane-title"><b>แนวหน้า–หลัง</b><small>Sagittal Plane</small></div>
+            <div class="plane-item"><b>ยกไปด้านหน้า (Flexion)</b> → <span class="m-tag">ไหล่หน้า + อกบน</span></div>
+            <div class="plane-item"><b>ดัน/ดึงไปด้านหลัง (Extension)</b> → <span class="m-tag">ไหล่หลัง + ปีก</span></div>
+            <button type="button" class="learn-jump" data-lgo="sagittal">${ICO_CUBE} ดูใน 3 มิติ บทที่ 1</button>
+          </article>
+          <article class="plane-card fro">
+            <div class="plane-title"><b>แนวซ้าย–ขวา / สะบัก</b><small>Frontal / Scapular Plane</small></div>
+            <div class="plane-item"><b>กางออกด้านข้าง (Abduction)</b> → <span class="m-tag">ไหล่ข้าง</span></div>
+            <div class="plane-trick"><b>ทริค:</b> เอียงแขนมาหน้า <b>15°–30°</b> ในแนวสะบัก ไหล่ลื่นลดบาดเจ็บ</div>
+            <button type="button" class="learn-jump" data-lgo="frontal">${ICO_CUBE} ดูใน 3 มิติ บทที่ 2</button>
+          </article>
+          <article class="plane-card tra">
+            <div class="plane-title"><b>แนวนอน</b><small>Transverse / Horizontal Plane</small></div>
+            <div class="plane-item"><b>กวาดขนานพื้นไปด้านหลัง (Horizontal Ext.)</b> → <span class="m-tag">ไหล่หลัง + หลังบน</span></div>
+            <button type="button" class="learn-jump" data-lgo="transverse">${ICO_CUBE} ดูใน 3 มิติ บทที่ 3</button>
+          </article>
+        </div>
+        <div class="equip-note"><b>*ข้อสังเกตเรื่องอุปกรณ์:</b> ดัมเบล เคเบิล หรือเครื่องแมชชีน ใช้ 3 ระนาบนี้เหมือนกันหมด ต่างกันแค่ว่า <b>"น้ำหนักไปตึงสุดที่องศาไหน"</b> ตามทิศทางของแรงต้าน</div>
+      </section>
+      <section class="learn-sec">
+        <h2><span class="learn-sec-num">2</span>กฎ 90°: ทำไม Shoulder Press ไม่ได้โดนแค่ไหล่ข้าง?</h2>
+        <div class="mech-grid">
+          <div class="mech-card"><span class="mech-num">1</span><div class="mech-body"><b>แขนหมุนออก (External Rotation)</b><p>ข้อไหล่หมุนเอา <strong>"ไหล่หน้า"</strong> พลิกขึ้นมาอยู่ด้านบนรับแรงโน้มถ่วงโดยตรง</p></div></div>
+          <div class="mech-card"><span class="mech-num">2</span><div class="mech-body"><b>เอียงมาด้านหน้า (Scapular Plane)</b><p>ศอกเอียงหน้า <strong>15°–30°</strong> แนวออกแรงเลยเอนไปด้านหน้าเพิ่มอีก</p></div></div>
+          <div class="mech-card"><span class="mech-num">3</span><div class="mech-body"><b>สะบักช่วยหมุนรับช่วงต่อ (~2:1)</b><p>เลย 90° สะบักหมุนขึ้นช่วยยก ทำให้ <strong>"บ่าบน"</strong> + <strong>"หลังแขน (Triceps)"</strong> รับภาระหนักคู่ไหล่หน้า</p></div></div>
+        </div>
+        <div class="rule90-foot"><b>หมายเหตุ:</b> ไหล่ข้างไม่ได้หยุดทำงานทันทีที่เลย 90° เพียงแต่ภาระหลักจะเอนไปทางไหล่หน้า บ่าบน และหลังแขนมากขึ้น</div>
+      </section>
+      <section class="learn-sec">
+        <h2><span class="learn-sec-num">3</span>เช็กลิสต์ 2 ข้อ เอาไว้ถามตัวเองหน้าเครื่อง</h2>
+        <div class="chk-list">
+          <div class="chk-card"><span class="chk-q">ข้อ 1</span><div class="chk-txt"><b>แขนกำลังวิ่งอยู่ในระนาบไหน และกางสูงแค่ไหน?</b><span>(ต่ำกว่า 90° หรือเลย 90° ขึ้นเหนือหัว)</span></div></div>
+          <div class="chk-card"><span class="chk-q">ข้อ 2</span><div class="chk-txt"><b>แรงดึงของน้ำหนักกำลังสวนทางแขนจากทิศไหน?</b><span>(ดึงลงพื้น หรือดึงเฉียงตามสายเคเบิล)</span></div></div>
+        </div>
+      </section>
+    </div>`:''}
+  `;
+
+  $('#lSumToggle').onclick=()=>{learnShowRef=!learnShowRef;renderLearnView();};
+  $('#learnView').querySelectorAll('[data-lj]').forEach(btn=>{
+    btn.onclick=()=>{
+      const [cId,eId,dStr]=btn.dataset.lj.split('|');
+      jumpFromLearn(cId,eId,+dStr);
+    };
+  });
+  $('#learnView').querySelectorAll('[data-lgo]').forEach(btn=>{
+    btn.onclick=()=>{
+      selectLearnLesson(btn.dataset.lgo);
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+  });
+}
+
+function renderLearn3D(ms){
+  const mode=getLearnActiveMode();
+  const useCable=(learnLesson==='checklist'&&chkDir==='cable');
+  const speed=(mode==='rule90')?1450:960;
+  const rawT=(1-Math.cos(ms/speed))/2;
+  const t=paused?.62:rawT;
+
+  // Hide studio-only gear
+  benchGroup.visible=false;
+  floorMat.visible=false;
+  bbGroup.visible=false;bbArrow.visible=false;
+  sharedDb.visible=false;sharedArrow.visible=false;
+  shrugPullArrow.visible=false;
+  learnGroup.visible=true;
+
+  // Determine 3D plane overlay visibility
+  sagGroup.visible=(mode==='sag_fwd'||mode==='sag_back');
+  froGroup.visible=(mode==='fro_low'||mode==='fro_high'||mode==='rule90');
+  traGroup.visible=(mode==='tra_back');
+  r90Group.visible=(mode==='rule90'||mode==='fro_high');
+  cableGroup.visible=useCable;
+  learnMotionArrow.visible=true;
+
+  const scapDegNow=(learnLesson==='frontal')?learnScapDeg:30;
+  const scapRad=scapDegNow*Math.PI/180;
+  scapPivotR.rotation.y=-scapRad;
+  scapPivotL.rotation.y=scapRad;
+  froGhost.visible=(learnLesson==='frontal');
+  froGhostLbl.visible=(learnLesson==='frontal');
+  scapLbl.visible=!r90Group.visible;
+  r90Group.rotation.y=-scapRad;
+
+  // Body posture
+  const lean=(mode==='sag_back')?.24:0;
+  setBodyPose('stand',lean);
+
+  // Rule 90° live elevation degree & dynamic muscle handoff!
+  let elevDeg=learnRuleDeg;
+  if(mode==='rule90'){
+    if(!paused&&!learnRuleManual){
+      elevDeg=15+143*rawT;
+      learnRuleDeg=elevDeg;
+      const rng=$('#lRuleRng');
+      if(rng){
+        rng.value=Math.round(elevDeg);
+        rng.style.setProperty('--fill',((elevDeg-15)/(160-15)*100)+'%');
+      }
+      const valEl=$('#lRuleVal');
+      if(valEl)valEl.textContent=Math.round(elevDeg)+'°';
+    }
+    const over90=elevDeg>=90;
+    const zEl=$('#lRuleZone');
+    if(zEl){
+      const zTxt=over90
+        ?`เลยเส้น 90° (${Math.round(elevDeg)}°) · ไหล่หน้า + บ่าบน + หลังแขน รับช่วงต่อ!`
+        :`ต่ำกว่า 90° (${Math.round(elevDeg)}°) · ไหล่ข้าง (Side Delt) เด่นสุด`;
+      if(zEl.textContent!==zTxt)zEl.textContent=zTxt;
+      zEl.classList.toggle('over90',over90);
+    }
+    ['#lMech1','#lMech2','#lMech3'].forEach(sel=>{
+      const el=$(sel);if(el)el.classList.toggle('lit',over90);
+    });
+    const rMuscles=getLearnRuleMuscles(elevDeg);
+    syncLearnMusclesDOM(rMuscles,false);
+  }
+
+  // Subtle Upper Traps lift animation when crossing 90°
+  const pTraps=(mode==='rule90')?Math.max(0,(elevDeg-90)/65):(mode==='fro_high'?t:0);
+  muscleMeshes.upper_traps.meshes.forEach(m=>{
+    m.position.copy(m.userData.basePos).add(v([0,.07*pTraps,0]));
+    m.scale.copy(m.userData.baseScale).multiply(v([1,1+.16*pTraps,1+.08*pTraps]));
+  });
+
+  let tq=0;
+  const armStates=[];
+  let motionDirR=v([0,1,0]);
+
+  for(let ai=0;ai<2;ai++){
+    const a=arms[ai],x=a.x;
+    let s,e,h,dbAxis=v([1,0,0]),antHint=v([0,0,1]);
+    a.db.visible=!useCable;
+    a.g.visible=!useCable;
+    a.thumb.visible=false;
+
+    if(mode==='sag_fwd'){
+      // Forward Flexion in Sagittal Plane (12° -> 90° forward)
+      s=G.localToWorld(v([x*.40,.65,0]));
+      const ang=(12*(1-t)+90*t)*Math.PI/180;
+      const dU=v([0,-Math.cos(ang),Math.sin(ang)]).normalize();
+      e=s.clone().addScaledVector(dU,.50);
+      const dF=v([0,-Math.cos(ang+.12),Math.sin(ang+.12)]).normalize();
+      h=e.clone().addScaledVector(dF,.46);
+      dbAxis=v([1,0,0]);
+      antHint=v([0,1,0]);
+      if(ai===1)motionDirR=v([0,Math.sin(ang),Math.cos(ang)]).normalize();
+      tq=Math.min(1,Math.hypot(h.x-s.x,h.z-s.z)/.92);
+    }else if(mode==='sag_back'){
+      // Backward Extension in Sagittal Plane (+24° forward -> -52° backward)
+      s=G.localToWorld(v([x*.40,.65,0]));
+      const ang=(24*(1-t)-52*t)*Math.PI/180;
+      const dU=v([0,-Math.cos(ang),Math.sin(ang)]).normalize();
+      e=s.clone().addScaledVector(dU,.50);
+      const bend=.22+.32*t;
+      const dF=v([0,-Math.cos(ang+bend),Math.sin(ang+bend)]).normalize();
+      h=e.clone().addScaledVector(dF,.46);
+      dbAxis=v([1,0,0]);
+      antHint=v([0,0,1]);
+      if(ai===1)motionDirR=v([0,.35,-1]).normalize();
+      tq=Math.min(1,Math.abs(h.z-s.z)/.74);
+    }else if(mode==='fro_low'){
+      // Abduction 14° -> 90° inside Scapular Plane (0°–30°)
+      s=G.localToWorld(v([x*.40,.65+.015*t,0]));
+      const uPlane=v([x*Math.cos(scapRad),0,Math.sin(scapRad)]);
+      const alpha=(-76*(1-t))*Math.PI/180; // -76° -> 0° (exact 90° horizontal)
+      const dU=uPlane.clone().multiplyScalar(Math.cos(alpha)).add(v([0,Math.sin(alpha),0])).normalize();
+      e=s.clone().addScaledVector(dU,.50);
+      const bendFwd=v([-x*.14*Math.cos(scapRad),Math.min(0,Math.sin(alpha)),.20*Math.cos(scapRad)+.08]);
+      const dF=dU.clone().addScaledVector(bendFwd,.55).normalize();
+      h=e.clone().addScaledVector(dF,.46);
+      dbAxis=v([Math.sin(scapRad),0,-x*Math.cos(scapRad)]);
+      antHint=v([0,.5,1]);
+      if(ai===1)motionDirR=uPlane.clone().multiplyScalar(-Math.sin(alpha)).add(v([0,Math.cos(alpha),0])).normalize();
+      tq=Math.min(1,Math.hypot(h.x-s.x,h.z-s.z)/.92);
+    }else if(mode==='tra_back'){
+      // Horizontal Extension along Sky-Blue Transverse Plane at shoulder height
+      s=G.localToWorld(v([x*.40,.65,0]));
+      // Sweep from +58° forward -> -18° behind coronal plane, parallel to floor (y = s.y)
+      const sw=(58*(1-t)-18*t)*Math.PI/180;
+      const dU=v([x*Math.cos(sw),0,Math.sin(sw)]).normalize();
+      e=s.clone().addScaledVector(dU,.50);
+      const dF=v([x*Math.cos(sw+.18),0,Math.sin(sw+.18)]).normalize();
+      h=e.clone().addScaledVector(dF,.46);
+      dbAxis=v([0,1,0]);
+      antHint=v([0,1,0]);
+      if(ai===1)motionDirR=v([Math.sin(sw),0,-Math.cos(sw)]).normalize();
+      tq=useCable?1:Math.min(1,.55+.45*Math.cos(sw));
+    }else if(mode==='rule90'){
+      // Continuous 15° -> 160° demonstration of the 90° Rule!
+      const pOver=Math.max(0,Math.min(1,(elevDeg-90)/65));
+      const scapElev=.085*pOver; // Scapulohumeral Rhythm ~2:1 upward elevation above 90°!
+      s=G.localToWorld(v([x*.40,.65+scapElev,0]));
+      const uPlane=v([x*Math.cos(scapRad),0,Math.sin(scapRad)]);
+      const alpha=(elevDeg-90)*Math.PI/180;
+      const dU=uPlane.clone().multiplyScalar(Math.cos(alpha)).add(v([0,Math.sin(alpha),0])).normalize();
+      e=s.clone().addScaledVector(dU,.50);
+      // Below 90°: Lateral Raise arm extended along plane; Above 90°: External Rotation + Overhead Press extension!
+      const fRaise=dU.clone().add(v([0,Math.min(0,Math.sin(alpha))*.3,.14])).normalize();
+      const fPress=v([-x*.12*pOver,1,.08*(1-pOver)]).normalize();
+      const extBlend=Math.max(0,Math.min(1,(elevDeg-80)/35));
+      const dF=fRaise.clone().lerp(fPress,extBlend).normalize();
+      h=e.clone().addScaledVector(dF,.46);
+      // External rotation thumb marker visibly rotates outward as arm passes 90°!
+      const rotQ=extBlend*Math.PI/2;
+      dbAxis=v([Math.sin(scapRad)*Math.cos(rotQ)+Math.cos(scapRad)*Math.sin(rotQ),0,-x*Math.cos(scapRad)*Math.cos(rotQ)+x*Math.sin(scapRad)*Math.sin(rotQ)]).normalize();
+      a.thumb.visible=true;
+      const thumbOff=v([0,Math.sin(rotQ)*.03,Math.cos(rotQ)*.075-Math.sin(rotQ)*.02]).addScaledVector(uPlane,-Math.sin(rotQ)*.065);
+      a.thumb.position.copy(h).add(thumbOff);
+      antHint=v([0,.45,1]);
+      if(ai===1)motionDirR=uPlane.clone().multiplyScalar(-Math.sin(alpha)).add(v([0,Math.cos(alpha),0])).normalize();
+      tq=Math.min(1,Math.hypot(h.x-s.x,h.z-s.z)/.90);
+    }else{
+      // fro_high (Overhead Press >90° inside 30° Scapular Plane)
+      s=G.localToWorld(v([x*.40,.65+.06*t,0]));
+      const uPlane=v([x*Math.cos(scapRad),0,Math.sin(scapRad)]);
+      const elev=(-.12*(1-t)+1.02*t);
+      const dU=uPlane.clone().multiplyScalar(Math.cos(elev)).add(v([0,Math.sin(elev),0])).normalize();
+      e=s.clone().addScaledVector(dU,.50);
+      const hBot=e.clone().add(v([0,.46,0]));
+      const hTopTarget=v([e.x-x*.09*Math.cos(scapRad),e.y+.45,e.z-.09*Math.sin(scapRad)]);
+      const fDir=hBot.clone().sub(e).normalize().lerp(hTopTarget.sub(e).normalize(),t*t).normalize();
+      h=e.clone().addScaledVector(fDir,.46);
+      dbAxis=v([Math.cos(scapRad),0,x*Math.sin(scapRad)]);
+      antHint=v([0,.4,1]);
+      if(ai===1)motionDirR=v([0,1,0]);
+      tq=Math.min(1,Math.hypot(h.x-s.x,h.z-s.z)/.50);
+    }
+
+    place(a.u,s,e);
+    place(a.f,e,h);
+    a.s.position.copy(s);a.e.position.copy(e);a.h.position.copy(h);
+    if(a.db.visible)orientDumbbell(a.db,h,dbAxis);
+    if(a.g.visible)a.g.position.copy(h);
+
+    // 3D Cable Rig & Tension Calculation when Cable/Machine selected
+    if(useCable){
+      let anc;
+      if(mode==='sag_fwd')anc=v([x*.44,.42,-.92]);
+      else if(mode==='sag_back')anc=v([x*.44,1.72,1.18]);
+      else if(mode==='fro_low')anc=v([-x*.55,.52,.22]);
+      else if(mode==='fro_high')anc=v([x*.62,.32,.18]);
+      else anc=v([x*.42,1.52,1.25]); // tra_back horizontal forward pulley!
+      const rig=cableRigs[ai];
+      rig.pulley.position.copy(anc);
+      rig.hub.position.copy(anc);
+      rig.line.geometry.dispose();
+      rig.line.geometry=new T.BufferGeometry().setFromPoints([anc,h.clone()]);
+      const pullDir=anc.clone().sub(h).normalize();
+      rig.arrow.position.copy(h);
+      rig.arrow.setDirection(pullDir);
+      if(ai===1){
+        cableLbl.position.copy(anc).add(v([0,.22,0]));
+        // Effective perpendicular cable tension (cross product with arm axis)
+        const armAxis=h.clone().sub(s).normalize();
+        const sinA=new T.Vector3().crossVectors(armAxis,pullDir).length();
+        tq=Math.min(1,Math.max(.55,sinA*1.05));
+      }
+    }
+    armStates.push({x,s,e,h,antHint});
+  }
+
+  // Update Motion Arrow at right hand
+  const rArm=armStates[1];
+  learnMotionArrow.position.copy(rArm.h).add(v([0,.08,0]));
+  learnMotionArrow.setDirection(motionDirR);
+
+  // Update attached 3D muscles & numbered tags
+  for(let ai=0;ai<2;ai++){
+    const st=armStates[ai],x=st.x;
+    for(const id of['rear_delt','side_delt','front_delt']){
+      const entry=muscleMeshes[id],m=entry.meshes[ai];
+      if(!m.visible)continue;
+      const off=v([x*entry.def.off[0],entry.def.off[1],entry.def.off[2]]).applyQuaternion(G.quaternion);
+      m.position.copy(st.s).add(off);
+      m.quaternion.copy(G.quaternion);
+    }
+    for(const id of['biceps','brachialis','triceps_long','triceps_lat']){
+      const entry=muscleMeshes[id],m=entry.meshes[ai];
+      if(!m.visible)continue;
+      placeBoneMuscle(m,st.s,st.e,entry.def.along,entry.def.ant,entry.def.lat,st.antHint,x);
+    }
+  }
+  const activeMuscles=getLearnMuscles(mode,elevDeg);
+  activeMuscles.forEach(([mId],idx)=>{
+    const sp=tagSprites[idx],entry=muscleMeshes[mId],def=entry.def;
+    if(!sp||!entry)return;
+    if(def.type==='torso'){
+      sp.position.copy(G.localToWorld(v(def.tag)));
+    }else if(def.type==='shoulder'){
+      const sideIdx=(idx%2===0)?1:0;
+      const m=entry.meshes[sideIdx];
+      const outward=v([armStates[sideIdx].x*.11,.06,def.off[2]*.95]).applyQuaternion(G.quaternion);
+      sp.position.copy(m.position).add(outward);
+    }else{
+      const sideIdx=(idx%2===0)?1:0;
+      const m=entry.meshes[sideIdx];
+      sp.position.copy(m.position).add(v([armStates[sideIdx].x*.11,.03,-.08]));
+    }
+  });
+
+  // Update 3D Angle Guide Arc per Lesson
+  if(mode==='sag_fwd'){
+    const ang=(12*(1-t)+90*t)*Math.PI/180;
+    drawSectorWorld(rArm.s.clone(),v([0,-1,0]),v([0,0,1]),ang,.36,Math.round(ang*180/Math.PI)+'°',.50);
+  }else if(mode==='sag_back'){
+    const ang=Math.abs(24*(1-t)-52*t)*Math.PI/180;
+    drawSectorWorld(rArm.s.clone(),v([0,-1,0]),v([0,0,-1]),Math.max(.08,ang),.36,'หลัง',.48);
+  }else if(mode==='fro_low'){
+    drawSectorWorld(rArm.s.clone(),v([1,0,0]),v([0,0,1]),Math.max(.02,scapRad),.42,scapDegNow+'°',.56);
+  }else if(mode==='tra_back'){
+    const sw=(58*(1-t)-18*t)*Math.PI/180;
+    drawSectorWorld(rArm.s.clone(),v([0,0,1]),v([1,0,0]),Math.max(.1,Math.PI/2-sw),.40,'แนวนอน',.54);
+  }else if(mode==='rule90'){
+    const uPlane=v([Math.cos(scapRad),0,Math.sin(scapRad)]);
+    drawSectorWorld(rArm.s.clone(),v([0,-1,0]),uPlane,elevDeg*Math.PI/180,.40,Math.round(elevDeg)+'°',.52);
+  }else{
+    drawSectorWorld(rArm.s.clone(),v([1,0,0]),v([0,0,1]),scapRad,.40,'สะบัก 30°',.54);
+  }
+
+  // Update Learn Torque/Resistance UI Bar
+  const pct=Math.round(tq*100);
+  const ltq=$('#ltq'),ltn=$('#ltn');
+  if(ltq)ltq.style.width=pct+'%';
+  if(ltn)ltn.textContent=pct+'%';
+}
+
+function jumpFromLearn(catId,exId,targetDeg){
+  fromPlan=true;
+  returnCat='learn';
+  selectCategory(catId,exId,targetDeg);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function jumpFromPlan(catId,exId,targetDeg,wantBB){
   fromPlan=true;
+  returnCat='plan';
   selectCategory(catId,exId,targetDeg);
   if(wantBB&&EXERCISES[curEx]&&EXERCISES[curEx].hasBB){
     bb=true;
@@ -2835,18 +4068,47 @@ function selectCategory(catId,optExId,optDeg){
   const wrap=$('#exTabs');wrap.innerHTML='';
 
   if(cat.isPlan){
-    fromPlan=false;
+    fromPlan=false;returnCat='';
+    learnGroup.visible=false;
     $('#backPlanBtn').classList.add('hidden');
     $('#studioMain').classList.add('hidden');
+    $('#learnView').classList.add('hidden');
     $('#planView').classList.remove('hidden');
     buildPlanSubTabs();
     renderPlanView();
     return;
   }
 
-  if(!optExId)fromPlan=false;
-  $('#backPlanBtn').classList.toggle('hidden',!fromPlan);
+  if(cat.isLearn){
+    fromPlan=false;returnCat='';
+    paused=false;
+    $('#backPlanBtn').classList.add('hidden');
+    $('#studioMain').classList.add('hidden');
+    $('#planView').classList.add('hidden');
+    $('#learnView').classList.remove('hidden');
+    mountStage('learnStageSlot');
+    learnGroup.visible=true;
+    clearCamActive();
+    targetCam=getLearnCam();
+    autoCam=true;
+    buildLearnSubTabs();
+    renderLearnView();
+    syncPauseBtn();
+    return;
+  }
+
+  learnGroup.visible=false;
+  cableGroup.visible=false;
+  learnMotionArrow.visible=false;
+  mountStage('studioStageSlot');
+  $('#hint').textContent='ลากหมุนดูได้ 360° · เส้นส้ม = แนวมุม · ลูกศรแดง = แรง g';
+
+  if(!optExId){fromPlan=false;returnCat='';}
+  const backBtn=$('#backPlanBtn');
+  backBtn.textContent=(returnCat==='learn')?'← กลับคู่มือเรียนรู้':'← กลับตารางทุกวัน';
+  backBtn.classList.toggle('hidden',!fromPlan);
   $('#planView').classList.add('hidden');
+  $('#learnView').classList.add('hidden');
   $('#studioMain').classList.remove('hidden');
   wrap.classList.toggle('cols3',cat.exercises.length===3);
   for(const exId of cat.exercises){
@@ -2854,7 +4116,7 @@ function selectCategory(catId,optExId,optDeg){
     const b=document.createElement('button');
     b.dataset.ex=exId;
     b.innerHTML=`<b>${ex.short}</b><small>${ex.sub}</small>`;
-    b.onclick=()=>{fromPlan=false;$('#backPlanBtn').classList.add('hidden');selectExercise(exId);};
+    b.onclick=()=>{fromPlan=false;returnCat='';$('#backPlanBtn').classList.add('hidden');selectExercise(exId);};
     wrap.append(b);
   }
   selectExercise(optExId||cat.exercises[0],optDeg);
@@ -2902,7 +4164,7 @@ function syncPauseBtn(){
   const ex=EXERCISES[curEx];
   $('#btnPause').setAttribute('aria-pressed',paused);
   $('#pauseIco').innerHTML=paused?ICO_PLAY:ICO_PAUSE;
-  $('#pauseTxt').textContent=paused?'เล่นต่อ (ขยับ)':ex.pauseLbl;
+  $('#pauseTxt').textContent=paused?'เล่นต่อ (ขยับ)':(curCat==='learn'?'หยุดดูมุมนี้':ex.pauseLbl);
 }
 function clearCamActive(){
   document.querySelectorAll('#camCtrl button').forEach(x=>x.setAttribute('aria-pressed','false'));
@@ -2942,6 +4204,7 @@ function selectExercise(exId,optDeg){
   $('#gravBody').innerHTML=ex.gravHtml;
   $('#tqLbl').textContent=ex.tqLbl;
   $('#tqNote').textContent=ex.tqNote;
+  $('#tqStop').innerHTML=ex.tqStop||'';
   $('#sliderLbl').textContent=ex.sliderLbl;
 
   // Slider & Angle Tabs
@@ -3035,6 +4298,7 @@ $('#eqB').onclick=()=>{bb=true;updateEquipmentUI();};
 $('#a').oninput=e=>updateAngle(e.target.value);
 $('#btnPause').onclick=()=>{
   paused=!paused;
+  if(!paused&&curCat==='learn'&&learnLesson==='rule90')learnRuleManual=false;
   syncPauseBtn();
 };
 
@@ -3049,23 +4313,25 @@ document.querySelectorAll('.ktabs button').forEach(btn=>{
 
 document.querySelectorAll('#camCtrl button').forEach(b=>{
   b.onclick=()=>{
-    const mode=b.dataset.cam,ex=EXERCISES[curEx];
+    const mode=b.dataset.cam;
+    const baseCam=(curCat==='learn')?getLearnCam():EXERCISES[curEx].cam;
     autoCam=true;
     clearCamActive();
-    if(mode==='reset'){targetCam={...ex.cam};return;}
+    if(mode==='reset'){targetCam={...baseCam};return;}
     b.setAttribute('aria-pressed','true');
-    targetCam={...ex.cam};
-    if(mode==='front'){targetCam.yaw=Math.PI;targetCam.pitch=(curEx==='bench'||curEx==='upper_floor')?.92:.30;}
+    targetCam={...baseCam};
+    if(mode==='front'){targetCam.yaw=Math.PI;targetCam.pitch=(curCat!=='learn'&&(curEx==='bench'||curEx==='upper_floor'))?.92:.30;}
     else if(mode==='back'){targetCam.yaw=0;targetCam.pitch=.38;}
     else if(mode==='side'){targetCam.yaw=Math.PI/2;targetCam.pitch=.34;}
+    else if(mode==='top'){targetCam.yaw=Math.PI;targetCam.pitch=1.22;targetCam.r=Math.max(4.3,baseCam.r);}
   };
 });
 
-$('#backPlanBtn').onclick=()=>selectCategory('plan');
+$('#backPlanBtn').onclick=()=>selectCategory(returnCat||'plan');
 
 // Keyboard shortcuts (Left/Right step angle, Space toggle pause)
 addEventListener('keydown',e=>{
-  if(curCat==='plan')return;
+  if(curCat==='plan'||curCat==='learn')return;
   const tag=document.activeElement?document.activeElement.tagName:'';
   if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
   const ex=EXERCISES[curEx];
@@ -3128,16 +4394,17 @@ function orientDumbbell(grp,pos,axisVec){
   grp.quaternion.setFromUnitVectors(_xAxis,axisVec.clone().normalize());
 }
 
-// Initialize on Tab 1 -> Bent-Over Row (45°)
-selectCategory('back');
+// Initialize on requested category (supports Streamlit embedding directly on 'learn')
+const _initCfg=window.__BIO3D_SHEET_CFG__||{};
+if(_initCfg.hideTopbar){
+  const tb=document.querySelector('.topbar-in');
+  if(tb)tb.classList.add('hidden');
+}
+selectCategory(_initCfg.initCat||'back');
 
 // Main 60fps Biomechanics & 3D Render Loop
 R.setAnimationLoop(ms=>{
   if(curCat==='plan')return;
-  const ex=EXERCISES[curEx];
-  const speed=(curEx==='shrug')?780:920;
-  const t=paused?ex.pauseT:(1-Math.cos(ms/speed))/2;
-  const q=deg*Math.PI/180;
 
   // Smooth camera auto-transition (yields immediately when user drags)
   if(autoCam){
@@ -3150,6 +4417,21 @@ R.setAnimationLoop(ms=>{
     camTZ+=(targetCam.tz-camTZ)*.12;
     if(Math.abs(dy)<.004&&Math.abs(targetCam.pitch-pitch)<.004)autoCam=false;
   }
+
+  if(curCat==='learn'){
+    renderLearn3D(ms);
+    const effR=Math.max(camR,3.2/cam.aspect);
+    const horiz=effR*Math.cos(pitch);
+    cam.position.set(-Math.sin(yaw)*horiz,camTY+effR*Math.sin(pitch),camTZ-Math.cos(yaw)*horiz);
+    cam.lookAt(0,camTY,camTZ);
+    R.render(sc,cam);
+    return;
+  }
+
+  const ex=EXERCISES[curEx];
+  const speed=(curEx==='shrug')?780:920;
+  const t=paused?ex.pauseT:(1-Math.cos(ms/speed))/2;
+  const q=deg*Math.PI/180;
 
   // Set base body posture
   if(curEx==='row')setBodyPose('stand',Math.PI/4);
@@ -3185,6 +4467,8 @@ R.setAnimationLoop(ms=>{
       s=G.localToWorld(v([x*.40,.65,0]));
       const d0=v([x*.06,-1,0]).normalize();
       const d1=v([x*Math.sin(q),-Math.cos(q),-.55]).normalize().applyQuaternion(G.quaternion);
+      // Cap elbow height cleanly at horizontal/torso peak so 90°/120° never swing past peak torque
+      if(d1.y>.04){d1.y=.04;d1.normalize();}
       const d=d0.lerp(d1,t).normalize();
       e=s.clone().addScaledVector(d,.50);
       h=e.clone().add(v([0,-.46,0]));
@@ -3216,15 +4500,16 @@ R.setAnimationLoop(ms=>{
       tq=Math.min(1,(.35+.65*t)*Math.cos(q*.85));
     }
     else if(curEx==='press'){
-      const scapElev=.055*t;
+      const scapElev=.045*t;
       s=G.localToWorld(v([x*.40,.65+scapElev,0]));
       const uHoriz=v([x*Math.sin(q),0,Math.cos(q)]);
-      const elev=-.20*(1-t)+1.30*t;
+      // Stop just before overhead lockout (~90% ROM) to keep constant shoulder tension
+      const elev=-.20*(1-t)+1.02*t;
       const dU=uHoriz.clone().multiplyScalar(Math.cos(elev)).add(v([0,Math.sin(elev),0])).normalize();
       e=s.clone().addScaledVector(dU,.50);
-      // Hand keeps forearm vertical at bottom, converges smoothly overhead at lockout
+      // Forearm stays vertical at bottom and converges smoothly without locking out dead overhead
       const hBot=e.clone().add(v([0,.46,0]));
-      const hTopTarget=v([x*.36,e.y+.44,e.z*.45]);
+      const hTopTarget=v([e.x-x*.09*Math.sin(q),e.y+.45,e.z-.09*Math.cos(q)]);
       const hTop=e.clone().add(hTopTarget.sub(e).normalize().multiplyScalar(.46));
       const fDir=hBot.clone().sub(e).normalize().lerp(hTop.clone().sub(e).normalize(),t*t).normalize();
       h=e.clone().addScaledVector(fDir,.46);
@@ -3233,13 +4518,14 @@ R.setAnimationLoop(ms=>{
       tq=Math.min(1,Math.hypot(h.x-s.x,h.z-s.z)/.50);
     }
     else if(curEx==='lateral'){
-      s=G.localToWorld(v([x*.40,.65+.025*t,0]));
+      s=G.localToWorld(v([x*.40,.65+.015*t,0]));
       const uPlane=v([x*Math.cos(q),0,Math.sin(q)]);
-      const alpha=-1.36*(1-t)+.02*t;
+      // Stop cleanly at horizontal (90° = shoulder height) — never lift above 90°!
+      const alpha=-1.36*(1-t);
       const dU=uPlane.clone().multiplyScalar(Math.cos(alpha)).add(v([0,Math.sin(alpha),0])).normalize();
       e=s.clone().addScaledVector(dU,.50);
-      // Natural soft 15 deg elbow bend toward front/upward
-      const bendFwd=v([-x*.16*Math.cos(q),Math.sin(alpha)+.12*t*Math.sin(q),.24*Math.cos(q)+.10]);
+      // Natural soft 15 deg elbow bend without raising hand above shoulder height
+      const bendFwd=v([-x*.16*Math.cos(q),Math.min(0,Math.sin(alpha)),.24*Math.cos(q)+.10]);
       const dF=dU.clone().addScaledVector(bendFwd,.65).normalize();
       h=e.clone().addScaledVector(dF,.46);
       dbAxis=v([Math.sin(q),0,-x*Math.cos(q)]);
@@ -3250,11 +4536,12 @@ R.setAnimationLoop(ms=>{
       s=G.localToWorld(v([x*.40,.65,0]));
       // Torso plane is X-Z; +Z is toward feet (0°), ±X is lateral (90°), +Y is ceiling
       const uTorso=v([x*Math.sin(q),0,Math.cos(q)]);
-      const elev=-.30*(1-t)+1.24*t;
+      // Keep deep stretch bottom (-0.30 rad), stop just before lockout (+0.96 rad ~90% ROM)
+      const elev=-.30*(1-t)+.96*t;
       const dU=uTorso.clone().multiplyScalar(Math.cos(elev)).add(v([0,Math.sin(elev),0])).normalize();
       e=s.clone().addScaledVector(dU,.50);
       const hBot=e.clone().add(v([0,.46,0]));
-      const hTopTarget=v([x*.23,e.y+.42,-.24]);
+      const hTopTarget=v([e.x-x*.10,e.y+.44,e.z-.06]);
       const fDir=hBot.clone().sub(e).normalize().lerp(hTopTarget.sub(e).normalize(),t*t).normalize();
       h=e.clone().addScaledVector(fDir,.46);
       dbAxis=v([x*Math.sin(q),0,Math.cos(q)]);
@@ -3262,12 +4549,12 @@ R.setAnimationLoop(ms=>{
       tq=Math.min(1,Math.hypot(h.x-s.x,h.z-s.z)/.50);
     }
     else if(curEx==='upper_scoop'){
-      // Standing Low-to-High DB Scoop Fly (NO BENCH): palms-up sweep from outer hips up & inward to collarbone!
+      // Standing Low-to-High DB Scoop Fly (NO BENCH): palms-up sweep stopping cleanly at collarbone level!
       s=G.localToWorld(v([x*.40,.65,0]));
       const u0=v([x*.24,-.94,-.05]).normalize();
       const f0=v([x*.14,-.92,.34]).normalize();
-      const u1=v([x*(.12-.44*Math.sin(q)),.10,Math.cos(q*.65)]).normalize();
-      const f1=v([-x*.20*Math.sin(q),.18,Math.cos(q*.65)]).normalize();
+      const u1=v([x*(.12-.44*Math.sin(q)),-.08,Math.cos(q*.65)]).normalize();
+      const f1=v([-x*.20*Math.sin(q),.02,Math.cos(q*.65)]).normalize();
       const u=u0.lerp(u1,t).normalize();
       const f=f0.lerp(f1,t).normalize();
       e=s.clone().addScaledVector(u,.50);
@@ -3276,7 +4563,7 @@ R.setAnimationLoop(ms=>{
       dbAxis=v([Math.cos(q*.65),.14*t,x*Math.sin(q*.65)]).normalize();
       a.thumb.position.copy(h).addScaledVector(dbAxis,x*.074).add(v([0,.02,0]));
       antHint=v([0,.6,1]).normalize();
-      tq=Math.min(1,Math.hypot(h.x-s.x,h.z-s.z)/.88);
+      tq=Math.min(1,Math.hypot(h.x-s.x,h.z-s.z)/.94);
     }
     else if(curEx==='upper_floor'){
       // Reverse-Grip DB Floor Press (NO BENCH, lying on exercise mat!): 0° Normal (45° elbows) -> 180° Reverse Grip (25° tucked elbows, Upper Chest)
@@ -3285,11 +4572,12 @@ R.setAnimationLoop(ms=>{
       const tuck=(45*(1-sup)+25*sup)*Math.PI/180;
       const uTorso=v([x*Math.sin(tuck),0,Math.cos(tuck)]);
       const d0=uTorso.clone().multiplyScalar(.98).add(v([0,-.20,0])).normalize();
-      const d1=uTorso.clone().multiplyScalar(.32).add(v([0,.94,0])).normalize();
+      // Stop just short of vertical lockout (~90% ROM) for constant tension
+      const d1=uTorso.clone().multiplyScalar(.52).add(v([0,.85,0])).normalize();
       const dU=d0.lerp(d1,t).normalize();
       e=s.clone().addScaledVector(dU,.50);
       const hBot=e.clone().add(v([0,.46,0]));
-      const hTopTarget=v([x*.24,e.y+.42,-.21-.13*sup]);
+      const hTopTarget=v([e.x-x*.06,e.y+.44,e.z-.06-.05*sup]);
       const fDir=hBot.clone().sub(e).normalize().lerp(hTopTarget.sub(e).normalize(),t*t).normalize();
       h=e.clone().addScaledVector(fDir,.46);
       // Rotate dumbbell cleanly around vertical forearm axis by wrist grip angle q (0° Pronated -> 90° Neutral -> 180° Reverse)
@@ -3303,9 +4591,11 @@ R.setAnimationLoop(ms=>{
     }
     else if(curEx==='curl'){
       s=G.localToWorld(v([x*.40,.65,0]));
-      e=s.clone().add(v([x*.035,-.495,.02+.04*t]));
-      const flex=(12*(1-t)+132*t)*Math.PI/180;
-      const fDir=v([-x*.05*t,-Math.cos(flex),Math.sin(flex)]).normalize();
+      // Keep elbow pinned beside torso (prevent swinging forward into resting dead zone)
+      e=s.clone().add(v([x*.035,-.495,.02+.01*t]));
+      // Peak squeeze stops at 120° — before the 125°–135° front-shoulder dead zone
+      const flex=(12*(1-t)+120*t)*Math.PI/180;
+      const fDir=v([-x*.04*t,-Math.cos(flex),Math.sin(flex)]).normalize();
       h=e.clone().addScaledVector(fDir,.46);
       // Dumbbell handle rotates smoothly from 0° Reverse -> 90° Hammer -> 180° Supinated
       const sideAx=v([1,0,0]);
@@ -3325,7 +4615,8 @@ R.setAnimationLoop(ms=>{
       e=v([exPos,ey,ez]);
       const hx=x*.05;
       const yzLen=Math.sqrt(Math.max(.04,.46*.46-(Math.abs(e.x)-.05)**2));
-      const ang=(142*(1-t)+12*t)*Math.PI/180;
+      // Keep full deep stretch (142°) at bottom, stop just short of overhead lockout (28° ~90% ROM)
+      const ang=(142*(1-t)+28*t)*Math.PI/180;
       h=v([hx,e.y+yzLen*Math.cos(ang),e.z-yzLen*Math.sin(ang)]);
       sharedPos.set(0,h.y,h.z);
       sharedAxis.set(0,Math.cos(ang),-Math.sin(ang));
@@ -3439,9 +4730,9 @@ R.setAnimationLoop(ms=>{
     const orig=rArm.s.clone().add(v([0,.03,0]));
     drawSectorWorld(orig,v([0,0,1]),v([1,0,0]),tuck,.36,'ศอก '+tuckDeg+'°',.50);
   }else if(curEx==='curl'){
-    // Live elbow flexion arc right at right elbow!
+    // Live elbow flexion arc right at right elbow (12° -> 120°, stopping before resting dead zone)
     const orig=rArm.e.clone().add(v([.04,0,0]));
-    const flex=(12*(1-t)+132*t)*Math.PI/180;
+    const flex=(12*(1-t)+120*t)*Math.PI/180;
     const flexDeg=Math.round(flex*180/Math.PI);
     drawSectorWorld(orig,v([0,-1,0]),v([0,0,1]),flex,.30,flexDeg+'°',.42);
   }else if(curEx==='triceps'){
@@ -3449,10 +4740,55 @@ R.setAnimationLoop(ms=>{
     drawSectorWorld(orig,v([0,0,1]),v([1,0,0]),q,.32,deg+'°',.44);
   }
 
-  // Update Torque Meter UI
+  // Update Torque Meter UI & Live ROM Tension Zone Badge
   const pct=Math.round(tq*100);
   $('#tq').style.width=pct+'%';
   $('#tn').textContent=pct+'%';
+  let pTxt='ช่วงต้านแรงต่อเนื่อง (Active ROM)',pCls='mid';
+  if(curEx==='curl'){
+    const fDeg=12+108*t;
+    if(fDeg<42){pTxt='ช่วงล่างยืดแขน (Stretch · คุมลงช้า)';pCls='stretch';}
+    else if(fDeg>=82&&fDeg<=98){pTxt='แรงบิดสูงสุด 100% (ศอก ~90°)';pCls='peak';}
+    else if(fDeg>98){pTxt='บีบสุดถึง ~120° (หยุดก่อนจุดพัก)';pCls='squeeze';}
+  }else if(curEx==='triceps'){
+    const aDeg=142-114*t;
+    if(aDeg>108){pTxt='ยืดลึกหลังหัว (Deep Stretch · สร้างกล้ามดี)';pCls='stretch';}
+    else if(aDeg>=80&&aDeg<=108){pTxt='แรงบิดสูงสุด ~100% (แขนท่อนล่างขนานพื้น)';pCls='peak';}
+    else if(t>=.85){pTxt='หยุดก่อนล็อก (~90% ROM · ตึงต่อเนื่อง)';pCls='stop';}
+  }else if(curEx==='press'){
+    if(t<=.06){pTxt='จุดล่างยืดไหล่ (Bottom Stretch)';pCls='stretch';}
+    else if(tq>=.94){pTxt='แรงบิดสูงสุด ~100% (ช่วงล่าง–ระดับหู)';pCls='peak';}
+    else if(t>=.84){pTxt='หยุดก่อนล็อก (~90% ROM · ไม่พักบนสุด)';pCls='stop';}
+    else{pTxt='ดันต้านแรงต่อเนื่อง (ไหล่ + ไตรเซ็ปส์)';pCls='mid';}
+  }else if(curEx==='bench'){
+    if(t<=.08){pTxt='ยืดอกลึกสุด (Deep Stretch · สร้างกล้ามดี)';pCls='stretch';}
+    else if(tq>=.94){pTxt='แรงบิดสูงสุด ~100% (ช่วงล่าง)';pCls='peak';}
+    else if(t>=.84){pTxt='หยุดก่อนล็อก (~90% ROM · บีบอกต่อเนื่อง)';pCls='stop';}
+    else{pTxt='ดันบีบอกต่อเนื่อง (อก + ไตรเซ็ปส์)';pCls='mid';}
+  }else if(curEx==='upper_floor'){
+    if(t<=.08){pTxt='จุดล่างศอกแตะพื้น (Floor Stop · หนักสุด)';pCls='stretch';}
+    else if(tq>=.94){pTxt='แรงบิดสูงสุด ~100% (ช่วงล่าง)';pCls='peak';}
+    else if(t>=.84){pTxt='หยุดก่อนล็อก (~90% ROM · ตึงต่อเนื่อง)';pCls='stop';}
+    else{pTxt='ดันเฉียงขึ้นต่อเนื่อง (อกบน + ไตรเซ็ปส์)';pCls='mid';}
+  }else if(curEx==='lateral'){
+    if(t>=.88){pTxt='แรงบิดสูงสุด 100% · หยุดพอดีระดับไหล่ (90°)';pCls='peak';}
+    else if(t<=.15){pTxt='ช่วงล่าง (แรงต้านต่ำ · เริ่มยกนิ่งๆ)';pCls='mid';}
+  }else if(curEx==='upper_scoop'){
+    if(t>=.88){pTxt='แรงบิดสูงสุด 100% · หยุดระดับไหปลาร้า (บีบอกบน)';pCls='peak';}
+    else if(t<=.15){pTxt='จุดเริ่มข้างสะโพก (หงายฝ่ามือ)';pCls='mid';}
+  }else if(curEx==='row'){
+    if(t>=.88){pTxt='แรงบิดสูงสุด ~100% · หยุดแนวลำตัวบีบสะบัก';pCls='peak';}
+    else if(t<=.15){pTxt='ยืดหลัง/สะบักลงสุด (Stretch)';pCls='stretch';}
+  }else if(curEx==='shrug'){
+    if(t>=.86){pTxt='จุดบีบสะพานคอสูงสุด (ค้าง 1 วิ · ไม่หมุนไหล่)';pCls='peak';}
+    else if(t<=.15){pTxt='ปล่อยไหล่ลงยืดสะพานคอสุด (Stretch)';pCls='stretch';}
+  }
+  const phEl=$('#tqPhase');
+  if(phEl){
+    if(phEl.textContent!==pTxt)phEl.textContent=pTxt;
+    const cls='tq-phase '+pCls;
+    if(phEl.className!==cls)phEl.className=cls;
+  }
 
   // Camera Spherical Orbit
   const effR=Math.max(camR,3.2/cam.aspect);
