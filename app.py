@@ -145,6 +145,9 @@ div[data-testid="stRadio"] label[data-baseweb="radio"] {
   padding: 4px 12px 4px 8px !important;
   margin-right: 0 !important;
 }
+.wstep-lbl {
+  font-size: 12px; font-weight: 700; color: #9eb0c4; margin: 2px 0 3px 2px;
+}
 .week-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .w-pill {
   padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 650;
@@ -167,7 +170,7 @@ div[data-testid="stButton"] > button {
 # Workout Split Data (Exact 3 Groups × 3 Exercises × 3 Sets = 30 min/day)
 # ---------------------------------------------------------------------------
 TZ_TH = ZoneInfo("Asia/Bangkok")
-WEIGHT_LADDER = [1, 2, 3, 4, 5, 6, 7.5, 8, 9, 10, 12, 12.5, 14, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 40, 45, 50, 55, 60]
+WEIGHT_STEPS = [1.25, 1.5, 2.0]
 TH_DAYS = ["จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์", "อาทิตย์"]  # weekday(): 0=Mon..6=Sun
 TH_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
 
@@ -475,21 +478,27 @@ def save_workout_entry(url: str, key: str, row: dict) -> tuple[bool, str]:
     return True, "local"
 
 
-def step_weight(cur_w: float, direction: int) -> float:
-    idx = len(WEIGHT_LADDER) - 1
-    for i, val in enumerate(WEIGHT_LADDER):
-        if val >= cur_w - 0.001:
-            idx = i
-            break
-    if abs(WEIGHT_LADDER[idx] - cur_w) > 0.01 and direction < 0:
-        idx = max(0, idx - 1)
-    else:
-        idx = max(0, min(len(WEIGHT_LADDER) - 1, idx + direction))
-    return float(WEIGHT_LADDER[idx])
+def parse_weight_value(val: object, fallback: float = 10.0) -> float:
+    s = str(val if val is not None else "").replace(",", ".").strip()
+    m = re.search(r"\d+(?:\.\d+)?", s)
+    if not m:
+        return round(float(fallback), 2)
+    return max(0.0, min(300.0, round(float(m.group(0)), 2)))
 
 
 def format_weight(w: float) -> str:
-    return f"{int(w)}" if float(w).is_integer() else f"{w:g}"
+    r = round(float(w), 2)
+    if r.is_integer():
+        return f"{int(r)}"
+    return f"{r:.2f}".rstrip("0").rstrip(".")
+
+
+def format_weight_input(w: float) -> str:
+    return f"{format_weight(w)} กก."
+
+
+def step_weight_by(cur_w: float, direction: int, step: float) -> float:
+    return max(0.0, min(300.0, round(float(cur_w) + direction * float(step), 2)))
 
 
 def clean_reps_storage(val: object) -> str:
@@ -520,9 +529,10 @@ def reps_hit_ceiling(val: object, max_r: int) -> bool:
     return bool(nums) and min(nums) >= max_r
 
 
-def _step_weight_cb(w_key: str, delta: int) -> None:
-    cur_w = float(st.session_state.get(w_key, 10.0))
-    st.session_state[w_key] = step_weight(cur_w, delta)
+def _step_weight_cb(w_key: str, delta: int, fallback: float = 10.0) -> None:
+    step = float(st.session_state.get("weight_step_kg", 1.25))
+    cur_w = parse_weight_value(st.session_state.get(w_key, fallback), fallback)
+    st.session_state[w_key] = format_weight_input(step_weight_by(cur_w, delta, step))
 
 
 def _step_reps_cb(r_key: str, delta: int) -> None:
@@ -619,7 +629,23 @@ with tab_today:
                     fetch_sheet_rows.clear()
                     st.rerun()
 
-        # Render 3 Clean Automatic Exercise Cards (Editable 10-15 reps + BB/DB Selector)
+        # Global Weight Increment Selector: 1.25 / 1.50 / 2.00 kg
+        if "weight_step_kg" not in st.session_state or st.session_state["weight_step_kg"] not in WEIGHT_STEPS:
+            st.session_state["weight_step_kg"] = 1.25
+        st.markdown('<div class="wstep-lbl">⚖️ ขั้นเพิ่ม-ลดน้ำหนัก (ปุ่ม − / ＋):</div>', unsafe_allow_html=True)
+        w_step = float(
+            st.radio(
+                "ขั้นเพิ่ม-ลดน้ำหนัก",
+                options=WEIGHT_STEPS,
+                format_func=lambda x: f"±{x:.2f} กก.",
+                horizontal=True,
+                key="weight_step_kg",
+                label_visibility="collapsed",
+            )
+        )
+        w_step_lbl = f"{w_step:.2f}"
+
+        # Render 3 Clean Automatic Exercise Cards (Editable 1.25/1.50/2.00 kg + 10-15 reps + BB/DB Selector)
         for idx, it in enumerate(grp["items"], start=1):
             ex_id = it["id"]
             last = find_last_log(logs, ex_id)
@@ -629,8 +655,13 @@ with tab_today:
             eq_key = f"eq_{ex_id}"
             s_key = f"sets_{today['iso']}_{ex_id}"
 
-            if w_key not in st.session_state:
-                st.session_state[w_key] = float(last["weight_kg"]) if last and last.get("weight_kg") else float(it["def_w"])
+            if w_key not in st.session_state or not isinstance(st.session_state[w_key], str):
+                init_w = (
+                    float(last["weight_kg"])
+                    if last and last.get("weight_kg") is not None and float(last.get("weight_kg") or 0) > 0
+                    else float(it["def_w"])
+                )
+                st.session_state[w_key] = format_weight_input(init_w)
             if r_key not in st.session_state:
                 last_reps = last.get("reps") if last else ""
                 st.session_state[r_key] = format_reps_input(last_reps if str(last_reps or "").strip() not in ("", "0") else it["def_r"])
@@ -640,7 +671,6 @@ with tab_today:
             if s_key not in st.session_state:
                 st.session_state[s_key] = [bool(t_log), bool(t_log), bool(t_log)]
 
-            cur_w = float(st.session_state[w_key])
             cur_eq = str(st.session_state[eq_key])
             sets_done = st.session_state[s_key]
 
@@ -699,14 +729,31 @@ with tab_today:
                 label_visibility="collapsed",
             )
 
-            # Row 1: Weight Stepper & Editable 10-15 Reps Input + Stepper
-            col_wm, col_wv, col_wp, col_sp, col_rm, col_rv, col_rp = st.columns([0.6, 1.35, 0.6, 0.2, 0.6, 1.55, 0.6])
+            # Row 1: Editable Weight Stepper (±1.25 / ±1.50 / ±2.00 kg) & Editable 10-15 Reps Input + Stepper
+            col_wm, col_wv, col_wp, col_sp, col_rm, col_rv, col_rp = st.columns([0.78, 1.25, 0.78, 0.18, 0.58, 1.45, 0.58])
             with col_wm:
-                st.button("−", key=f"wm_{ex_id}", use_container_width=True, on_click=_step_weight_cb, args=(w_key, -1))
+                st.button(
+                    f"−{w_step_lbl}",
+                    key=f"wm_{ex_id}",
+                    use_container_width=True,
+                    on_click=_step_weight_cb,
+                    args=(w_key, -1, float(it["def_w"])),
+                )
             with col_wv:
-                st.markdown(f'<div class="stp-box">{format_weight(cur_w)}<small>กก.</small></div>', unsafe_allow_html=True)
+                cur_w_raw = st.text_input(
+                    f"น้ำหนัก {it['name']}",
+                    key=w_key,
+                    label_visibility="collapsed",
+                    placeholder="10 กก.",
+                )
             with col_wp:
-                st.button("＋", key=f"wp_{ex_id}", use_container_width=True, on_click=_step_weight_cb, args=(w_key, 1))
+                st.button(
+                    f"+{w_step_lbl}",
+                    key=f"wp_{ex_id}",
+                    use_container_width=True,
+                    on_click=_step_weight_cb,
+                    args=(w_key, 1, float(it["def_w"])),
+                )
             with col_rm:
                 st.button("−", key=f"rm_{ex_id}", use_container_width=True, on_click=_step_reps_cb, args=(r_key, -1))
             with col_rv:
@@ -719,6 +766,7 @@ with tab_today:
             with col_rp:
                 st.button("＋", key=f"rp_{ex_id}", use_container_width=True, on_click=_step_reps_cb, args=(r_key, 1))
 
+            cur_w = parse_weight_value(cur_w_raw, float(it["def_w"]))
             cur_r_clean = clean_reps_storage(cur_r_raw)
 
             # Row 2: Automatic 3-Set Buttons (Set 3 Auto-Saves!) + 1-Tap Instant Log
