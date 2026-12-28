@@ -161,6 +161,91 @@ div[data-testid="stButton"] > button {
   border-radius: 10px !important;
   font-weight: 700 !important;
 }
+.lg-hero {
+  background: linear-gradient(155deg, rgba(52,211,153,0.11), rgba(20,26,34,0.96) 58%, rgba(245,166,35,0.08));
+  border: 1px solid rgba(52,211,153,0.34);
+  border-radius: 16px; padding: 20px 22px; margin-bottom: 14px;
+}
+.lg-pill {
+  display: inline-block; padding: 3px 11px; border-radius: 999px;
+  background: rgba(52,211,153,0.14); border: 1px solid rgba(52,211,153,0.38);
+  color: #6ee7b7; font-size: 12px; font-weight: 700; margin-bottom: 8px;
+}
+.lg-hero h1 { margin: 0 0 8px 0; font-size: 24px; font-weight: 800; line-height: 1.28; color: #f3f7fb; }
+.lg-hero h1 em { font-style: normal; color: #f5a623; }
+.lg-hero p { margin: 0; font-size: 14px; line-height: 1.68; color: #cdd8e5; }
+.lg-core {
+  margin-top: 12px; padding: 11px 14px; border-radius: 11px;
+  background: rgba(245,166,35,0.10); border: 1px solid rgba(245,166,35,0.32);
+  font-size: 13.5px; line-height: 1.6; color: #f6e2bb;
+}
+.lg-core b { color: #ffca6b; }
+.lg-sec {
+  background: #141a22; border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px; padding: 18px 20px; margin-bottom: 14px;
+}
+.lg-sec h2 { margin: 0 0 6px 0; font-size: 18.5px; font-weight: 800; color: #f3f7fb; line-height: 1.35; }
+.lg-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 7px; margin-right: 8px; vertical-align: middle;
+  background: rgba(245,166,35,0.16); border: 1px solid rgba(245,166,35,0.42);
+  color: #f5a623; font-size: 13px; font-weight: 800;
+}
+.lg-sub { margin: 0 0 14px 0; font-size: 13.5px; color: #9eb0c4; line-height: 1.6; }
+.lg-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.lg-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+.lg-card {
+  background: #1b232e; border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 13px; padding: 14px 15px;
+}
+.lg-card.sag { border-top: 3px solid #f5a623; }
+.lg-card.fro { border-top: 3px solid #34d399; }
+.lg-card.tra { border-top: 3px solid #60a5fa; }
+.lg-card-title { font-size: 15px; font-weight: 750; color: #f3f7fb; margin-bottom: 2px; }
+.lg-card-sub { font-size: 11.8px; color: #93a4b8; margin-bottom: 10px; }
+.lg-row {
+  padding: 8px 10px; border-radius: 9px; margin-bottom: 7px;
+  background: #121821; border: 1px solid rgba(255,255,255,0.07);
+  font-size: 13px; line-height: 1.5; color: #d6e0ea;
+}
+.lg-tag {
+  display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px;
+  font-size: 11.8px; font-weight: 700;
+  background: rgba(245,166,35,0.14); color: #ffca6b; border: 1px solid rgba(245,166,35,0.34);
+}
+.lg-card.fro .lg-tag { background: rgba(52,211,153,0.14); color: #6ee7b7; border-color: rgba(52,211,153,0.34); }
+.lg-card.tra .lg-tag { background: rgba(96,165,250,0.14); color: #93c5fd; border-color: rgba(96,165,250,0.34); }
+.lg-trick {
+  padding: 8px 10px; border-radius: 9px;
+  background: rgba(52,211,153,0.09); border: 1px solid rgba(52,211,153,0.28);
+  font-size: 12.5px; line-height: 1.55; color: #c7f5e4;
+}
+.lg-trick b { color: #6ee7b7; }
+.lg-note {
+  margin-top: 12px; padding: 11px 14px; border-radius: 11px;
+  background: rgba(96,165,250,0.09); border: 1px solid rgba(96,165,250,0.28);
+  font-size: 13px; line-height: 1.6; color: #d6e7fc;
+}
+.lg-note b { color: #93c5fd; }
+.lg-mech {
+  background: #1b232e; border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px; padding: 13px 14px;
+}
+.lg-mech b { display: block; font-size: 13.8px; color: #f3f7fb; margin-bottom: 4px; }
+.lg-mech p { margin: 0; font-size: 12.8px; line-height: 1.58; color: #b8c6d6; }
+.lg-mech strong { color: #ffca6b; }
+.lg-foot {
+  margin-top: 12px; padding: 10px 13px; border-radius: 9px;
+  background: rgba(255,255,255,0.035); border-left: 3px solid #f5a623;
+  font-size: 12.8px; line-height: 1.58; color: #c2cfdd;
+}
+.lg-res {
+  margin-top: 10px; padding: 14px 16px; border-radius: 12px;
+  background: #151c26; border: 1px solid rgba(52,211,153,0.36);
+}
+.lg-res-m { font-size: 15.5px; font-weight: 800; color: #6ee7b7; margin-bottom: 6px; }
+.lg-res p { margin: 0 0 5px 0; font-size: 13px; line-height: 1.58; color: #cdd8e4; }
+.lg-res p:last-child { margin-bottom: 0; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -190,7 +275,7 @@ GROUPS = {
                 "angle_lbl": "มุมศอก 45°",
                 "target": "อกกลาง (Mid Pecs)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 90 วิ",
-                "cue": "กางศอก ~45° ถนอมข้อไหล่ ลดช้าลงแนวนมแล้วดันขึ้น (ไม่มีม้านั่งราบใช้ Floor Press 0° แทนได้)",
+                "cue": "กางศอก ~45° ถนอมข้อไหล่ ลดช้าลงแนวนมแล้วยืดเต็มที่ ดันขึ้นหยุดก่อนล็อกข้อศอก (~90% ROM) ไม่ล็อกพักด้านบน (ไม่มีม้าใช้ Floor Press 0° แทนได้)",
                 "eq_rec": "ดัมเบล",
                 "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> — บีบเข้ากลางอกได้สุด วางมุมศอก 45° สบายข้อไหล่ และปลอดภัยกว่าตอนเล่นคนเดียว (บาร์เบลใส่น้ำหนักรวมได้หนักกว่าถ้ามีแร็คเซฟ)",
                 "def_w": 10.0,
@@ -204,7 +289,7 @@ GROUPS = {
                 "angle_lbl": "หุบเฉียง 45° · หงายมือ",
                 "target": "อกบน (ไม่ใช้ม้านั่ง)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 75 วิ",
-                "cue": "ยืนอกผาย หงายฝ่ามือ กวาดดัมเบลจากข้างสะโพกเฉียงขึ้น-หุบเข้าหากันระดับไหปลาร้า (~45°) กดสะบักลง ค้างบีบอกบน 1 วิ",
+                "cue": "ยืนอกผาย หงายฝ่ามือ กวาดเฉียงขึ้นหยุดพอดีระดับไหปลาร้า (~45° · แรงบิด 100%) ค้างบีบ 1 วิ ไม่เหวี่ยงสูงเลยระดับไหล่",
                 "eq_rec": "ดัมเบล",
                 "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> (ดีที่สุด) — หงายฝ่ามือกวาดเฉียงขึ้นหุบเข้าหากันระดับไหปลาร้าได้อิสระ โดนอกบนตรงแนวใยกล้ามเนื้อ บาร์เบลหุบแขนเข้าหากันไม่ได้",
                 "eq_warn_bb": "⚠️ ท่า Scoop Fly ต้องหุบแขนเข้าหากัน บาร์เบลทำไม่ได้ — แนะนำใช้ดัมเบล (หรือเปลี่ยนเป็น Landmine Press แทนครับ)",
@@ -219,7 +304,7 @@ GROUPS = {
                 "angle_lbl": "มุมศอก 30°",
                 "target": "หลังแขน (ไตรเซ็ปส์หัวยาว)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 75 วิ",
-                "cue": "ประคองดัมเบลหลังหัว กางศอกพอดี ~30° พับลงลึกยืดหัวยาวเต็มพิกัดแล้วเหยียดขึ้นเกือบสุด",
+                "cue": "ประคองดัมเบลหลังหัว กางศอก ~30° พับลงลึกกว่า 90° ยืดหัวยาวเต็มพิกัด แล้วเหยียดขึ้นหยุดก่อนล็อกข้อศอก (~90% ROM) ไม่ล็อกพักด้านบน",
                 "eq_rec": "ดัมเบล",
                 "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> — ยกข้ามหัวคนเดียวง่าย ไม่ตึงข้อมือ และยืดหัวยาวได้ลึก (บาร์เบลควรใช้คานโค้ง EZ-Bar คานตรงมักตึงข้อศอก/ข้อมือ)",
                 "def_w": 8.0,
@@ -243,7 +328,7 @@ GROUPS = {
                 "angle_lbl": "0° · ศอกแนบตัว",
                 "target": "ปีก (Lats)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 90 วิ",
-                "cue": "ดึงลงหาสะโพก ศอกเฉียดลำตัว → เน้นปีก (Lats) เต็มๆ เล่นท่านี้ก่อนตอนแรงและหลังล่างยังสด",
+                "cue": "ดึงลงหาสะโพก ศอกเฉียดลำตัวถึงแนวหลังแล้วบีบค้าง (ไม่เหวี่ยงศอกเลยแนว) → เน้นปีก (Lats) เต็มๆ",
                 "eq_rec": "ดัมเบล",
                 "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> — ดึงศอกเฉียดข้างสะโพกได้ลึกไม่ติดหน้าท้อง โดนปีก (Lats) เต็มช่วง (บาร์เบลโหลดหนักรวมได้ดี แต่คานชนลำตัวก่อนดึงสุด)",
                 "def_w": 10.0,
@@ -257,7 +342,7 @@ GROUPS = {
                 "angle_lbl": "90° · ศอกกางออกข้าง",
                 "target": "หลังบน + ไหล่หลัง",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 90 วิ",
-                "cue": "ต้นแขนตั้งฉากลำตัว (90°) ดึงเข้าอกบนบีบสะบักค้าง 1 วิ (ลดน้ำหนักจากมุม 0° ลง ~15–20% เพื่อคุมฟอร์ม)",
+                "cue": "ต้นแขนตั้งฉากลำตัว (90°) ดึงศอกถึงระดับแนวไหล่ (แรงบิด 100%) บีบสะบักค้าง 1 วิ ไม่เหวี่ยงศอกสูงเลยแนวหลัง",
                 "eq_rec": "บาร์เบล",
                 "eq_tip": "💡 แนะนำ <b>บาร์เบล (จับกว้าง)</b> — คานช่วยล็อกแนวศอกกาง 90° ซ้าย-ขวาสมมาตร บีบหลังบน+ไหล่หลังชัด (ดัมเบลเหมาะถ้าตึงข้อไหล่และอยากหมุนข้อมืออิสระ)",
                 "def_w": 8.0,
@@ -271,7 +356,7 @@ GROUPS = {
                 "angle_lbl": "หงายมือ 180°",
                 "target": "หน้าแขน (Biceps)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 75 วิ",
-                "cue": "หงายฝ่ามือสุดตลอดท่า ล็อกต้นแขนนิ่งข้างลำตัว คุมจังหวะลงช้าผ่านมุมศอก 90° (แรงบิดสูงสุด 100%)",
+                "cue": "หงายฝ่ามือสุด ล็อกศอกนิ่ง คุมลงช้าผ่านมุม 90° (100%) และหยุดบีบสุดที่ ~120° ไม่พับเกิน 125°–135° เข้าจุดพักหน้าไหล่",
                 "eq_rec": "ดัมเบล",
                 "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> — บิดหงายฝ่ามือสุด 180° ตามสรีระ ไม่ฝืนข้อมือและคุมซ้าย-ขวาเท่ากัน (บาร์เบลโหลดหนักรวมได้ดี เหมาะกับคานโค้ง EZ-Bar)",
                 "def_w": 8.0,
@@ -295,7 +380,7 @@ GROUPS = {
                 "angle_lbl": "มุมศอก 60°",
                 "target": "ไหล่หน้า + ไหล่รวม",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 90 วิ",
-                "cue": "วางศอกเฉียงมาข้างหน้า ~30° (ระนาบสะบัก 60°) สบายข้อไหล่กว่ากางแบน 90° คุม RIR 1–2 เก็บแรงให้วันอกพรุ่งนี้",
+                "cue": "วางศอกระนาบสะบัก 60° ดันขึ้นหยุดก่อนล็อกข้อศอกเหนือหัว (~90% ROM) ไม่ล็อกพักด้านบน คุม RIR 1–2 เก็บแรงให้วันอกพรุ่งนี้",
                 "eq_rec": "ดัมเบล",
                 "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> — วางศอกระนาบสะบัก 60° ถนอมข้อไหล่และไม่ต้องหลบคาง (บาร์เบล OHP เหมาะเมื่ออยากฝึกแกนกลางและโหลดหนักเพิ่ม)",
                 "def_w": 8.0,
@@ -309,7 +394,7 @@ GROUPS = {
                 "angle_lbl": "มุมแขน 30°",
                 "target": "ไหล่ข้าง (Side Delt)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 75 วิ",
-                "cue": "เหวี่ยงแขนเฉียงไปด้านหน้า ~30° ยกถึงระดับไหล่ นำด้วยข้อศอก (ไม่ยักบ่า) สร้างความกว้างช่วงไหล่เต็มๆ",
+                "cue": "เหวี่ยงแขนเฉียงหน้า ~30° หยุดพอดีระดับไหล่ (90° = แรงบิด 100%) ห้ามยกเกินระดับไหล่ กันสะพานคอแย่งงานและไหล่ขัด",
                 "eq_rec": "ดัมเบล",
                 "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> (ดีที่สุด) — กางแขนแยกซ้าย-ขวาโดนไหล่ข้างตรงจุด บาร์เบลกางข้างไม่ได้ (หากมีแค่บาร์เบลให้เปลี่ยนเป็น Wide Upright Row)",
                 "eq_warn_bb": "⚠️ ท่า Lateral Raise กางแขนด้วยบาร์เบลไม่ได้ — แนะนำใช้ดัมเบล หรือเปลี่ยนเป็น Wide-Grip Upright Row แทนครับ",
@@ -579,10 +664,11 @@ sheet_url, sheet_key = get_sheet_secrets()
 today = get_today_th()
 logs, sheet_err = get_logs(sheet_url, sheet_key)
 
-tab_today, tab_3d, tab_stats = st.tabs(
+tab_today, tab_3d, tab_learn, tab_stats = st.tabs(
     [
         "📅 วันนี้เล่นอะไร · บันทึกอัตโนมัติ",
         "🧊 โมเดล 3D ชีวกลศาสตร์",
+        "📖 คู่มือการเรียนรู้",
         "📈 สถิติ & ประวัติ (Sheets / Excel)",
     ]
 )
@@ -896,7 +982,164 @@ with tab_3d:
         st.error("ไม่พบไฟล์ `upper-body-biomechanics-3d.html` ในโฟลเดอร์เดียวกับ `app.py`")
 
 # ===========================================================================
-# TAB 3: Statistics, Progression Chart & Excel CSV Export
+# TAB 3: Learning Guide (Planes + Angles, Not Machine Names)
+# ===========================================================================
+with tab_learn:
+    st.markdown(
+        """
+<div class="lg-hero">
+  <span class="lg-pill">📖 คู่มือการเรียนรู้ · ชีวกลศาสตร์พื้นฐาน</span>
+  <h1>จำ <em>"ระนาบ + องศา"</em> ไม่ใช่จำ <em>"ชื่อเครื่อง"</em></h1>
+  <p>เลิกท่องจำว่า <b>"เครื่องนี้เล่นส่วนไหน"</b> แล้วเปลี่ยนมาดูแค่ว่า <b>"แขนขยับไปทางไหน + น้ำหนักดึงสวนมาจากทางไหน"</b> เพราะกล้ามเนื้อไม่รู้จักชื่ออุปกรณ์ มันรู้แค่ว่าต้องออกแรงต้านในทิศไหน</p>
+  <div class="lg-core"><b>แก่นสำคัญ:</b> ถ้าเข้าใจหลักนี้ จะใช้อุปกรณ์อะไร (<b>ดัมเบล · เคเบิล · หรือแมชชีน</b>) ก็เล่นโดนทุกมัดเหมือนกัน</div>
+</div>
+
+<div class="lg-sec">
+  <h2><span class="lg-num">1</span>ดูแค่ว่าแขนขยับอยู่ใน "3 เส้นทางหลัก" ของร่างกาย</h2>
+  <p class="lg-sub">ไม่ว่าท่าฝึกจะชื่ออะไร แขนมนุษย์เคลื่อนไหวอยู่ใน 3 ระนาบหลักนี้เสมอ (เปิดแท็บ <b>🧊 โมเดล 3D ชีวกลศาสตร์</b> เพื่อเทียบมุมจริงได้ทันที)</p>
+  <div class="lg-grid3">
+    <div class="lg-card sag">
+      <div class="lg-card-title">แนวหน้า–หลัง</div>
+      <div class="lg-card-sub">Sagittal Plane</div>
+      <div class="lg-row">
+        <b>ยกแขนไปด้านหน้า (Flexion)</b><br>
+        <span class="lg-tag">→ โดน ไหล่หน้า + อกบน</span>
+      </div>
+      <div class="lg-row" style="margin-bottom:0">
+        <b>ดัน/ดึงแขนไปด้านหลัง (Extension)</b><br>
+        <span class="lg-tag">→ โดน ไหล่หลัง + ปีก</span>
+      </div>
+    </div>
+    <div class="lg-card fro">
+      <div class="lg-card-title">แนวซ้าย–ขวา / ระนาบสะบัก</div>
+      <div class="lg-card-sub">Frontal / Scapular Plane</div>
+      <div class="lg-row">
+        <b>กางแขนออกด้านข้าง (Abduction)</b><br>
+        <span class="lg-tag">→ โดน ไหล่ข้าง</span>
+      </div>
+      <div class="lg-trick"><b>ทริค:</b> เอียงแขนมาด้านหน้าเล็กน้อย (ประมาณ <b>15°–30°</b>) เพื่อให้อยู่ในแนวกระดูกสะบัก ข้อไหล่จะเคลื่อนไหวได้ลื่นและลดโอกาสบาดเจ็บ</div>
+    </div>
+    <div class="lg-card tra">
+      <div class="lg-card-title">แนวนอน</div>
+      <div class="lg-card-sub">Transverse / Horizontal Plane</div>
+      <div class="lg-row" style="margin-bottom:0">
+        <b>กวาดแขนขนานพื้นไปด้านหลัง (Horizontal Extension)</b><br>
+        <span class="lg-tag">→ โดน ไหล่หลัง + หลังบน</span>
+      </div>
+    </div>
+  </div>
+  <div class="lg-note">
+    <b>*ข้อสังเกตเรื่องอุปกรณ์:</b> ดัมเบล เคเบิล หรือเครื่องแมชชีน ใช้ <b>3 ระนาบนี้เหมือนกันหมด</b> — ต่างกันแค่ว่า <b>"น้ำหนักไปตึงสุดที่องศาไหน"</b> ตามทิศทางของแรงต้าน
+  </div>
+</div>
+
+<div class="lg-sec">
+  <h2><span class="lg-num">2</span>กฎ 90°: ทำไมท่าดันขึ้นเหนือหัว (Shoulder Press) ถึงไม่ได้โดนแค่ไหล่ข้าง?</h2>
+  <p class="lg-sub">หลายคนสงสัยว่าทั้งท่ากางแขน (Lateral Raise) และท่าดันขึ้น (Shoulder Press) ก็ขยับแขนออกด้านข้างเหมือนกัน ทำไมพอกดขึ้นเลยระดับไหล่ (<b>90° ถึง 180°</b>) มัดหลักถึงเปลี่ยนเป็น <b>ไหล่หน้า + บ่าบน + หลังแขน (Triceps)</b>? คำตอบมาจาก <b>3 กลไกธรรมชาติของข้อไหล่</b>:</p>
+  <div class="lg-grid3">
+    <div class="lg-mech">
+      <b>(1) แขนหมุนออก (External Rotation)</b>
+      <p>พอดันแขนขึ้น ข้อไหล่จะหมุนเอา <strong>"ไหล่หน้า"</strong> พลิกขึ้นมาอยู่ด้านบนรับแรงโน้มถ่วงโดยตรง</p>
+    </div>
+    <div class="lg-mech">
+      <b>(2) เอียงมาด้านหน้า (Scapular Plane)</b>
+      <p>เราไม่ได้กางแบนราบไปข้างลำตัวเป๊ะ แต่จะเอียงศอกมาด้านหน้า <strong>15°–30°</strong> แนวออกแรงเลยเอนไปทางด้านหน้าเพิ่มอีก</p>
+    </div>
+    <div class="lg-mech">
+      <b>(3) สะบักช่วยหมุนรับช่วงต่อ (Scapulohumeral Rhythm ~2:1)</b>
+      <p>พอเลย 90° ขึ้นไป กระดูกสะบักจะหมุนขึ้นช่วยยกแขน ทำให้ <strong>"บ่าบน"</strong> กับ <strong>"หลังแขน (Triceps)"</strong> (ที่ทำหน้าที่เหยียดศอกจนสุด) เข้ามารับภาระหนักคู่กับไหล่หน้า</p>
+    </div>
+  </div>
+  <div class="lg-foot">
+    <b>หมายเหตุ:</b> ไหล่ข้างไม่ได้หยุดทำงานทันทีที่เลย 90° เพียงแต่ภาระหลักจะเอนไปทาง <b>ไหล่หน้า บ่าบน และหลังแขน</b> มากขึ้น
+  </div>
+</div>
+
+<div class="lg-sec">
+  <h2><span class="lg-num">3</span>เช็กลิสต์สั้นๆ เอาไว้ถามตัวเองหน้าเครื่อง</h2>
+  <p class="lg-sub">ตอบ 2 ข้อนี้ได้ ก็จะรู้ทันทีว่าท่านั้นเน้นกล้ามเนื้อมัดไหน โดยไม่ต้องจำชื่อเครื่องครับ</p>
+  <div class="lg-grid2">
+    <div class="lg-mech" style="border-color:rgba(245,166,35,0.3)">
+      <b>ข้อ 1 · แขนกำลังวิ่งอยู่ในระนาบไหน และกางสูงแค่ไหน?</b>
+      <p>ดูว่าเป็น หน้า–หลัง / ซ้าย–ขวา / แนวนอน และอยู่ <strong>ต่ำกว่า 90°</strong> หรือ <strong>เลย 90° ขึ้นเหนือหัว</strong></p>
+    </div>
+    <div class="lg-mech" style="border-color:rgba(245,166,35,0.3)">
+      <b>ข้อ 2 · แรงดึงของน้ำหนักกำลังสวนทางแขนจากทิศไหน?</b>
+      <p>ดูว่าแรงต้าน <strong>ดึงลงพื้นตรงๆ (แรง g)</strong> หรือ <strong>ดึงเฉียงตามสายเคเบิล / แกนเครื่อง</strong></p>
+    </div>
+  </div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("#### ⚡ ทดลองตอบเช็กลิสต์ 2 ข้อหน้าเครื่อง (ดูมัดกล้ามที่โดนทันที)")
+    checklist_moves = [
+        {
+            "label": "หน้า–หลัง (Sagittal) · ยกแขนไปด้านหน้า (Flexion)",
+            "muscles": "ไหล่หน้า (Front Delt) + อกบน (Upper Pecs)",
+            "grav": "แรงโน้มถ่วงดึงลงตรงๆ → หนักสุด 100% ตอนแขนยื่นขนานพื้นด้านหน้า (ระดับไหล่/ไหปลาร้า)",
+            "cable": "แรงดึงตามสายเคเบิล/แมชชีน → ปรับจุดตึงสุดได้ตั้งแต่ช่วงล่าง (ยืดสุด) จนถึงช่วงบนตามมุมสายที่ตั้งฉากแขน",
+            "tip": "หงายฝ่ามือ + หุบแขนเฉียงเข้ากลางอกบน (~45°) จะย้ายแรงมาลงอกบนเด่นขึ้น · ถ้ายกตรงหน้า (0°) จะเน้นไหล่หน้าเป็นหลัก",
+        },
+        {
+            "label": "หน้า–หลัง (Sagittal) · ดึง/ดันแขนไปด้านหลัง (Extension)",
+            "muscles": "ปีก (Lats) + ไหล่หลัง (Rear Delt)",
+            "grav": "แรงโน้มถ่วงดึงลงพื้น (เช่น โน้มตัว 45° Row) → หนักสุดตอนดึงศอกชิดลำตัวถึงแนวหลัง/สะโพก",
+            "cable": "แรงดึงจากด้านหน้า/ด้านบน (เช่น Cable Pullover / Seated Row ศอกแนบตัว) → ตึงตั้งแต่ช่วงยืดด้านหน้าต่อเนื่องถึงตอนดึงสุด",
+            "tip": "หุบศอกแนบลำตัว (0°) แล้วดึงเฉียดเข้าหาสะโพก จะโฟกัสปีก (Lats) เต็มๆ โดยไม่โดนหลังบนแย่งงาน",
+        },
+        {
+            "label": "ซ้าย–ขวา / สะบัก (15°–30°) · กางแขน ต่ำกว่า 90°",
+            "muscles": "ไหล่ข้าง (Side Delt) เป็นมัดหลัก!",
+            "grav": "แรงโน้มถ่วงดึงลงตรงๆ (ดัมเบล) → ช่วงล่างเบา และพุ่งตึงสุด 100% พอดีตอนแขนขนานพื้น (90°)",
+            "cable": "สายเคเบิลตั้งระดับข้อมือ/ต้นขา → ได้แรงตึงตั้งแต่ช่วงล่างที่ดัมเบลเบา (Stretch) ต่อเนื่องถึง 90°",
+            "tip": "เอียงแขนมาด้านหน้า ~15°–30° (ระนาบสะบัก) และหยุดพอดีระดับไหล่ (90°) ข้อไหล่จะลื่นและกันสะพานคอแย่งงาน",
+        },
+        {
+            "label": "ซ้าย–ขวา / สะบัก (15°–30°) · ดันขึ้น เลย 90° เหนือหัว (90°–180°)",
+            "muscles": "ไหล่หน้า + บ่าบน (Upper Traps) + หลังแขน (Triceps)",
+            "grav": "แรงโน้มถ่วงดึงลงตรงๆ → หนักสุดช่วงล่างระดับหู แล้วภาระเอนไปไหล่หน้า + บ่าบน + ไตรเซ็ปส์เมื่อดันเลย 90° ขึ้นไป",
+            "cable": "แมชชีน/เคเบิลดันเหนือหัว → แนวแรงคุมได้นิ่งกว่าดัมเบล แต่กฎ 90° (External Rotation + สะบักหมุน 2:1) ทำงานเหมือนกันเป๊ะ!",
+            "tip": "วางศอกเฉียงหน้าในระนาบสะบัก (60°) และหยุดก่อนล็อกข้อศอก (~90% ROM) ไหล่ข้างยังช่วยทำงานร่วมแต่ไม่ใช่ผู้รับภาระหลักเพียงมัดเดียว",
+        },
+        {
+            "label": "แนวนอน (Transverse) · กวาดแขนขนานพื้นไปด้านหลัง",
+            "muscles": "ไหล่หลัง (Rear Delt) + หลังบน (Mid Traps & Rhomboids)",
+            "grav": "โน้มตัวกางศอก 90°–120° (ดัมเบล/บาร์เบล) → ตึงสุดตอนดึงศอกขึ้นระดับแนวหัวไหล่พอดี",
+            "cable": "Reverse Pec Deck / Face Pull / Cable Rear Delt Fly → แรงตึงสม่ำเสมอตลอดแนวราบไม่ต้องเกร็งหลังล่างพยุงตัว",
+            "tip": "กางศอก 90° เน้นหลังบน+ไหล่หลังสมดุล · กางสูง 120° (ดัมเบลเบา) โฟกัสไหล่หลัง+กล้ามหมุนไหล่ชัดขึ้น",
+        },
+    ]
+    c_q1, c_q2 = st.columns([3, 2])
+    with c_q1:
+        picked_move_lbl = st.selectbox(
+            "1) แขนกำลังวิ่งอยู่ในระนาบไหน และกางสูงแค่ไหน?",
+            [m["label"] for m in checklist_moves],
+            index=2,
+            key="learn_q1",
+        )
+    with c_q2:
+        picked_dir = st.radio(
+            "2) แรงดึงของน้ำหนักสวนทางจากทิศไหน?",
+            ["แรงโน้มถ่วงดึงลงพื้น (ดัมเบล/บาร์เบล)", "ดึงเฉียงตามสายเคเบิล / แมชชีน"],
+            key="learn_q2",
+        )
+    mv = next(m for m in checklist_moves if m["label"] == picked_move_lbl)
+    res_tension = mv["grav"] if "โน้มถ่วง" in picked_dir else mv["cable"]
+    st.markdown(
+        f"""
+<div class="lg-res">
+  <div class="lg-res-m">🎯 โดนมัดหลัก: {mv["muscles"]}</div>
+  <p><b>จุดที่แรงต้านตึงสุด:</b> {res_tension}</p>
+  <p><b>ทริคจัดมุม:</b> {mv["tip"]}</p>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+# ===========================================================================
+# TAB 4: Statistics, Progression Chart & Excel CSV Export
 # ===========================================================================
 with tab_stats:
     h_left, h_right = st.columns([3, 1])
