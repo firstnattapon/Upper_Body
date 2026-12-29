@@ -1073,9 +1073,113 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
 .learn-hero.compact h1{font-size:20px}
 .learn-hero.compact p{font-size:13px}
 
+/* Interactive Angle -> Muscle 3D-Linked Table */
+.ang-table-card{
+  background:var(--surface);border:1px solid rgba(245,166,35,.26);
+  border-radius:var(--radius-xl);padding:16px 18px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.ang-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ang-card-head h2{margin:0;font-size:17.5px;font-weight:800;color:#f3f7fb;line-height:1.3}
+.ang-card-head p{margin:4px 0 0;font-size:12.6px;color:var(--muted);line-height:1.5}
+.ang-guide-strip{
+  display:grid;grid-template-columns:1fr;gap:8px;
+  padding:10px 12px;border-radius:var(--radius-md);
+  background:#11161e;border:1px solid rgba(52,211,153,.26);
+  font-size:12.3px;line-height:1.55;color:#cfe2f2;
+}
+.ang-guide-strip b{color:#6ee7b7}
+.ang-guide-strip strong{color:#ffca6b}
+.ang-filters{display:flex;flex-wrap:wrap;gap:6px}
+.ang-filters button{
+  padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--surface-2);border:1px solid var(--border);color:#c2d0de;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.ang-filters button:hover{color:#fff;border-color:rgba(255,255,255,.22)}
+.ang-filters button[aria-pressed=true]{
+  background:rgba(245,166,35,.16);border-color:rgba(245,166,35,.55);color:#ffda8a;
+}
+.ang-table-wrap{overflow-x:auto;border-radius:var(--radius-md);border:1px solid var(--border);background:#11161e}
+.ang-table{width:100%;border-collapse:collapse;font-size:12.6px;line-height:1.52;text-align:left}
+.ang-table th{
+  padding:10px 12px;font-size:11.5px;font-weight:750;color:#9eb0c4;letter-spacing:.01em;
+  background:#161d27;border-bottom:1px solid var(--border);white-space:nowrap;
+}
+.ang-table td{
+  padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;color:#d6e0ea;
+}
+.ang-table tbody tr{
+  cursor:pointer;transition:background .14s ease;
+}
+.ang-table tbody tr:last-child td{border-bottom:none}
+.ang-table tbody tr:hover{background:rgba(255,255,255,.035)}
+.ang-table tbody tr.is-active{
+  background:linear-gradient(90deg,rgba(52,211,153,.13),rgba(245,166,35,.07) 70%,transparent);
+}
+.ang-table tbody tr.is-active td:first-child{box-shadow:inset 3px 0 0 #34d399}
+.ang-deg-pill{
+  display:inline-block;padding:3px 9px;border-radius:8px;font-size:12.4px;font-weight:800;
+  white-space:nowrap;margin-bottom:4px;
+  background:rgba(245,166,35,.14);border:1px solid rgba(245,166,35,.38);color:#ffca6b;
+}
+.ang-deg-pill.fro{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.4);color:#6ee7b7}
+.ang-deg-pill.tra{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.4);color:#93c5fd}
+.ang-deg-pill.over{background:rgba(255,107,107,.15);border-color:rgba(255,107,107,.42);color:#ff9494}
+.ang-sub{display:block;font-size:11.2px;color:var(--muted)}
+.ang-m-main{
+  display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:750;
+  background:rgba(255,45,45,.15);border:1px solid rgba(255,77,79,.38);color:#ff9494;
+  margin:0 4px 4px 0;
+}
+.ang-m-sub{
+  display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.3px;font-weight:700;
+  background:rgba(255,210,31,.13);border:1px solid rgba(255,210,31,.35);color:#fde047;
+  margin:0 4px 4px 0;
+}
+.ang-note{display:block;font-size:12px;color:#b8c7d8;margin-top:2px}
+.ang-stop{font-size:12px;color:#c7e8dc;line-height:1.5}
+.ang-stop b{color:#6ee7b7}
+.ang-acts{display:flex;flex-direction:column;gap:5px;min-width:118px}
+.ang-btn3d{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:7px 10px;border-radius:9px;font-size:12px;font-weight:750;white-space:nowrap;
+  background:rgba(245,166,35,.14);border:1px solid rgba(245,166,35,.45);color:#ffda8a;
+  transition:background .14s ease,transform .12s ease;
+}
+.ang-btn3d:hover{background:rgba(245,166,35,.24);transform:translateY(-1px)}
+.ang-btn3d.live{
+  background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.62);color:#6ee7b7;
+}
+.ang-btn3d svg{width:13px;height:13px;flex:0 0 auto}
+.ang-link-ex{
+  font-size:11.2px;font-weight:650;color:#93c5fd;text-align:center;
+  padding:3px 6px;border-radius:6px;background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.22);
+}
+.ang-link-ex:hover{background:rgba(96,165,250,.18);color:#fff}
+.l-nav-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.l-nav-row button{
+  flex:1 1 110px;padding:8px 10px;border-radius:9px;font-size:12.2px;font-weight:700;
+  background:var(--surface-2);border:1px solid var(--border);color:#d7e1ec;text-align:center;
+}
+.l-nav-row button:hover{border-color:rgba(255,255,255,.24);color:#fff}
+.l-nav-row button[aria-pressed=true]{
+  background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.52);color:#6ee7b7;
+}
+
+@media (max-width:740px){
+  .ang-table thead{display:none}
+  .ang-table,.ang-table tbody,.ang-table tr,.ang-table td{display:block;width:100%}
+  .ang-table tbody tr{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .ang-table td{padding:3px 0;border:none}
+  .ang-acts{flex-direction:row;flex-wrap:wrap;margin-top:6px}
+  .ang-btn3d,.ang-link-ex{flex:1 1 120px}
+}
+
 @media (min-width:860px){
   .learn-view{padding:18px 20px 52px}
   .learn-studio{grid-template-columns:minmax(0,1.22fr) minmax(320px,.92fr);gap:18px}
+  .ang-guide-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .plane-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rule90-banner{grid-template-columns:320px minmax(0,1fr);gap:18px}
   .mech-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1250,8 +1354,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
 <section class="learn-view hidden" id="learnView" aria-label="คู่มือการเรียนรู้ 3 มิติ จำระนาบ + องศา">
   <div class="learn-hero compact" id="learnHero">
     <span class="learn-pill">🧊 คู่มือการเรียนรู้ 3 มิติ · จำ "ระนาบ + องศา" ไม่ใช่จำ "ชื่อเครื่อง"</span>
-    <h1>ดูแค่ <em>"แขนขยับไปทางไหน"</em> + <em>"น้ำหนักดึงสวนมาจากทางไหน"</em></h1>
-    <p>กล้ามเนื้อไม่รู้จักชื่ออุปกรณ์ (ดัมเบล เคเบิล หรือแมชชีน) — ลองหมุนโมเดล 3 มิติ 360° และเลือกบทเรียน 5 บทด้านบนเพื่อเห็น <b>3 ระนาบหลัก · กฎ 90° ข้อไหล่ · และแรงดึงดัมเบล vs เคเบิล</b> แบบสดๆ</p>
+    <h1>ดูแค่ <em>"แขนขยับไปทางไหน"</em> + <em>"ช่วงองศานี้กล้ามเนื้อมัดไหนทำงาน"</em></h1>
+    <p>แตะเลือกช่วงองศาใน <b>ตารางองศา → กล้ามเนื้อ</b> ด้านล่าง หรือสลับบทเรียนด้านบน เพื่อให้โมเดล 3 มิติขยับโชว์เฉพาะช่วงองศานั้นพร้อมไฮไลต์มัดกล้ามเนื้อให้ดูสดๆ</p>
   </div>
   <div class="learn-studio">
     <div class="learn-stage-col">
@@ -1262,6 +1366,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
     </div>
     <aside class="learn-side-col" id="learnSide"></aside>
   </div>
+  <div id="learnTableWrap"></div>
   <div id="learnSummary"></div>
 </section>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -1570,17 +1675,17 @@ function mkPlaneSheet(w,h,col,fillOp=.15,edgeOp=.78){
 }
 
 function mk3DLabel(txt,borderCol,textCol){
-  const c=document.createElement('canvas');c.width=300;c.height=64;
+  const c=document.createElement('canvas');c.width=360;c.height=64;
   const cx=c.getContext('2d');
-  cx.fillStyle='rgba(14,19,26,0.90)';
-  cx.beginPath();cx.roundRect(6,8,288,48,14);cx.fill();
+  cx.fillStyle='rgba(14,19,26,0.92)';
+  cx.beginPath();cx.roundRect(6,8,348,48,14);cx.fill();
   cx.strokeStyle=borderCol;cx.lineWidth=3;cx.stroke();
   cx.fillStyle=textCol;
-  cx.font='bold 24px system-ui,"Noto Sans Thai",sans-serif';
+  cx.font='bold 22px system-ui,"Noto Sans Thai",sans-serif';
   cx.textAlign='center';cx.textBaseline='middle';
-  cx.fillText(txt,150,33);
+  cx.fillText(txt,180,33,328);
   const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));
-  sp.scale.set(.74,.16,1);
+  sp.scale.set(.82,.15,1);
   return sp;
 }
 
@@ -1648,7 +1753,7 @@ const r90Lbl=mk3DLabel('เส้นแบ่ง 90° (ระดับไหล�
 r90Lbl.scale.set(.68,.15,1);
 r90Lbl.position.set(1.06,.02,0);
 const r90TopLbl=mk3DLabel('เลย 90°: หน้า+บ่า+หลังแขน','#f5a623','#ffca6b');
-r90TopLbl.scale.set(.74,.15,1);
+r90TopLbl.scale.set(.84,.15,1);
 r90TopLbl.position.set(.56,.82,0);
 const r90BotLbl=mk3DLabel('0°–90°: ไหล่ข้างเด่นสุด','#34d399','#6ee7b7');
 r90BotLbl.scale.set(.68,.15,1);
@@ -2388,7 +2493,7 @@ const WORKOUT_PLAN={
 
 // State & Persistent Workout Log Store
 let curCat='back',curEx='row',bb=false,deg=45,paused=false;
-let planFilter='today',fromPlan=false,returnCat='',learnLesson='sagittal',learnSagDir='flex',learnScapDeg=30,learnRuleDeg=90,learnRuleManual=false,learnShowRef=false,chkMove='fro_low',chkDir='grav',showSheetCfg=false,syncToast='',extraPanel='';
+let planFilter='today',fromPlan=false,returnCat='',learnLesson='table',learnRowId='r_30_90',learnTblFilter='all',learnRowHold=false,learnSagDir='flex',learnScapDeg=30,learnRuleDeg=90,learnRuleManual=false,learnShowRef=false,chkMove='fro_low',chkDir='grav',showSheetCfg=false,syncToast='',extraPanel='';
 let planCfg={mode:'6d',offset7d:0,overrideDate:'',overrideDay:'',sheetUrl:'',sheetKey:'',weightStep:1.25};
 let workoutLogs=[];
 let todaySets={date:'',sets:{}};
@@ -3316,7 +3421,133 @@ function mountStage(slotId){
   }
 }
 
+const ANGLE_TABLE_ROWS=[
+  {
+    id:'r_0_30',group:'height',pill:'0° → 30°',pillCls:'fro',sub:'กางแขนช่วงต้น (เพิ่งเริ่มยก)',
+    pose:'แขนห้อยข้างลำตัวแล้วเพิ่งเริ่มกางออกเล็กน้อย',
+    mainM:['Supraspinatus (จุดสตาร์ท)','ไหล่ข้าง (เริ่มรับแรง)'],
+    subM:[],
+    when:'กล้ามในข้อไหล่ (Supraspinatus) ช่วยเปิดมุมช่วง 0°–15° ก่อน จากนั้น<b>ไหล่ข้าง</b>เริ่มรับแรง (~15–50%)',
+    stop:'ดัมเบลช่วงนี้ยังเบาเพราะใกล้แนวดิ่ง — ถ้าอยากให้ตึงตั้งแต่ 0° ให้ใช้ <b>สายเคเบิล</b>',
+    mode:'rule90',range:[8,30],peakDeg:25,scap:30,
+    cam:{yaw:2.55,pitch:.34,r:4.45,ty:1.36,tz:.04},
+    exJump:['shoulders','lateral',30,'ดูท่า Lateral Raise']
+  },
+  {
+    id:'r_30_90',group:'height',pill:'30° → 90° ★',pillCls:'fro',sub:'ช่วงทองไหล่ข้าง (กางถึงระดับไหล่)',
+    pose:'กางแขนเฉียงหน้า ~30° (ระนาบสะบัก) ขึ้นจน<b>แขนขนานพื้นระดับไหล่ (90°)</b>',
+    mainM:['ไหล่ข้าง (Side Delt · 100%)'],
+    subM:['ไหล่หน้า (เล็กน้อย)'],
+    when:'<b>ไหล่ข้างทำงานหนักและตรงจุดที่สุด!</b> แขนงัดยาวขึ้นเรื่อยๆ จนแรงบิดพุ่งแตะ <b>100% พอดีที่ 90°</b>',
+    stop:'<b>หยุดพอดีที่ 90°</b> ในท่า Lateral Raise — เลยไปแรงบิดตกและบ่าบนจะแย่งงาน',
+    mode:'rule90',range:[30,90],peakDeg:90,scap:30,
+    cam:{yaw:2.55,pitch:.34,r:4.48,ty:1.40,tz:.04},
+    exJump:['shoulders','lateral',30,'ดูท่า Lateral Raise 30°']
+  },
+  {
+    id:'r_90_130',group:'height',pill:'90° → 130°',pillCls:'over',sub:'ข้ามเส้น 90° (เริ่มดันเหนือหัว)',
+    pose:'แขนยกพ้นระดับไหล่ + ข้อไหล่หมุนออก (External Rotation) + ศอกตั้งขึ้นดันเหนือหัว',
+    mainM:['ไหล่หน้า','บ่าบน (2:1)','หลังแขน (Triceps)'],
+    subM:['ไหล่ข้าง (ช่วยร่วม)'],
+    when:'พอพ้น <b>90°</b> → <b>ไหล่หน้า</b>พลิกขึ้นรับแรงหลัก + สะบักหมุนขึ้นช่วย (<b>บ่าบน</b>) + ศอกเริ่มเหยียด (<b>หลังแขน</b>)',
+    stop:'นี่คือ <b>กฎ 90°</b> ที่ทำให้ Shoulder Press ไม่ได้โดนแค่ไหล่ข้าง (ไหล่ข้างยังช่วยต่อในสีเหลือง)',
+    mode:'rule90',range:[90,130],peakDeg:125,scap:30,
+    cam:{yaw:2.55,pitch:.34,r:4.55,ty:1.45,tz:.04},
+    exJump:['shoulders','press',60,'ดูท่า Shoulder Press 60°']
+  },
+  {
+    id:'r_130_160',group:'height',pill:'130° → 160°',pillCls:'over',sub:'ดันเกือบสุดเหนือหัว (ก่อนล็อก)',
+    pose:'แขนดันสูงเหนือศีรษะแต่ยังงอศอกนิดๆ (ไม่เหยียดล็อกตรง 180°)',
+    mainM:['หลังแขน (Triceps)','บ่าบน (Upper Traps)','ไหล่หน้า'],
+    subM:['ไหล่ข้าง (ช่วยร่วม)'],
+    when:'<b>หลังแขน</b>เหยียดศอกเต็มกำลัง + <b>บ่าบน</b>หมุนสะบักพยุง + <b>ไหล่หน้า</b>คุมแนวขึ้นตรง',
+    stop:'<b>หยุดที่ ~155°–160° (~90% ROM)</b> ไม่ดันล็อก 180° พักบนสุด (แรงบิดจะตกเป็นจุดพัก)',
+    mode:'rule90',range:[130,160],peakDeg:155,scap:30,
+    cam:{yaw:2.55,pitch:.34,r:4.60,ty:1.48,tz:.04},
+    exJump:['shoulders','press',60,'ดูท่า Shoulder Press 60°']
+  },
+  {
+    id:'r_scap_0',group:'scap',pill:'ระนาบ 0°',pillCls:'',sub:'กางข้างตรงเป๊ะ (Pure Frontal)',
+    pose:'กางแขนออกด้านข้างเป็นเส้นตรงแบนราบกับแนวหัวไหล่ (แผ่นสีเทา)',
+    mainM:['ไหล่ข้าง (Side Delt)'],
+    subM:['เสี่ยงเอ็นไหล่ขัด'],
+    when:'ไหล่ข้างทำงานสูง แต่ช่องว่างใต้กระดูกหัวไหล่แคบลง (เอ็นไหล่เสียดสีง่าย)',
+    stop:'<b>ระวัง:</b> อย่าคว่ำมือเทน้ำ แนะนำขยับเฉียงมาด้านหน้า <b>15°–30°</b> แทน',
+    mode:'fro_low',range:[14,90],peakDeg:90,scap:0,
+    cam:{yaw:2.58,pitch:.58,r:4.45,ty:1.34,tz:.08},
+    exJump:['shoulders','lateral',0,'ดูท่า Lateral Raise 0°']
+  },
+  {
+    id:'r_scap_30',group:'scap',pill:'ระนาบ 15°–30° ★',pillCls:'fro',sub:'ระนาบสะบัก (Scapular Plane)',
+    pose:'เฉียงแขนมาด้านหน้าเล็กน้อย <b>15°–30°</b> ตรงแนวกระดูกสะบัก (แผ่นสีเขียว) แล้วยก 0°→90°',
+    mainM:['ไหล่ข้าง (~100%)'],
+    subM:['ข้อไหล่เปิดโล่ง'],
+    when:'<b>ไหล่ข้างทำงานแทบ 100% เท่า 0°</b> แต่ข้อไหล่หมุนลื่น ไม่เบียดเอ็นไหล่',
+    stop:'<b>มุมทองคำ!</b> ใช้ได้ทั้ง Lateral Raise และ Shoulder Press (ปลอดภัยสุด)',
+    mode:'fro_low',range:[14,90],peakDeg:90,scap:30,
+    cam:{yaw:2.58,pitch:.58,r:4.45,ty:1.34,tz:.08},
+    exJump:['shoulders','lateral',30,'ดูท่า Lateral Raise 30°']
+  },
+  {
+    id:'r_sag_flex',group:'plane',pill:'ยกหน้า 0° → 90°',pillCls:'',sub:'แนวหน้า–หลัง (Flexion)',
+    pose:'ยกแขนไปด้านหน้าจากข้างสะโพก (0°) ขึ้นจนแขนขนานพื้นระดับไหปลาร้า (90°) ในแผ่นสีส้ม',
+    mainM:['ไหล่หน้า','อกบน (Upper Pecs)'],
+    subM:['ไหล่ข้าง (พยุง)'],
+    when:'เริ่มตึงชัดตั้งแต่ <b>30°</b> และ<b>แรงบิดพุ่ง 100% ที่ 90°</b> (หงายมือ+หุบเข้า 45° = โดนอกบนเต็ม!)',
+    stop:'<b>หยุดพอดีระดับไหล่/ไหปลาร้า (90°)</b> ไม่เหวี่ยงสูงเลยระดับไหล่',
+    mode:'sag_fwd',range:[12,90],peakDeg:90,scap:0,
+    cam:{yaw:2.02,pitch:.26,r:4.35,ty:1.30,tz:.12},
+    exJump:['chest','upper_scoop',45,'ดูท่า Scoop Fly อกบน']
+  },
+  {
+    id:'r_sag_ext',group:'plane',pill:'ดึงหลัง 0° → หลังตัว',pillCls:'',sub:'แนวหน้า–หลัง (Extension)',
+    pose:'หุบศอกแนบข้างลำตัว (0°) แล้วดึงแขนย้อนไปด้านหลังหาสะโพกในแผ่นสีส้ม',
+    mainM:['ปีก (Lats)','ไหล่หลัง'],
+    subM:['หลังแขนหัวยาว'],
+    when:'<b>ปีก (Lats)</b> ทำงานหลักตั้งแต่เริ่มดึงลงหาสะโพก + <b>ไหล่หลัง</b>ช่วยบีบช่วงปลาย',
+    stop:'<b>หยุดที่แนวลำตัว/สะโพก (100%)</b> ค้างบีบ 1 วิ ไม่เหวี่ยงศอกเลยแนวหลัง',
+    mode:'sag_back',range:[0,52],peakDeg:45,scap:0,
+    cam:{yaw:.88,pitch:.28,r:4.35,ty:1.24,tz:-.08},
+    exJump:['back','row',0,'ดูท่า Row ปีก 0°']
+  },
+  {
+    id:'r_tra_ext',group:'plane',pill:'แนวนอน 90°–120°',pillCls:'tra',sub:'แนวนอน (Transverse Plane)',
+    pose:'ยกแขนขนานพื้นระดับไหล่ (แผ่นสีฟ้า) แล้วกวาดเปิดออกไปด้านหลัง',
+    mainM:['ไหล่หลัง','หลังบน (Mid Traps/Rhomboids)'],
+    subM:['กล้ามหมุนไหล่'],
+    when:'<b>ไหล่หลัง + หลังบน</b> ทำงานเต็มพิกัดตลอดแนวราบ (ยิ่งกางศอกกว้างยิ่งหนีปีกมาหาหลังบน)',
+    stop:'กาง <b>90°</b> = สมดุลหลังบน+ไหล่หลัง · กาง <b>120°</b> = โฟกัสไหล่หลัง (ใช้ดัมเบลเบา)',
+    mode:'tra_back',range:[0,90],peakDeg:90,scap:0,
+    cam:{yaw:.56,pitch:.66,r:4.45,ty:1.36,tz:-.05},
+    exJump:['back','row',90,'ดูท่า Row กางศอก 90°']
+  }
+];
+
+function getLearnRow(){
+  return ANGLE_TABLE_ROWS.find(r=>r.id===learnRowId)||ANGLE_TABLE_ROWS[1];
+}
+
+function selectLearnTableRow(rowId,doScroll){
+  learnRowId=rowId;
+  learnLesson='table';
+  learnRowHold=false;
+  paused=false;
+  const row=getLearnRow();
+  learnRuleDeg=row.peakDeg;
+  document.querySelectorAll('#exTabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lf==='table'));
+  clearCamActive();
+  targetCam={...row.cam};
+  autoCam=true;
+  renderLearnView();
+  syncPauseBtn();
+  if(doScroll){
+    const st=$('#learnStageHead');
+    if(st)st.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+
 function getLearnCam(){
+  if(learnLesson==='table')return {...getLearnRow().cam};
   if(learnLesson==='sagittal'){
     return learnSagDir==='flex'
       ?{yaw:2.02,pitch:.26,r:4.35,ty:1.30,tz:.12}
@@ -3334,6 +3565,7 @@ function getLearnCam(){
 }
 
 function getLearnActiveMode(){
+  if(learnLesson==='table')return getLearnRow().mode;
   if(learnLesson==='sagittal')return learnSagDir==='flex'?'sag_fwd':'sag_back';
   if(learnLesson==='frontal')return 'fro_low';
   if(learnLesson==='transverse')return 'tra_back';
@@ -3342,12 +3574,13 @@ function getLearnActiveMode(){
 }
 
 function getLearnRuleMuscles(elevDeg){
-  const pOver=Math.max(0,Math.min(1,(elevDeg-90)/38));
+  const pStart=Math.max(0,Math.min(1,(elevDeg-10)/28)); // 0°–30°: ช่วงเริ่มเปิดมุม
+  const pOver=Math.max(0,Math.min(1,(elevDeg-90)/38));  // >90°: กฎ 90° รับช่วงต่อ
   const pPre=Math.max(0,Math.min(1,(elevDeg-70)/32));
-  const side=3.0-1.0*pOver;         // 3.0 -> 2.0 (ยังช่วยทำงานต่อ ไม่หยุดเป็น 0!)
-  const front=1.1+1.9*pPre;         // 1.1 -> 3.0 (External Rotation พลิกไหล่หน้าขึ้นรับแรง)
-  const traps=1.2+1.75*pOver;       // 1.2 -> 2.95 (Scapulohumeral Rhythm ~2:1)
-  const tri=0.7+2.25*pOver;         // 0.7 -> 2.95 (เหยียดศอกดันเหนือหัว)
+  const side=(1.65+1.35*pStart)-1.0*pOver; // 1.65 (เริ่มยก) -> 3.0 (ช่วงทอง 30-90°) -> 2.0 (ยังช่วย >90°)
+  const front=1.0+2.0*pPre;                // 1.0 -> 3.0 (External Rotation พลิกไหล่หน้าขึ้นรับแรง)
+  const traps=1.1+1.85*pOver;              // 1.1 -> 2.95 (Scapulohumeral Rhythm ~2:1)
+  const tri=0.6+2.35*pOver;                // 0.6 -> 2.95 (เหยียดศอกดันเหนือหัว)
   return [
     ['side_delt',side,'ไหล่ข้าง (Side Delt)'],
     ['front_delt',front,'ไหล่หน้า (External Rotation)'],
@@ -3431,6 +3664,7 @@ function buildLearnSubTabs(){
   const wrap=$('#exTabs');wrap.innerHTML='';
   wrap.classList.remove('cols3');
   const items=[
+    ['table','ตารางองศา → กล้ามเนื้อ ★','คลิกลิงก์ 3D ทุกช่วงองศา'],
     ['sagittal','1. แนวหน้า–หลัง (3D)','Sagittal · หน้า ↔ หลัง'],
     ['frontal','2. แนวซ้าย–ขวา / สะบัก (3D)','Frontal · เอียง 15°–30°'],
     ['transverse','3. แนวนอน (3D)','Transverse · กวาดหลัง'],
@@ -3450,6 +3684,7 @@ function buildLearnSubTabs(){
 function selectLearnLesson(lid){
   learnLesson=lid;
   paused=false;
+  learnRowHold=false;
   if(lid==='rule90')learnRuleManual=false;
   document.querySelectorAll('#exTabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lf===lid));
   clearCamActive();
@@ -3459,13 +3694,108 @@ function selectLearnLesson(lid){
   syncPauseBtn();
 }
 
+function renderLearnTable(){
+  const wrap=$('#learnTableWrap');
+  if(!wrap)return;
+  if(learnLesson!=='table'){
+    wrap.innerHTML=`
+      <div style="display:flex;justify-content:center">
+        <button type="button" class="learn-jump" id="lJumpTableBtn" style="padding:10px 16px;font-size:13px">${ICO_CUBE} เปิดตารางองศา → กล้ามเนื้อ (คลิกลิงก์ 3 มิติครบ ${ANGLE_TABLE_ROWS.length} ช่วง)</button>
+      </div>`;
+    const jb=$('#lJumpTableBtn');
+    if(jb)jb.onclick=()=>{selectLearnLesson('table');window.scrollTo({top:0,behavior:'smooth'});};
+    return;
+  }
+  const rows=learnTblFilter==='all'?ANGLE_TABLE_ROWS:ANGLE_TABLE_ROWS.filter(r=>r.group===learnTblFilter);
+  const filters=[
+    ['all',`ทั้งหมด (${ANGLE_TABLE_ROWS.length} ช่วง)`],
+    ['height','ความสูงแขน 0°→160° (กฎ 90°)'],
+    ['scap','ระนาบสะบัก 0° vs 30°'],
+    ['plane','หน้า–หลัง & แนวนอน']
+  ];
+  wrap.innerHTML=`
+    <section class="ang-table-card" aria-label="ตารางองศาและกล้ามเนื้อที่ทำงาน ลิงก์กับโมเดล 3 มิติ">
+      <div class="ang-card-head">
+        <div>
+          <h2>📊 ตารางองศา → กล้ามเนื้อทำงานเมื่อไหร่? (แตะแถวไหน 3 มิติขยับโชว์ช่วงนั้นทันที)</h2>
+          <p>อ่านเรียงจากบนลงล่างแล้ว<b>กดที่แถวใดก็ได้</b> — โมเดล 3 มิติข้างบนจะเปลี่ยนระนาบและขยับวนเฉพาะช่วงองศานั้น พร้อมไฮไลต์มัดกล้ามที่กำลังทำงานสดๆ</p>
+        </div>
+      </div>
+      <div class="ang-guide-strip">
+        <div>📏 <b>องศาความสูงแขน (นับจากข้างลำตัว):</b> <strong>0°</strong> = แขนห้อยตรงข้างตัว → <strong>90°</strong> = กางขนานพื้นระดับไหล่ → <strong>180°</strong> = ชูตรงเหนือหัว</div>
+        <div>🧭 <b>องศาระนาบสะบัก (มองจากด้านบน):</b> <strong>0°</strong> = กางข้างตรงเป๊ะ (ตึงข้อไหล่) → <strong>15°–30° ★</strong> = เฉียงมาด้านหน้านิดๆ ตามแนวสะบัก</div>
+      </div>
+      <div class="ang-filters" role="group" aria-label="กรองช่วงองศา">
+        ${filters.map(([fid,lbl])=>`<button type="button" data-tf="${fid}" aria-pressed="${learnTblFilter===fid}">${lbl}</button>`).join('')}
+      </div>
+      <div class="ang-table-wrap">
+        <table class="ang-table">
+          <thead>
+            <tr>
+              <th>ช่วงองศา / ระนาบ</th>
+              <th>แขนอยู่ท่าไหน?</th>
+              <th>กล้ามเนื้อทำงานเมื่อไหร่?</th>
+              <th>จุดตึงสุด / จุดควรหยุด</th>
+              <th>ลิงก์ 3 มิติ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r=>{
+              const active=(r.id===learnRowId);
+              return `<tr data-rid="${r.id}" class="${active?'is-active':''}">
+                <td>
+                  <span class="ang-deg-pill ${r.pillCls}">${r.pill}</span>
+                  <span class="ang-sub">${r.sub}</span>
+                </td>
+                <td>${r.pose}</td>
+                <td>
+                  <div>${r.mainM.map(m=>`<span class="ang-m-main">${m}</span>`).join('')}${r.subM.map(m=>`<span class="ang-m-sub">${m}</span>`).join('')}</div>
+                  <span class="ang-note">${r.when}</span>
+                </td>
+                <td><div class="ang-stop">${r.stop}</div></td>
+                <td>
+                  <div class="ang-acts">
+                    <button type="button" class="ang-btn3d${active?' live':''}" data-play-row="${r.id}">${active?'● กำลังแสดง 3D':ICO_CUBE+' ดูช่วงนี้ใน 3D'}</button>
+                    <button type="button" class="ang-link-ex" data-lj="${r.exJump[0]}|${r.exJump[1]}|${r.exJump[2]}">${r.exJump[3]} →</button>
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+  wrap.querySelectorAll('[data-tf]').forEach(btn=>{
+    btn.onclick=()=>{learnTblFilter=btn.dataset.tf;renderLearnTable();};
+  });
+  wrap.querySelectorAll('tbody tr[data-rid]').forEach(tr=>{
+    tr.onclick=e=>{
+      if(e.target.closest('.ang-link-ex'))return;
+      selectLearnTableRow(tr.dataset.rid,true);
+    };
+  });
+  wrap.querySelectorAll('.ang-link-ex').forEach(btn=>{
+    btn.onclick=e=>{
+      e.stopPropagation();
+      const [cId,eId,dStr]=btn.dataset.lj.split('|');
+      jumpFromLearn(cId,eId,+dStr);
+    };
+  });
+}
+
 function renderLearnView(){
   const mode=getLearnActiveMode();
+  const row=(learnLesson==='table')?getLearnRow():null;
   const useCable=(learnLesson==='checklist'&&chkDir==='cable');
   const mv=CHECKLIST_MOVES.find(x=>x.id===chkMove)||CHECKLIST_MOVES[2];
 
   // Stage Title & Badge
   const titles={
+    table:[
+      `ตารางองศา → กล้ามเนื้อ · ${row?row.pill:''}`,
+      row?`${row.sub} — แตะแถวในตารางด้านล่างเพื่อเปลี่ยนช่วงองศาใน 3 มิติได้ทันที`:''
+    ],
     sagittal:['บทที่ 1 · แนวหน้า–หลัง (Sagittal Plane)','ระนาบสีส้มผ่าหน้า–หลัง · สลับดู ยกหน้า (Flexion) vs ดึงหลัง (Extension) ใน 3 มิติ'],
     frontal:['บทที่ 2 · แนวซ้าย–ขวา / ระนาบสะบัก (Frontal / Scapular Plane)','เทียบระนาบข้างตรง 0° (สีเทา) กับระนาบสะบัก 15°–30° (สีเขียว) แบบ 3 มิติ'],
     transverse:['บทที่ 3 · แนวนอน (Transverse / Horizontal Plane)','ระนาบสีฟ้าขนานพื้นระดับไหล่ · กวาดแขนไปด้านหลังโดนไหล่หลัง + หลังบนเต็มๆ'],
@@ -3477,6 +3807,7 @@ function renderLearnView(){
 
   // 3D Stage overlay badge & hint
   const badges={
+    table:`3D · ${row?row.pill:''} (${row?row.sub:''})`,
     sagittal:learnSagDir==='flex'?'3D · แนวหน้า–หลัง (Flexion ยกหน้า)':'3D · แนวหน้า–หลัง (Extension ดึงหลัง)',
     frontal:`3D · ระนาบสะบัก ${learnScapDeg}° (Abduction)`,
     transverse:'3D · แนวนอน (Horizontal Extension)',
@@ -3492,6 +3823,7 @@ function renderLearnView(){
   const legItems=[];
   if(mode==='sag_fwd'||mode==='sag_back')legItems.push(['#f5a623','แผ่นส้ม = แนวหน้า–หลัง (Sagittal)']);
   if(mode==='fro_low'||mode==='fro_high'||mode==='rule90')legItems.push(['#34d399','แผ่นเขียว = ระนาบสะบัก (15°–30°)']);
+  if(learnLesson==='frontal'||(row&&row.group==='scap'))legItems.push(['#94a3b8','แผ่นเทา = ข้างตรง 0° (เทียบ)']);
   if(mode==='tra_back')legItems.push(['#60a5fa','แผ่นฟ้า = แนวนอน (Transverse)']);
   if(mode==='rule90')legItems.push(['#f5a623','โซนบน (>90°) = ไหล่หน้า+บ่า+หลังแขน']);
   legItems.push(['#ffb020','ลูกศรส้ม = ทิศแขนขยับ']);
@@ -3500,7 +3832,39 @@ function renderLearnView(){
 
   // Interactive Controls Dock (under 3D Stage)
   const dock=$('#learnDock');
-  if(learnLesson==='sagittal'){
+  if(learnLesson==='table'&&row){
+    const curIdx=ANGLE_TABLE_ROWS.findIndex(r=>r.id===row.id);
+    const holdLbl=row.id==='r_sag_ext'
+      ?'จุดบีบหลังสุด'
+      :(row.id==='r_tra_ext'?'จุดกวาดสุด':`จุดพีค (${row.peakDeg}°)`);
+    dock.innerHTML=`
+      <div class="l-slider-row">
+        <label>กำลังสาธิตช่วง (${curIdx+1}/${ANGLE_TABLE_ROWS.length}): <b>${row.pill}</b> · ${row.sub}</label>
+        <b id="lTblDeg">${row.mode==='rule90'?row.peakDeg+'°':(row.group==='scap'?`ระนาบ ${row.scap}°`:row.pill)}</b>
+      </div>
+      <div class="l-nav-row">
+        <button type="button" id="lRowPrev">◀ ช่วงก่อนหน้า</button>
+        <button type="button" id="lRowHold" aria-pressed="${learnRowHold}">${learnRowHold?`▶ ขยับวนช่วง ${row.pill}`:`หยุดค้าง · ${holdLbl}`}</button>
+        <button type="button" id="lRowNext">ช่วงถัดไป ▶</button>
+      </div>`;
+    $('#lRowPrev').onclick=()=>{
+      const nextR=ANGLE_TABLE_ROWS[(curIdx-1+ANGLE_TABLE_ROWS.length)%ANGLE_TABLE_ROWS.length];
+      if(learnTblFilter!=='all'&&nextR.group!==learnTblFilter)learnTblFilter='all';
+      selectLearnTableRow(nextR.id,false);
+    };
+    $('#lRowNext').onclick=()=>{
+      const nextR=ANGLE_TABLE_ROWS[(curIdx+1)%ANGLE_TABLE_ROWS.length];
+      if(learnTblFilter!=='all'&&nextR.group!==learnTblFilter)learnTblFilter='all';
+      selectLearnTableRow(nextR.id,false);
+    };
+    $('#lRowHold').onclick=()=>{
+      learnRowHold=!learnRowHold;
+      if(!learnRowHold&&paused){paused=false;syncPauseBtn();}
+      const hb=$('#lRowHold');
+      hb.setAttribute('aria-pressed',String(learnRowHold));
+      hb.textContent=learnRowHold?`▶ ขยับวนช่วง ${row.pill}`:`หยุดค้าง · ${holdLbl}`;
+    };
+  }else if(learnLesson==='sagittal'){
     dock.innerHTML=`
       <div class="l-slider-row"><label>สลับทิศทางในแนวหน้า–หลัง (Sagittal Plane)</label><b>${learnSagDir==='flex'?'ยกไปด้านหน้า':'ดึงไปด้านหลัง'}</b></div>
       <div class="l-seg">
@@ -3597,9 +3961,28 @@ function renderLearnView(){
   }
 
   // Right-Hand Live Teaching Panel (#learnSide)
-  const initMuscles=getLearnMuscles(mode,learnRuleDeg);
+  const initDeg=row?row.peakDeg:learnRuleDeg;
+  const initMuscles=getLearnMuscles(mode,initDeg);
   let lessonBody='';
-  if(learnLesson==='sagittal'){
+  if(learnLesson==='table'&&row){
+    const deepLesson=row.group==='height'?'rule90':(row.group==='scap'?'frontal':(row.id==='r_tra_ext'?'transverse':'sagittal'));
+    const deepLbl=row.group==='height'?'เจาะลึกบทที่ 4: กฎ 90°':(row.group==='scap'?'ลองเลื่อนมุมสะบัก 0°–30°':(row.id==='r_tra_ext'?'เจาะลึกบทที่ 3: แนวนอน':'เจาะลึกบทที่ 1: แนวหน้า–หลัง'));
+    lessonBody=`
+      <div class="panel">
+        <div class="l-zone-banner${row.peakDeg>90?' over90':''}" id="${row.mode==='rule90'?'lRuleZone':'lTblZone'}">${row.pill} · ${row.sub}</div>
+        <div class="m-head" style="margin-top:10px">
+          <h2 style="margin:0;font-size:15px">มัดกล้ามที่ทำงานในช่วงนี้</h2>
+          <div class="legend"><span><i class="dot" style="background:#ff2d2d"></i>หลัก</span><span><i class="dot" style="background:#ffd21f"></i>ร่วม</span><span><i class="dot" style="background:#566273"></i>น้อย</span></div>
+        </div>
+        <div class="l-bars" id="learnBars"></div>
+        <p class="l-tip">• <b>แขนอยู่ท่าไหน:</b> ${row.pose}<br>• <b>ทำงานเมื่อไหร่:</b> ${row.when}</p>
+        <div class="plane-trick" style="margin-top:9px"><b>จุดตึงสุด / จุดควรหยุด:</b> ${row.stop}</div>
+        <div class="plane-jumps" style="margin-top:10px">
+          <button type="button" class="learn-jump" data-lj="${row.exJump[0]}|${row.exJump[1]}|${row.exJump[2]}">${ICO_CUBE} เปิดท่าจริง: ${row.exJump[3]}</button>
+          <button type="button" class="learn-jump" data-lgo="${deepLesson}">${deepLbl} →</button>
+        </div>
+      </div>`;
+  }else if(learnLesson==='sagittal'){
     lessonBody=`
       <div class="panel">
         <div class="m-head">
@@ -3702,6 +4085,7 @@ function renderLearnView(){
   `;
 
   syncLearnMusclesDOM(initMuscles,true);
+  renderLearnTable();
 
   // Collapsible / Compact Full Written Summary Cheat-Sheet Below the 3D Stage
   $('#learnSummary').innerHTML=`
@@ -3755,6 +4139,7 @@ function renderLearnView(){
 
   $('#lSumToggle').onclick=()=>{learnShowRef=!learnShowRef;renderLearnView();};
   $('#learnView').querySelectorAll('[data-lj]').forEach(btn=>{
+    if(btn.classList.contains('ang-link-ex'))return;
     btn.onclick=()=>{
       const [cId,eId,dStr]=btn.dataset.lj.split('|');
       jumpFromLearn(cId,eId,+dStr);
@@ -3770,10 +4155,12 @@ function renderLearnView(){
 
 function renderLearn3D(ms){
   const mode=getLearnActiveMode();
+  const row=(learnLesson==='table')?getLearnRow():null;
   const useCable=(learnLesson==='checklist'&&chkDir==='cable');
-  const speed=(mode==='rule90')?1450:960;
+  const holdNow=paused||(!!row&&learnRowHold);
+  const speed=(mode==='rule90')?(row?1120:1450):960;
   const rawT=(1-Math.cos(ms/speed))/2;
-  const t=paused?.62:rawT;
+  const t=holdNow?(row?1:.62):rawT;
 
   // Hide studio-only gear
   benchGroup.visible=false;
@@ -3791,12 +4178,13 @@ function renderLearn3D(ms){
   cableGroup.visible=useCable;
   learnMotionArrow.visible=true;
 
-  const scapDegNow=(learnLesson==='frontal')?learnScapDeg:30;
+  const scapDegNow=(learnLesson==='frontal')?learnScapDeg:(row?row.scap:30);
   const scapRad=scapDegNow*Math.PI/180;
   scapPivotR.rotation.y=-scapRad;
   scapPivotL.rotation.y=scapRad;
-  froGhost.visible=(learnLesson==='frontal');
-  froGhostLbl.visible=(learnLesson==='frontal');
+  const showGhost=(learnLesson==='frontal'||(!!row&&row.group==='scap'));
+  froGhost.visible=showGhost;
+  froGhostLbl.visible=showGhost;
   scapLbl.visible=!r90Group.visible;
   r90Group.rotation.y=-scapRad;
 
@@ -3807,7 +4195,12 @@ function renderLearn3D(ms){
   // Rule 90° live elevation degree & dynamic muscle handoff!
   let elevDeg=learnRuleDeg;
   if(mode==='rule90'){
-    if(!paused&&!learnRuleManual){
+    if(row){
+      elevDeg=holdNow?row.peakDeg:(row.range[0]+(row.range[1]-row.range[0])*rawT);
+      learnRuleDeg=elevDeg;
+      const dEl=$('#lTblDeg');
+      if(dEl)dEl.textContent=Math.round(elevDeg)+'°';
+    }else if(!paused&&!learnRuleManual){
       elevDeg=15+143*rawT;
       learnRuleDeg=elevDeg;
       const rng=$('#lRuleRng');
@@ -3818,12 +4211,14 @@ function renderLearn3D(ms){
       const valEl=$('#lRuleVal');
       if(valEl)valEl.textContent=Math.round(elevDeg)+'°';
     }
-    const over90=elevDeg>=90;
+    const over90=Math.round(elevDeg)>90;
     const zEl=$('#lRuleZone');
     if(zEl){
       const zTxt=over90
         ?`เลยเส้น 90° (${Math.round(elevDeg)}°) · ไหล่หน้า + บ่าบน + หลังแขน รับช่วงต่อ!`
-        :`ต่ำกว่า 90° (${Math.round(elevDeg)}°) · ไหล่ข้าง (Side Delt) เด่นสุด`;
+        :(elevDeg<30
+          ?`ช่วงเริ่มยก 0°–30° (${Math.round(elevDeg)}°) · Supraspinatus เปิดมุม → ไหล่ข้างเริ่มรับแรง`
+          :`ช่วงทอง 30°–90° (${Math.round(elevDeg)}°) · ไหล่ข้าง (Side Delt) ทำงานเด่นสุด!`);
       if(zEl.textContent!==zTxt)zEl.textContent=zTxt;
       zEl.classList.toggle('over90',over90);
     }
@@ -3832,6 +4227,16 @@ function renderLearn3D(ms){
     });
     const rMuscles=getLearnRuleMuscles(elevDeg);
     syncLearnMusclesDOM(rMuscles,false);
+  }else if(row){
+    const dEl=$('#lTblDeg');
+    if(dEl){
+      if(mode==='fro_low')dEl.textContent=`กาง ${Math.round(14+76*t)}° · ระนาบ ${row.scap}°`;
+      else if(mode==='sag_fwd')dEl.textContent=`ยกหน้า ${Math.round(12*(1-t)+90*t)}°`;
+      else if(mode==='sag_back'){
+        const aDeg=Math.round(24*(1-t)-52*t);
+        dEl.textContent=aDeg>=0?`ด้านหน้า ${aDeg}°`:`ดึงหลัง ${Math.abs(aDeg)}°`;
+      }else dEl.textContent='กวาดแนวนอน 90°–120°';
+    }
   }
 
   // Subtle Upper Traps lift animation when crossing 90°
@@ -4299,6 +4704,16 @@ $('#a').oninput=e=>updateAngle(e.target.value);
 $('#btnPause').onclick=()=>{
   paused=!paused;
   if(!paused&&curCat==='learn'&&learnLesson==='rule90')learnRuleManual=false;
+  if(!paused&&curCat==='learn'&&learnLesson==='table'){
+    learnRowHold=false;
+    const hb=$('#lRowHold');
+    if(hb){
+      const r=getLearnRow();
+      const holdLbl=r.id==='r_sag_ext'?'จุดบีบหลังสุด':(r.id==='r_tra_ext'?'จุดกวาดสุด':`จุดพีค (${r.peakDeg}°)`);
+      hb.setAttribute('aria-pressed','false');
+      hb.textContent=`หยุดค้าง · ${holdLbl}`;
+    }
+  }
   syncPauseBtn();
 };
 
