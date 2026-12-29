@@ -103,6 +103,12 @@ div[data-testid="stTabs"] button[data-baseweb="tab"] {
   font-size: 12.2px; color: #a7b8ca; margin-top: 7px; line-height: 1.48;
 }
 .ex-eq-tip b { color: #ffca6b; }
+.ex-eq-tip-bb {
+  font-size: 12px; color: #dbeafe; margin-top: 6px; line-height: 1.48;
+  padding: 7px 10px; border-radius: 9px;
+  background: rgba(96,165,250,0.11); border: 1px solid rgba(96,165,250,0.32);
+}
+.ex-eq-tip-bb b { color: #ffca6b; }
 .ex-eq-warn {
   font-size: 12px; color: #fca5a5; margin-top: 4px; line-height: 1.4;
 }
@@ -241,11 +247,13 @@ GROUPS = {
                 "name": "ยืนโน้ม 45° · Bent-Over Row (ศอกแนบตัว)",
                 "angle": "0°",
                 "angle_lbl": "0° · ศอกแนบตัว",
+                "angle_lbl_bb": "0° · ศอกแนบตัว · หงายมือ (Supinated)",
                 "target": "ปีก (Lats)",
                 "rx": "3 เซต × 10–15 ครั้ง · พัก 90 วิ",
                 "cue": "ดึงลงหาสะโพก ศอกเฉียดลำตัวถึงแนวหลังแล้วบีบค้าง (ไม่เหวี่ยงศอกเลยแนว) → เน้นปีก (Lats) เต็มๆ",
                 "eq_rec": "ดัมเบล",
                 "eq_tip": "💡 แนะนำ <b>ดัมเบล</b> — ดึงศอกเฉียดข้างสะโพกได้ลึกไม่ติดหน้าท้อง โดนปีก (Lats) เต็มช่วง (บาร์เบลโหลดหนักรวมได้ดี แต่คานชนลำตัวก่อนดึงสุด)",
+                "eq_tip_bb": "💡 <b>บาร์เบล 0° · แนะนำจับหงายมือ (Supinated):</b> จับกว้างเท่าไหล่ หงายมือจะช่วยหมุนไหล่เปิดและล็อกศอกแนบตัว 0° อัตโนมัติ ดึงโค้งเข้าท้องน้อย/สะดือ เน้น <b>ปีก (Lats)</b> + หน้าแขน (Biceps) ช่วยโหลดได้หนักขึ้น · คุมลงช้าห้ามกระตุกแขนสุด (ถนอมข้อมือ ข้อศอกด้านใน และเอ็น Biceps · หน้าแขนและหลังล่างจะล้าล่วงหน้าก่อนท่าถัดไป)",
                 "def_w": 10.0,
                 "def_r": "10-15",
                 "max_r": 15,
@@ -695,6 +703,16 @@ with tab_today:
             else:
                 last_html = f'<div class="ex-last">{it["rx"]}</div>'
 
+            angle_badge = (
+                it["angle_lbl_bb"]
+                if cur_eq == "บาร์เบล" and it.get("angle_lbl_bb")
+                else it["angle_lbl"]
+            )
+            bb_tip_html = (
+                f'<div class="ex-eq-tip-bb">{it["eq_tip_bb"]}</div>'
+                if cur_eq == "บาร์เบล" and it.get("eq_tip_bb")
+                else ""
+            )
             warn_html = (
                 f'<div class="ex-eq-warn">{it["eq_warn_bb"]}</div>'
                 if cur_eq == "บาร์เบล" and it.get("eq_warn_bb")
@@ -709,12 +727,13 @@ with tab_today:
                     {last_html}
                   </div>
                   <div class="ex-badges">
-                    <span class="badge-ang">{it["angle_lbl"]}</span>
+                    <span class="badge-ang">{angle_badge}</span>
                     <span class="badge-tgt">{it["target"]}</span>
                     <span class="badge-rec">★ แนะนำ: {it["eq_rec"]}</span>
                     {up_badge}
                   </div>
                   <div class="ex-eq-tip">{it["eq_tip"]}</div>
+                  {bb_tip_html}
                   {warn_html}
                 </div>
                 """,
