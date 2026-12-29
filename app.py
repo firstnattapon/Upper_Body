@@ -906,7 +906,7 @@ with tab_3d:
 # TAB 3: Interactive 3D Learning Guide (Planes + Angles + Rule 90° + Cable)
 # ===========================================================================
 with tab_learn:
-    _embed_bio3d(init_cat="learn", hide_topbar=True, height=1060)
+    _embed_bio3d(init_cat="learn", hide_topbar=True, height=1280)
 
 # ===========================================================================
 # TAB 4: Statistics, Progression Chart & Excel CSV Export
