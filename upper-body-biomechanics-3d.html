@@ -225,6 +225,85 @@ main.studio{
 .grip-bar .eq{background:rgba(12,16,21,.55)}
 .grip-bar .eq button{padding:4px 10px;font-size:11.5px}
 
+/* Row Biomechanics Upgrade Controls (Scapula Lock vs Retract, >90° Red Zone, Posture Proof) */
+.row-bio{display:grid;gap:7px;margin:7px 0 9px}
+.row-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.row-modes button{
+  padding:7px 6px;border-radius:10px;text-align:center;
+  background:var(--surface-2);border:1.5px solid var(--border);
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.row-modes button:hover{background:var(--surface-3);border-color:var(--border-strong)}
+.row-modes button b{display:block;font-size:12px;font-weight:750;color:var(--text);line-height:1.25}
+.row-modes button small{display:block;font-size:10px;color:var(--muted);margin-top:1px;line-height:1.2}
+.row-modes button[data-rm=lats][aria-pressed=true]{
+  background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.62);
+}
+.row-modes button[data-rm=lats][aria-pressed=true] b{color:#6ee7b7}
+.row-modes button[data-rm=overstretch][aria-pressed=true]{
+  background:rgba(255,77,79,.16);border-color:rgba(255,77,79,.68);
+}
+.row-modes button[data-rm=overstretch][aria-pressed=true] b{color:#ff8a8a}
+.row-modes button[data-rm=upperback][aria-pressed=true]{
+  background:rgba(245,166,35,.16);border-color:rgba(245,166,35,.68);
+}
+.row-modes button[data-rm=upperback][aria-pressed=true] b{color:#ffca6b}
+.row-proof{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  padding:6px 9px;border-radius:10px;
+  background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.24);
+}
+.row-posture-btn{
+  padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;
+  background:rgba(99,102,241,.26);border:1px solid rgba(129,140,248,.52);color:#e0e7ff;
+  transition:background .14s ease,border-color .14s ease;
+}
+.row-posture-btn:hover{background:rgba(99,102,241,.40)}
+.row-posture-btn[aria-pressed=true]{
+  background:#6366f1;border-color:#a5b4fc;color:#ffffff;
+}
+.row-hud{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.row-pelvic{
+  font-size:11px;font-weight:650;color:#7dd3fc;
+  padding:3px 8px;border-radius:999px;
+  background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);
+}
+.row-ang-pill{
+  font-size:11.5px;font-weight:750;font-variant-numeric:tabular-nums;
+  padding:3px 9px;border-radius:999px;
+  background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;
+}
+.row-ang-pill.warn-red{
+  background:rgba(255,77,79,.2);border-color:rgba(255,77,79,.65);color:#ff9c9d;
+}
+.row-ang-pill.warn-amb{
+  background:rgba(245,166,35,.16);border-color:rgba(245,166,35,.48);color:#ffca6b;
+}
+.row-scrub{
+  display:flex;align-items:center;gap:8px;
+  padding:5px 9px;border-radius:10px;
+  background:rgba(12,16,21,.52);border:1px solid var(--border);
+}
+.row-scrub span{font-size:11px;color:var(--muted);white-space:nowrap}
+.row-scrub input[type=range]{flex:1;margin:0;height:20px}
+.row-spd-btn{
+  padding:3px 8px;border-radius:7px;font-size:11px;font-weight:750;
+  font-variant-numeric:tabular-nums;color:#7dd3fc;
+  background:var(--surface-2);border:1px solid var(--border-strong);white-space:nowrap;
+}
+.row-spd-btn:hover{border-color:#38bdf8;color:#fff}
+.row-over-alert{
+  padding:7px 11px;border-radius:10px;font-size:12px;font-weight:700;line-height:1.4;
+  background:rgba(220,38,38,.22);border:1px solid rgba(248,113,113,.62);color:#fecaca;
+}
+.row-key-list{
+  margin-top:9px;padding:9px 11px;border-radius:10px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);
+  display:grid;gap:4px;font-size:12.2px;color:#d6e1ec;line-height:1.45;
+}
+.row-key-list b{color:#ffca6b}
+
+
 /* Custom Range Slider */
 input[type=range]{
   -webkit-appearance:none;appearance:none;width:100%;height:26px;margin:0 0 8px;
@@ -1231,6 +1310,11 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
   .eq{width:100%}
   .grip-bar{padding:7px 8px}
   .grip-bar .eq{width:100%}
+  .row-modes button{padding:6px 4px}
+  .row-modes button b{font-size:11px}
+  .row-modes button small{font-size:9.5px}
+  .row-posture-btn{width:100%;text-align:center}
+  .row-hud{margin-left:0;width:100%;justify-content:space-between}
   .tabs button{padding:7px 2px}
   .tabs button b{font-size:13px}
   .tabs button small{font-size:10px}
@@ -1315,6 +1399,27 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
           <button id="gripSup" type="button" aria-pressed="false">หงายมือ (Supinated)</button>
         </div>
       </div>
+      <div class="row-bio hidden" id="rowBio" aria-label="โหมดชีวกลศาสตร์ท่า Row">
+        <div class="row-over-alert hidden" id="rowOverAlert" role="alert">⚠️ ยืดเกิน 90° = เลยระยะออกแรงดีที่สุดของปีก (แขนงัด/Length-Tension ลดลง)</div>
+        <div class="row-modes" id="rowModes" role="group" aria-label="แยกจุดหมุน ปีก vs หลังบน">
+          <button type="button" data-rm="lats" aria-pressed="true"><b>1. ปีก · ล็อคสะบัก</b><small>หมุนไหล่ · ROM 90°→0°</small></button>
+          <button type="button" data-rm="overstretch" aria-pressed="false"><b>2. ยืดเกิน (&gt;90°)</b><small>โซนแดง · เลยระยะปีก</small></button>
+          <button type="button" data-rm="upperback" aria-pressed="false"><b>3. หลังบน · บีบสะบัก</b><small>ศอกพ้นแนวลำตัว</small></button>
+        </div>
+        <div class="row-proof">
+          <button type="button" class="row-posture-btn" id="btnRowPosture" aria-pressed="false">📐 พิสูจน์มุม: ก้มตัว 55° ↔ ยืนตรง 0°</button>
+          <div class="row-hud">
+            <span class="row-pelvic">🔒 ล็อคสะโพก (Pelvic Lock)</span>
+            <span class="row-ang-pill" id="rowArmAng">แขนเทียบตัว: 45°</span>
+          </div>
+        </div>
+        <div class="row-scrub">
+          <span>ดึงสุด</span>
+          <input id="rowScrub" type="range" min="0" max="100" value="50" aria-label="ลากจังหวะดึง-ปล่อยบาร์">
+          <span>ปล่อยบาร์</span>
+          <button type="button" class="row-spd-btn" id="btnRowSpd" title="สลับความเร็ว">1.0x</button>
+        </div>
+      </div>
       <input id="a" type="range" min="0" max="120" step="5" value="45">
       <div class="tabs" id="angTabs" aria-label="มุมแนะนำ"></div>
     </div>
@@ -1344,6 +1449,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
       </div>
       <div id="bars"></div>
       <p id="tip"></p>
+      <div id="rowKeyCard" class="row-key-list hidden"></div>
       <div id="warnBox" class="warn" role="alert"></div>
     </section>
 
@@ -1809,6 +1915,94 @@ const learnMotionArrow=new T.ArrowHelper(new T.Vector3(0,1,0),new T.Vector3(),.3
 learnMotionArrow.visible=false;
 learnGroup.add(learnMotionArrow);
 
+// 7. Row Biomechanics 3D Props (Pelvic Lock Ring, Animated Scapulae, Pivot Rings & 0°-90°-135° Sagittal Protractor)
+const pelvicLockRing=new T.Mesh(
+  new T.TorusGeometry(.30,.011,12,40),
+  new T.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.58})
+);
+pelvicLockRing.rotation.x=Math.PI/2;
+pelvicLockRing.scale.set(1.02,.72,1);
+pelvicLockRing.position.set(0,.87,0);
+pelvicLockRing.visible=false;
+sc.add(pelvicLockRing);
+
+const rowBio3D=new T.Group();
+rowBio3D.visible=false;
+G.add(rowBio3D);
+
+// Anatomical Scapula Wing Plates on Upper Back (lock still in Lats mode, retract inward in Upper Back mode)
+const scapMat=new T.MeshStandardMaterial({color:0xe2e8f0,roughness:.38,metalness:.12});
+const scapShape=new T.Shape();
+scapShape.moveTo(0,.10);
+scapShape.lineTo(.11,.06);
+scapShape.lineTo(.03,-.11);
+scapShape.lineTo(-.04,-.06);
+scapShape.closePath();
+const scapGeo=new T.ExtrudeGeometry(scapShape,{depth:.018,bevelEnabled:true,bevelThickness:.006,bevelSize:.006,bevelSegments:2});
+const rowScapulae=[-1,1].map(side=>{
+  const m=new T.Mesh(scapGeo,scapMat);
+  m.scale.x=side;
+  m.position.set(side*.155,.57,-.205);
+  m.rotation.set(.10,side*-.22,side*.08);
+  rowBio3D.add(m);
+  return {side,mesh:m};
+});
+
+// Joint Pivot Indicator Rings: Emerald/Red at Glenohumeral (Lats) vs Amber at Scapulothoracic (Upper Back)
+const rowPivotShoulderMat=new T.MeshBasicMaterial({color:0x34d399,transparent:true,opacity:.88});
+const rowPivotShoulders=[-1,1].map(side=>{
+  const r=new T.Mesh(new T.TorusGeometry(.135,.011,12,32),rowPivotShoulderMat);
+  r.rotation.y=Math.PI/2;
+  r.position.set(side*.415,.65,0);
+  rowBio3D.add(r);
+  return r;
+});
+const rowPivotScapMat=new T.MeshBasicMaterial({color:0xfbbf24,transparent:true,opacity:.90});
+const rowPivotScapulae=[-1,1].map(side=>{
+  const r=new T.Mesh(new T.TorusGeometry(.115,.011,12,32),rowPivotScapMat);
+  r.position.set(side*.165,.57,-.232);
+  rowBio3D.add(r);
+  return r;
+});
+
+// Torso-Mounted Sagittal Protractor at Right Shoulder (rotates seamlessly with G during 55° <-> 0° Posture Proof!)
+const rowProtractor=new T.Group();
+rowProtractor.position.set(.47,.65,0);
+rowBio3D.add(rowProtractor);
+
+function mkSagSector(startDeg,endDeg,radius,col,op){
+  const seg=24,tri=[];
+  for(let i=0;i<seg;i++){
+    const a0=(startDeg+(endDeg-startDeg)*(i/seg))*Math.PI/180;
+    const a1=(startDeg+(endDeg-startDeg)*((i+1)/seg))*Math.PI/180;
+    tri.push(0,0,0, 0,-Math.cos(a0)*radius,Math.sin(a0)*radius, 0,-Math.cos(a1)*radius,Math.sin(a1)*radius);
+  }
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(tri,3));
+  const matSec=new T.MeshBasicMaterial({color:col,transparent:true,opacity:op,side:T.DoubleSide,depthWrite:false});
+  return new T.Mesh(geo,matSec);
+}
+const rowSecGreen=mkSagSector(0,90,.54,0x34d399,.22);
+const rowSecRed=mkSagSector(90,135,.54,0xff4d4f,.34);
+const rowSecAmber=mkSagSector(-28,0,.50,0xfbbf24,.28);
+const rowLine0=new T.Line(
+  new T.BufferGeometry().setFromPoints([v([0,0,0]),v([0,-.58,0])]),
+  new T.LineBasicMaterial({color:0x94a3b8,transparent:true,opacity:.75})
+);
+const rowLine90=new T.Line(
+  new T.BufferGeometry().setFromPoints([v([0,0,0]),v([0,0,.60])]),
+  new T.LineBasicMaterial({color:0x6ee7b7})
+);
+const rowArmRayMat=new T.LineBasicMaterial({color:0x34d399});
+const rowArmRay=new T.Line(
+  new T.BufferGeometry().setFromPoints([v([0,0,0]),v([0,-.54,0])]),
+  rowArmRayMat
+);
+const row90Lbl=mk3DLabel('90° สุดระยะปีก','#34d399','#6ee7b7');
+row90Lbl.scale.set(.58,.125,1);
+row90Lbl.position.set(.05,.04,.64);
+rowProtractor.add(rowSecGreen,rowSecRed,rowSecAmber,rowLine0,rowLine90,rowArmRay,row90Lbl);
+
 // Category & Exercise Database
 const CATS=[
   {id:'back',name:'หลัง / ปีก',sub:'Row + Shrug',exercises:['row','shrug']},
@@ -1831,46 +2025,70 @@ const interp=(xs,ys,d)=>{
   return ys[0];
 };
 
+const ROW_MODES={
+  lats:{
+    title:'โหมด 1 · โดนปีก (Lats 90° → 0° · ล็อคสะบัก)',
+    pivot:'ข้อต่อหัวไหล่ (Glenohumeral) — ล็อคสะบักให้นิ่ง + ล็อคสะโพก',
+    bar:'ลากโค้งเข้าหาสะโพก / ท้องน้อย (ศอกแนบชิดลำตัว)',
+    rom:'90° → 0° (ไม่ปล่อยบาร์เลย 90° ไปด้านหน้า และหยุดศอกที่แนวลำตัว)',
+    tqStop:'<b>จุดหยุดแนะนำ (ปีก · ล็อคสะบัก):</b> คุม ROM ช่วง <b>90° → 0°</b> ลากบาร์โค้งเข้าสะโพก/ท้องน้อย หยุดศอกระดับแนวลำตัว ไม่ปล่อยบาร์เลย 90° ไปด้านหน้า'
+  },
+  overstretch:{
+    title:'โหมด 2 · ยืดเกิน (>90° โซนแดง · เลยระยะปีก)',
+    pivot:'ข้อต่อหัวไหล่ — ปล่อยบาร์หลุดไปด้านหน้าเกิน 90° (115°–125°)',
+    bar:'บาร์ลอยหลุดเข้าโซนแดงด้านหน้า (แขนงัด/Length-Tension ปีกลดลง)',
+    rom:'เลยระยะออกแรงปีก — กดปุ่ม "พิสูจน์มุม: ก้มตัว ↔ ยืนตรง" เพื่อเห็นชัดทันที!',
+    tqStop:'<b>ข้อควรระวัง (โซนแดง &gt;90°):</b> การปล่อยบาร์เลยมุมฉาก 90° เทียบลำตัวทำให้เลยช่วงแขนงัดดีที่สุดของปีก ลองกด <b>ยืนตัวตรง 0°</b> จะเห็นว่าแขนชูเลยระดับไหล่ไปแล้ว'
+  },
+  upperback:{
+    title:'โหมด 3 · หลังบน (Upper Back · บีบสะบัก · ศอกพ้นแนว)',
+    pivot:'ข้อต่อสะบัก (Scapulothoracic) — เปิดสะบักแล้วบีบเข้าหากัน',
+    bar:'กางศอกเล็กน้อย–กว้าง (45°–90°) ดึงบาร์สูงขึ้นหาอกล่าง / ลิ้นปี่',
+    rom:'ดึงจนศอกพ้นแนวลำตัวไปด้านหลังพร้อมบีบสะบัก (คุมไหล่ไม่ให้ห่อคว่ำ)',
+    tqStop:'<b>จุดหยุดแนะนำ (หลังบน · บีบสะบัก):</b> ดึงศอก<b>พ้นแนวลำตัวไปด้านหลัง</b>พร้อมบีบสะบักเข้าหากันค้าง 1 วิ (กดมุมกล้อง "หลัง" เพื่อดูสะบักขยับชัดๆ)'
+  }
+};
+
 const EXERCISES={
   row:{
     cat:'back',
-    short:'Bent-Over Row 45°',
-    sub:'ปีก / กลางหลัง / หลังบน',
-    title:'ยืนโน้ม 45° · ดัมเบล / บาร์เบล<br><em>แรง g ดึงลง · กางศอกมุมไหนได้มัดไหน</em>',
-    badge:'หลัง · Bent-Over Row 45°',
-    guideTitle:'เข้าใจ "มุมศอก" ใน 10 วินาที',
-    guideLead:'<b>มุม = ระยะที่ต้นแขนกางห่างจากลำตัว ตอนดึงสุด</b> (ดูเส้นโค้งสีส้มใต้รักแร้ใน 3D)',
+    short:'Bent-Over Row 55°',
+    sub:'ปีก (ล็อคสะบัก) vs หลังบน',
+    title:'ยืนโน้ม 55° · บาร์เบล / ดัมเบล<br><em>ล็อคสะโพก · แยกจุดหมุน ปีก (90°→0°) vs หลังบน (บีบสะบัก)</em>',
+    badge:'หลัง · Bent-Over Row 55°',
+    guideTitle:'เข้าใจ “ปีก vs หลังบน” ใน 10 วินาที',
+    guideLead:'<b>แยกด้วย 3 อย่าง:</b> จุดหมุน (หัวไหล่ vs สะบัก) + ระยะ ROM (90°→0° vs ศอกพ้นแนว) + มุมกางศอก',
     km:[
-      '<b>0° (ศอกแนบตัว):</b> ดึงลงหาสะโพก → เน้น <b>ปีก (Lats)</b> (ถ้าใช้บาร์เบล ลองสลับเป็น <b>หงายมือ Supinated</b> ช่วยล็อกศอกแนบตัว)',
-      '<b>45° (กางครึ่งทาง):</b> ดึงเข้าชายโครง → สมดุล <b>กลางหลัง + Rhomboids</b>',
-      '<b>90° (ศอกกางออกข้าง):</b> ต้นแขนตั้งฉากลำตัว → เน้น <b>หลังบน + ไหล่หลัง</b>',
-      '<b>120° (กางสูงเฉียงขึ้น):</b> ยกศอกเฉียงขึ้นเหนือแนวไหล่ → โฟกัส <b>ไหล่หลัง + หมุนไหล่</b> (ใช้ดัมเบลเบา)'
+      '<b>🔒 ล็อคสะโพก (Pelvic Lock):</b> พับสะโพกโน้มตัว ~55° ล็อคแกนกลางนิ่ง ไม่ยืดหลังโกงแรง',
+      '<b>🎯 โหมด 1 ปีก (0° · ล็อคสะบัก):</b> หมุนเฉพาะข้อไหล่ ลากบาร์โค้งเข้าสะโพก/ท้องน้อย ช่วง <b>90° → 0°</b> ไม่ปล่อยเลย 90° (บาร์เบลแนะนำ <b>หงายมือ Supinated</b>)',
+      '<b>⚠️ โหมด 2 ยืดเกิน (&gt;90° โซนแดง):</b> ปล่อยบาร์เลย 90° ไปด้านหน้า = เลยช่วงแขนงัดดีที่สุดของปีก (กด <b>ยืนตัวตรง</b> เพื่อพิสูจน์มุม!)',
+      '<b>🔥 โหมด 3 หลังบน (45°–90° · บีบสะบัก):</b> กางศอกเล็กน้อย–กว้าง ดึงเข้าอกล่าง/ลิ้นปี่จน <b>ศอกพ้นแนวลำตัว</b> พร้อมบีบสะบักเข้าหากัน (120° ใช้ดัมเบลเบาเน้นไหล่หลัง)'
     ],
-    guideRule:'จำง่ายๆ: <b>ยิ่งกางศอกกว้าง = ยิ่งหนีปีก ไปหาหลังบนและไหล่หลัง</b>',
-    gravHtml:`<p><span style="color:#ff5d5d">ลูกศรแดง</span> = น้ำหนักอุปกรณ์ ชี้ลงพื้นเสมอ เมื่อลำตัวเอียง 45° แรงนี้แยกเป็น<br>
-      • <b>71%</b> ตั้งฉากกับลำตัว: ต้านการพายเข้าหาตัว<br>
-      • <b>71%</b> ตามแนวลำตัวลงหาสะโพก: Trapezius บนช่วยพยุง</p>
-      <p class="note">(cos 45° = sin 45° = 0.71 เป็นการแยกเวกเตอร์ จึงรวมกันเกิน 100% ได้)</p>`,
+    guideRule:'จำง่ายๆ: <b>ปีก = ล็อคสะบัก + ศอกแนบตัว 90°→0°</b> · <b>หลังบน = กางศอก 45°–90° + บีบสะบักศอกพ้นลำตัว</b>',
+    gravHtml:`<p><span style="color:#ff5d5d">ลูกศรแดง</span> = น้ำหนักอุปกรณ์ ชี้ลงพื้นเสมอ เมื่อโน้มตัว <b>55°</b> พร้อม <b>Pelvic Lock</b> แรงนี้แยกเป็น<br>
+      • <b>82%</b> ตั้งฉากกับลำตัว: ต้านการดึงพายเข้าหาตัวโดยตรง (sin 55° = 0.82)<br>
+      • <b>57%</b> ตามแนวลำตัวลงหาสะโพก: แกนกลางและ Trapezius ช่วยพยุง (cos 55° = 0.57)</p>
+      <p class="note">ลองกดปุ่ม <b>📐 พิสูจน์มุม: ก้มตัว 55° ↔ ยืนตรง 0°</b> จะเห็นว่ามุมข้อไหล่เทียบลำตัว (0°–90°–122°) เป็นมุมเดียวกันเป๊ะ!</p>`,
     hasBB:true,
     hasGrip:true,
     eqText:{
-      db:['ดัมเบล: แต่ละข้างขยับอิสระ','• หมุนข้อมือและปรับทางศอกได้อิสระตามสรีระไหล่<br>• ดึงศอกเลยลำตัวได้ และเล่นมุม 120° ไหล่หลังได้ปลอดภัยกว่า<br>• เล่นทีละข้างและเอามือยันม้าได้ ช่วยลดภาระหลังล่าง'],
-      bb:['บาร์เบล · จับคว่ำมือ (Pronated — นิ้วโป้งชี้เข้าใน)','• ระยะจับคงที่ ตั้งก่อนยก (0° กว้างเท่าไหล่ · 90° กว้างกว่าไหล่มาก เหมาะกับหลังบน+ไหล่หลัง)<br>• คานชนลำตัวแล้วดึงต่อไม่ได้ และไม่เหมาะกับมุม 120°<br>• เพิ่มน้ำหนักง่าย แต่ต้องคุมหลังล่างมากขึ้นเมื่อน้ำหนักมาก · หากเล่นมุม <b>0° เน้นปีก</b> แนะนำลองสลับเป็น <b>หงายมือ (Supinated)</b> ด้านบนเพื่อช่วยล็อกศอกแนบตัว'],
-      bbSup:['บาร์เบล · จับหงายมือ (Supinated / Underhand — นิ้วโป้งชี้ออกนอก)','• <b>ล็อกศอกแนบตัว 0° อัตโนมัติ:</b> หงายมือช่วยหมุนไหล่เปิด (External Rotation) ทำให้ดึงแบบ Pure Shoulder Extension โค้งเข้าหา <b>สะดือ/ท้องน้อย</b> โดนปีก (Lats) ชัดกว่าจับคว่ำ<br>• <b>หน้าแขน (Biceps) ช่วยดึงสูงขึ้น:</b> โหลดน้ำหนักรวมได้หนักกว่าจับคว่ำ แต่ให้คิดถึง <b>"กดไหล่ลง + ดึงศอกหาสะโพก"</b> ไม่เกร็งมือดึงนำ<br>• <b>ถนอมข้อมือ &amp; เอ็น Biceps:</b> จับกว้างเท่าหัวไหล่ (หรือกว้างกว่า 1–2 นิ้ว / ใช้ EZ-Bar จะสบายข้อมือมาก) และ<b>คุมลงช้าห้ามกระชากแขนเหยียดสุด</b><br>• <b>ผลต่อตารางกลุ่ม B:</b> หน้าแขนจะล้าล่วงหน้าก่อนท่า Curl และหากเล่นต่อกับ Row 90° บาร์เบล ควรพักหลังล่างให้พอ']
+      db:['ดัมเบล: แต่ละข้างขยับอิสระ','• หมุนข้อมือและปรับทางศอกได้อิสระตามสรีระไหล่<br>• ดึงศอกเฉียดสะโพกได้ไม่ติดหน้าท้อง และเล่นมุม 120° ไหล่หลังได้ปลอดภัยกว่า<br>• เล่นทีละข้างเอามือยันม้าได้ ช่วยลดภาระหลังล่าง'],
+      bb:['บาร์เบล · จับคว่ำมือ (Pronated — นิ้วโป้งชี้เข้าใน)','• ระยะจับคงที่ ตั้งก่อนยก (0° กว้างเท่าไหล่ · 45°–90° กว้างกว่าไหล่ เหมาะกับโหมดหลังบน+บีบสะบัก)<br>• ใช้แนวคานคุมสมมาตรซ้าย–ขวาได้ดี เหมาะสำหรับโหมดหลังบนดึงเข้าอกล่าง/ลิ้นปี่<br>• หากเล่นโหมด <b>1: ปีก (0° ล็อคสะบัก)</b> แนะนำลองสลับเป็น <b>หงายมือ (Supinated)</b> เพื่อช่วยล็อกศอกแนบตัว'],
+      bbSup:['บาร์เบล · จับหงายมือ (Supinated / Underhand — นิ้วโป้งชี้ออกนอก)','• <b>ล็อกศอกแนบตัว 0° อัตโนมัติ:</b> หงายมือช่วยหมุนไหล่เปิด (External Rotation) + ล็อคสะบักง่ายขึ้น ลากโค้งเข้าหา <b>สะโพก/ท้องน้อย</b> ช่วง 90°→0° โดนปีก (Lats) เต็มๆ<br>• <b>หน้าแขน (Biceps) ช่วยดึงสูงขึ้น:</b> โหลดน้ำหนักรวมได้หนักกว่าจับคว่ำ แต่ให้คิดถึง <b>"กดไหล่ลง + ล็อคสะบัก + ดึงศอกหาสะโพก"</b><br>• <b>ถนอมข้อมือ &amp; เอ็น Biceps:</b> จับกว้างเท่าหัวไหล่ (หรือกว้างกว่า 1–2 นิ้ว / ใช้ EZ-Bar จะสบายข้อมือมาก) และ<b>คุมลงช้าห้ามกระชากแขนสุด</b><br>• <b>ผลต่อตารางกลุ่ม B:</b> หน้าแขนจะล้าล่วงหน้าก่อนท่า Curl และหากเล่นต่อกับ Row หลังบน ควรพักหลังล่างให้พอ']
     },
     bbCompare:{
-      left:{title:'คว่ำมือ (Pronated)',sub:'นิ้วโป้งเข้าใน · เหมาะ 45°–90°'},
-      right:{title:'หงายมือ (Supinated) ★ 0°',sub:'นิ้วโป้งออกนอก · ล็อกศอกเน้นปีก'},
+      left:{title:'คว่ำมือ (Pronated)',sub:'นิ้วโป้งเข้าใน · เหมาะ 45°–90° หลังบน'},
+      right:{title:'หงายมือ (Supinated) ★ 0°',sub:'นิ้วโป้งออกนอก · ล็อกศอก+สะบักเน้นปีก'},
       rows:[
         {
-          label:'1. ตำแหน่งข้อศอก',
-          left:'<b>กางได้อิสระ 45°–90°</b>เหมาะกับกลางหลังและหลังบน+ไหล่หลัง',
-          right:'<b>ล็อกศอกแนบตัว 0° อัตโนมัติ</b>ข้อไหล่หมุนเปิด ตรงแนวใยปีก (Lats)'
+          label:'1. ตำแหน่งข้อศอก & สะบัก',
+          left:'<b>กาง 45°–90° + บีบสะบัก</b>เหมาะกับโหมดหลังบน ดึงศอกพ้นแนวลำตัว',
+          right:'<b>ล็อกศอก 0° + ล็อคสะบักนิ่ง</b>ข้อไหล่หมุนเปิด ตรงแนวใยปีก (Lats)'
         },
         {
-          label:'2. แนวทางดึงคาน',
-          left:'<b>ดึงเข้าชายโครง / อกล่าง</b>ตามความกว้างการจับและมุมศอก',
-          right:'<b>ดึงโค้งเข้าท้องน้อย / สะดือ</b>คานแตะลำตัวพอดีเป็นตัวหยุดอัตโนมัติ'
+          label:'2. แนวทางดึงคาน & ROM',
+          left:'<b>ดึงเข้าอกล่าง / ลิ้นปี่</b>บีบสะบักสุดให้ศอกพ้นแนวลำตัว',
+          right:'<b>ลากโค้งเข้าท้องน้อย / สะโพก</b>คุมช่วง 90° → 0° ไม่ปล่อยเลย 90°'
         },
         {
           label:'3. หน้าแขน (Biceps)',
@@ -1884,73 +2102,114 @@ const EXERCISES={
         }
       ]
     },
-    min:0,max:120,step:5,def:45,
-    sliderLbl:'มุมต้นแขนห่างจากลำตัว',
-    tabs:[[0,'ปีก'],[45,'กลางหลัง'],[90,'หลังบน'],[120,'ไหล่หลัง']],
+    min:0,max:120,step:5,def:0,
+    sliderLbl:'มุมกางศอกห่างจากลำตัว',
+    tabs:[[0,'ปีก'],[45,'หลังบน 45°'],[90,'หลังบน 90°'],[120,'ไหล่หลัง']],
     xs:[0,45,90,120],
     muscles:[
-      ['rear_delt',[1,2,3,3]],
-      ['mid_traps',[2,3,3,2]],
-      ['rhomboids',[3,3,2,1.5]],
-      ['rotator_cuff',[1,1.5,2,3]],
-      ['lats',[3,2,1,.5]],
-      ['upper_traps',[2,2,2,2.5]],
-      ['lower_back',[3,3,3,3]],
+      ['lats',[3,1.8,1,.5]],
+      ['mid_traps',[1.2,3,3,2]],
+      ['rhomboids',[1.2,3,2.8,1.5]],
+      ['rear_delt',[1.1,2.2,3,3]],
+      ['rotator_cuff',[1,1.6,2.2,3]],
+      ['upper_traps',[1.5,2,2.2,2.5]],
+      ['lower_back',[3,3,3,3],'หลังล่าง / ล็อคสะโพก'],
       ['biceps',[1.5,1.4,1.2,1.0],'หน้าแขน (Biceps)']
     ],
-    muscleVals:(mId,vals,isBB,grip)=>{
-      if(!isBB)return vals;
+    muscleVals:(mId,vals,isBB,grip,mode)=>{
+      let out=vals;
+      if(mode==='overstretch'){
+        if(mId==='lats')return [1.7,1.4,1.0,.5];
+        if(mId==='upper_traps')return [2.4,2.4,2.4,2.6];
+        if(mId==='mid_traps')return [1.4,2.0,2.2,1.8];
+        if(mId==='rhomboids')return [1.4,2.0,2.0,1.4];
+      }else if(mode==='lats'){
+        if(mId==='mid_traps')return [1.1,1.6,2.0,1.6];
+        if(mId==='rhomboids')return [1.1,1.6,1.8,1.4];
+      }else if(mode==='upperback'){
+        if(mId==='mid_traps')return [2.8,3.0,3.0,2.2];
+        if(mId==='rhomboids')return [2.8,3.0,3.0,1.8];
+        if(mId==='lats')return [1.6,1.4,1.0,.5];
+      }
+      if(!isBB)return out;
       if(grip==='sup'){
         if(mId==='biceps')return [2.7,2.4,2.0,1.6];
-        if(mId==='lats')return [3.0,2.3,1.0,.5];
+        if(mId==='lats'&&mode!=='overstretch')return mode==='upperback'?[1.8,1.6,1.0,.5]:[3.0,2.3,1.0,.5];
       }else if(mId==='biceps'){
         return [1.1,1.1,1.0,.9];
       }
-      return vals;
+      return out;
     },
-    muscleLbl:(mId,baseLbl,isBB,grip)=>{
+    muscleLbl:(mId,baseLbl,isBB,grip,mode)=>{
       if(mId==='biceps'&&isBB&&grip==='sup')return 'หน้าแขน (Biceps · หงายมือช่วยดึง)';
+      if(mId==='lats'&&mode==='overstretch')return 'ปีก (Lats · แขนงัดลดลงเมื่อ >90°)';
+      if(mId==='mid_traps'&&mode==='lats')return 'Trapezius กลาง (ล็อคสะบักให้นิ่ง)';
+      if(mId==='rhomboids'&&mode==='lats')return 'Rhomboids (ล็อคสะบักให้นิ่ง)';
       return baseLbl;
     },
-    pauseLbl:'ค้างตอนดึงสุด',
+    pauseLbl:'ค้างจุดสำคัญ',
     pauseT:1,
     tqLbl:'แรงบิดที่ไหล่ตอนนี้',
-    tqNote:'คิดจากระยะแนวราบจากไหล่ถึงมือ ช่วงแขนห้อยตรงแรงต้านต่ำ และพุ่งแตะ 100% พอดีตอนดึงศอกถึงแนวลำตัว/หัวไหล่',
-    tqStop:'<b>จุดหยุดแนะนำ (ไม่เลยจุด 100%):</b> ดึงศอกถึงแนวลำตัว/ระดับหัวไหล่แล้วบีบสะบักค้าง 1 วิ — ไม่เหวี่ยงศอกสูงเลยแนวหลังจนแรงบิดตกและข้อไหล่หมุนคว่ำ',
-    cam:{yaw:.55,pitch:.52,r:4.5,ty:1.05,tz:.18},
-    info:(d,bb,grip)=>{
+    tqNote:'คิดจากระยะแนวราบจากไหล่ถึงมือ พร้อมตรวจมุมแขนเทียบลำตัว 0°–90° (ปีก) vs >90° (โซนแดง) และสะบัก (หลังบน)',
+    tqStop:ROW_MODES.lats.tqStop,
+    cam:{yaw:.72,pitch:.36,r:4.45,ty:1.08,tz:.22},
+    info:(d,bb,grip,mode)=>{
       const k=d<30?0:d<70?1:d<105?2:3;
+      if(mode==='overstretch'){
+        return {
+          t:'⚠️ โหมด 2: ยืดเกิน (>90° โซนแดง) — เลยระยะออกแรงปีก',
+          tip:'เมื่อปล่อยบาร์หลุดไปด้านหน้าเกิน 90° (115°–125° เทียบลำตัว) แขนงัดของปีกจะลดลง ลองกดปุ่ม "📐 พิสูจน์มุม: ก้มตัว 55° ↔ ยืนตรง 0°" เพื่อดูว่าแขนชูเลยระดับไหล่ไปแล้ว!',
+          warn:'⚠️ <b>โซนแดง (&gt;90°):</b> แนะนำหยุดปล่อยบาร์ไม่เกินมุมฉาก 90° เทียบลำตัว (กดกลับไป <b>โหมด 1: ปีก · ล็อคสะบัก</b> เพื่อดูช่วงทอง 90° → 0°)'
+        };
+      }
       if(bb&&grip==='sup'){
         return {
           t:[
-            '0° ศอกแนบตัว · บาร์เบลหงายมือ: เน้นปีก (Lats) + หน้าแขนช่วย',
-            '45° ครึ่งทาง · บาร์เบลหงายมือ: ปีก + กลางหลัง + หน้าแขน',
+            '0° ศอกแนบตัว · บาร์เบลหงายมือ (ล็อคสะบัก 90°→0°): เน้นปีกเต็มๆ',
+            '45° กางเล็กน้อย · บาร์เบลหงายมือ: ปีก + หลังบน + หน้าแขน',
             '90° กางศอกกว้าง · บาร์เบลหงายมือ (ไม่แนะนำ)',
             '120° กางสูง · บาร์เบลหงายมือ (หลีกเลี่ยง)'
           ][k],
           tip:[
-            'หงายมือช่วยหมุนไหล่เปิดและล็อกศอกแนบตัว 0° อัตโนมัติ — จับกว้างเท่าไหล่ กดไหล่ลง ดึงคานโค้งเข้าหาท้องน้อย/สะดือ (ไม่ใช่ดึงขึ้นหาอก) ค้างบีบปีก 1 วิ',
-            'ดึงเข้าหาชายโครงล่าง–สะดือ ได้ทั้งปีก กลางหลัง และแรงช่วยจากหน้าแขน (หากต้องการล็อกศอกเน้นปีกเต็มที่ แนะนำปรับมุมมาที่ 0° ศอกแนบตัว)',
-            'การกางศอกกว้าง 90° ไม่เข้ากับการจับหงายมือ เพราะบิดข้อมือและข้อไหล่ฝืนสรีระ แนะนำสลับเป็น "คว่ำมือ (Pronated)" สำหรับ 90° หรือปรับมาที่ 0° หากต้องการจับหงายมือ',
-            'มุม 120° กับบาร์เบลหงายมือบิดข้อมือและข้อไหล่หนักมาก แนะนำเปลี่ยนเป็นดัมเบลน้ำหนักเบาสำหรับ 120° หรือปรับมาที่ 0° หากใช้บาร์เบลหงายมือ'
+            'ล็อคสะโพก + ล็อคสะบักให้นิ่ง หงายมือช่วยหมุนไหล่เปิดล็อกศอกแนบตัว 0° ลากคานโค้งเข้าท้องน้อย/สะโพกในช่วง 90°→0° ค้างบีบปีก 1 วิ',
+            'ดึงเข้าหาชายโครงล่าง–ลิ้นปี่ ได้ทั้งปีก หลังบน และหน้าแขนช่วย (ถ้าเน้นปีกล้วนให้กลับไปโหมด 1 · 0° ศอกแนบตัว)',
+            'การกางศอกกว้าง 90° ไม่เข้ากับการจับหงายมือ เพราะบิดข้อมือและข้อไหล่ฝืนสรีระ แนะนำสลับเป็น "คว่ำมือ (Pronated)" สำหรับโหมดหลังบน',
+            'มุม 120° กับบาร์เบลหงายมือบิดข้อมือและข้อไหล่หนักมาก แนะนำเปลี่ยนเป็นดัมเบลน้ำหนักเบาสำหรับ 120°'
           ][k],
           warn:[
-            '💡 <b>ทิปบาร์เบลหงายมือ 0°:</b> จับกว้างเท่าหัวไหล่หรือกว้างกว่า 1–2 นิ้ว (หากมี EZ-Bar จะสบายข้อมือขึ้นมาก) และ<b>คุมจังหวะลงช้าๆ ห้ามกระชากหรือปล่อยแขนตกสุด</b> เพื่อถนอมข้อมือ ข้อศอกด้านใน และเอ็น Biceps',
-            '💡 <b>ทิปบาร์เบลหงายมือ:</b> มุมที่คุ้มและสบายข้อมือที่สุดของการจับหงายมือคือ <b>0° ศอกแนบตัว</b> — จับกว้างเท่าหัวไหล่และคุมลงช้าห้ามกระตุกแขนสุดเพื่อถนอมข้อมือและเอ็น Biceps',
-            '⚠️ <b>ไม่แนะนำจับหงายมือที่มุม 90°:</b> คานตรงบังคับข้อมือหงายสุดขณะศอกกางกว้าง ทำให้ตึงข้อมือและข้อศอกด้านในสูง — แนะนำสลับเป็น <b>คว่ำมือ (Pronated)</b> สำหรับหลังบน 90° หรือปรับมาที่ <b>0° ศอกแนบตัว</b> เพื่อเน้นปีกแทนครับ',
-            '⚠️ <b>หลีกเลี่ยงมุม 120° กับบาร์เบลหงายมือ:</b> เสี่ยงเจ็บข้อมือ ข้อศอกด้านใน และไหล่ขัดสูงมาก — สำหรับ 120° ให้ใช้ <b>ดัมเบลน้ำหนักเบา</b> ส่วนบาร์เบลหงายมือแนะนำใช้ที่ <b>0° ศอกแนบตัว</b> เท่านั้น'
+            '💡 <b>ทิปบาร์เบลหงายมือ 0° (ปีก):</b> จับกว้างเท่าไหล่ ล็อคสะบักให้นิ่ง และ<b>คุมจังหวะลงช้าไม่เกิน 90° ห้ามกระชากแขนสุด</b> เพื่อถนอมข้อมือ ข้อศอกด้านใน และเอ็น Biceps',
+            '💡 <b>ทิปบาร์เบลหงายมือ:</b> มุมที่คุ้มและสบายข้อมือที่สุดของการจับหงายมือคือ <b>โหมด 1 (0° ศอกแนบตัว)</b> — คุมลงช้าห้ามกระตุกแขนสุด',
+            '⚠️ <b>ไม่แนะนำจับหงายมือที่มุม 90°:</b> แนะนำสลับเป็น <b>คว่ำมือ (Pronated)</b> สำหรับโหมด 3 หลังบน (บีบสะบัก) แทนครับ',
+            '⚠️ <b>หลีกเลี่ยงมุม 120° กับบาร์เบลหงายมือ:</b> เสี่ยงเจ็บข้อมือและไหล่ขัด — ใช้ <b>ดัมเบลน้ำหนักเบา</b> แทน'
           ][k]
         };
       }
+      if(mode==='upperback'){
+        return {
+          t:[
+            'หลังบน · บีบสะบัก (ศอกแคบ): ดึงพ้นแนวลำตัว',
+            '45° กางศอกเล็กน้อย · โหมดหลังบน (บีบสะบัก + ศอกพ้นแนว)',
+            '90° กางศอกกว้าง · โหมดหลังบน + ไหล่หลัง (บีบสะบัก)',
+            '120° กางสูง · โฟกัสไหล่หลัง + หมุนไหล่'
+          ][k],
+          tip:[
+            'เปิดสะบักแล้วดึงศอกพ้นแนวลำตัวพร้อมบีบสะบักเข้าหากัน (ลองกางศอกเล็กน้อย 45°–60° จะดึงเข้าอกล่าง/ลิ้นปี่ได้เต็มกว่า)',
+            'กางศอกเล็กน้อย (45°) ถนอมข้อไหล่ ล็อคสะโพกแล้วดึงบาร์สูงขึ้นหาอกล่าง/ลิ้นปี่จนศอกพ้นแนวลำตัว พร้อมบีบสะบักเข้าหากันเต็มๆ',
+            'กางศอก 90° ดึงหาอกล่างจนศอกพ้นแนวลำตัว บีบสะบักค้าง 1 วิ คุมหัวไหล่ไม่ให้ยักหรือห่อคว่ำ ได้หลังบน+ไหล่หลังเต็มพิกัด',
+            'กางศอกเฉียงสูง 120° (High-angle Rear Delt Row) ใช้ดัมเบลน้ำหนักเบา หมุนนิ้วโป้งชี้ออกเล็กน้อยกันไหล่ขัด'
+          ][k],
+          warn:(bb&&d>=105)?'⚠️ <b>ข้อควรระวังมุม 120° กับบาร์เบล:</b> มือถูกล็อกเสี่ยงไหล่ขัด (Impingement) แนะนำเปลี่ยนเป็น <b>ดัมเบลน้ำหนักเบา</b> หรือเคเบิลแทน':''
+        };
+      }
       return {
-        t:['0° ศอกแนบตัว: เน้นปีก (Lats)','45° ครึ่งทาง: เน้นกลางหลัง','90° กางศอกกว้าง: หลังบน + ไหล่หลัง','120° กางสูง: โฟกัสไหล่หลัง + หมุนไหล่'][k],
+        t:['0° โหมดปีก (Lats 90°→0° · ล็อคสะบัก)','45° กางเล็กน้อย: หลังบน + กลางหลัง','90° กางศอกกว้าง: หลังบน + ไหล่หลัง','120° กางสูง: โฟกัสไหล่หลัง + หมุนไหล่'][k],
         tip:[
-          'ดึงมือไปหาสะโพก ศอกเฉียดลำตัว เน้นการเหยียดไหล่ (Shoulder extension)',
-          'ดึงเข้าหาชายโครง บีบสะบักเข้าหากัน เป็นมุมที่สมดุลและปลอดภัย แนะนำเริ่มที่มุมนี้',
-          'กางศอกออกข้างตั้งฉากลำตัว ดึงขึ้นหาอกช่วงล่าง ใช้น้ำหนักเบาลง อย่ายักไหล่',
-          'กางศอกเฉียงขึ้นเหนือแนวไหล่เล็กน้อย (High-angle Rear Delt Row) ใช้ดัมเบลน้ำหนักเบา หมุนนิ้วโป้งชี้ออกเล็กน้อยเพื่อลดความเสี่ยงไหล่ขัด'
+          'ล็อคสะโพก (Pelvic Lock) + ล็อคสะบักให้นิ่ง หมุนที่ข้อต่อหัวไหล่ ลากบาร์โค้งเข้าหาสะโพก/ท้องน้อยในช่วง 90°→0° หยุดศอกที่แนวลำตัว',
+          'กางศอก 45° ดึงเข้าชายโครง/อกล่าง บีบสะบักเข้าหากัน',
+          'กางศอก 90° ดึงขึ้นหาอกช่วงล่าง บีบสะบักค้าง 1 วิ อย่ายักไหล่',
+          'กางศอกเฉียงขึ้น 120° ใช้ดัมเบลน้ำหนักเบา หมุนนิ้วโป้งชี้ออกเล็กน้อยกันไหล่ขัด'
         ][k],
-        warn:(bb&&d>=105)?'⚠️ <b>ข้อควรระวังมุม 120° กับบาร์เบล:</b> มือถูกล็อกทำให้หมุนไหล่เข้าในได้ง่าย เสี่ยงไหล่ขัด (Impingement) และคานติดช่วงคอ แนะนำให้เปลี่ยนเป็น <b>ดัมเบลน้ำหนักเบา</b> หรือเคเบิลแทน':((bb&&d<30)?'💡 <b>ทิปบาร์เบลที่ 0° ศอกแนบตัว:</b> ถ้าจับคว่ำมือแล้วศอกเผลอกางออก ลองกดสลับเป็น <b>หงายมือ (Supinated)</b> ด้านบน จะช่วยหมุนไหล่เปิดและล็อกศอกแนบตัวเน้นปีกได้ง่ายขึ้นมาก':'')
+        warn:(bb&&d>=105)?'⚠️ <b>ข้อควรระวังมุม 120° กับบาร์เบล:</b> เสี่ยงไหล่ขัด (Impingement) แนะนำใช้ <b>ดัมเบลน้ำหนักเบา</b>':((bb&&d<30)?'💡 <b>ทิปบาร์เบลโหมดปีก (0°):</b> ถ้าจับคว่ำมือแล้วศอกเผลอกางออก ลองกดสลับเป็น <b>หงายมือ (Supinated)</b> ด้านบน จะช่วยหมุนไหล่เปิดและล็อกศอก+สะบักเน้นปีกได้ง่ายขึ้นมาก':'')
       };
     }
   },
@@ -2499,26 +2758,26 @@ const WORKOUT_PLAN={
       items:[
         {
           id:'d2_row0',cat:'back',ex:'row',deg:0,defW:10,defR:'10-15',maxR:15,restSec:90,
-          name:'ยืนโน้ม 45° · Bent-Over Row (ศอกแนบตัว)',
-          angle:'0° · ศอกแนบตัว',
-          angleBB:'0° · ศอกแนบตัว · หงายมือ (Supinated)',
+          name:'ยืนโน้ม 55° · Bent-Over Row (ปีก · ล็อคสะบัก)',
+          angle:'0° · ศอกแนบตัว · 90°→0°',
+          angleBB:'0° · ล็อคสะบัก · หงายมือ (Supinated)',
           bbGrip:'sup',
           target:'ปีก (Lats)',
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 90 วิ',eq:'ดัมเบล / บาร์เบล',
           eqRec:'ดัมเบล',
           eqTip:'💡 แนะนำ <b>ดัมเบล</b> — ดึงศอกเฉียดข้างสะโพกได้ลึกไม่ติดหน้าท้อง โดนปีก (Lats) เต็มช่วง (บาร์เบลโหลดหนักรวมได้ดี แต่คานชนลำตัวก่อนดึงสุด)',
-          eqTipBB:'💡 <b>บาร์เบล 0° · แนะนำจับหงายมือ (Supinated):</b> จับกว้างเท่าไหล่ หงายมือจะช่วยหมุนไหล่เปิดและล็อกศอกแนบตัว 0° อัตโนมัติ ดึงโค้งเข้าท้องน้อย/สะดือ เน้น <b>ปีก (Lats)</b> + หน้าแขน (Biceps) ช่วยโหลดได้หนักขึ้น · คุมลงช้าห้ามกระตุกแขนสุด (ถนอมข้อมือ ข้อศอกด้านใน และเอ็น Biceps · หน้าแขนและหลังล่างจะล้าล่วงหน้าก่อนท่าถัดไป)',
-          cue:'ดึงลงหาสะโพก ศอกเฉียดลำตัวถึงแนวหลังแล้วบีบค้าง (ไม่เหวี่ยงศอกเลยแนว) → เน้นปีก (Lats) เต็มๆ'
+          eqTipBB:'💡 <b>บาร์เบล 0° · แนะนำจับหงายมือ (Supinated):</b> ล็อคสะโพก + ล็อคสะบักให้นิ่ง จับกว้างเท่าไหล่ หงายมือช่วยล็อกศอกแนบตัว 0° ลากโค้งเข้าท้องน้อย/สะโพกในช่วง <b>90°→0°</b> ไม่ปล่อยเลย 90° ไปด้านหน้า · คุมลงช้าห้ามกระตุกแขนสุด (ถนอมข้อมือ ข้อศอกด้านใน และเอ็น Biceps)',
+          cue:'ล็อคสะโพก (Pelvic Lock) + ล็อคสะบักให้นิ่ง หมุนที่ข้อไหล่ ลากโค้งเข้าสะโพก/ท้องน้อย ระยะ 90°→0° (ไม่ปล่อยเลย 90° และหยุดศอกระดับแนวลำตัว)'
         },
         {
           id:'d2_row90',cat:'back',ex:'row',deg:90,defW:8,defR:'10-15',maxR:15,restSec:90,
-          name:'ยืนโน้ม 45° · Bent-Over Row (ศอกกางออกข้าง)',
-          angle:'90° · ศอกกางออกข้าง',
+          name:'ยืนโน้ม 55° · Bent-Over Row (หลังบน · บีบสะบัก)',
+          angle:'45°–90° · บีบสะบัก · พ้นแนว',
           target:'หลังบน + ไหล่หลัง',
           sets:'3 เซต × 10–15 ครั้ง',rest:'พัก 90 วิ',eq:'ดัมเบล / บาร์เบล',
           eqRec:'บาร์เบล',
-          eqTip:'💡 แนะนำ <b>บาร์เบล (จับกว้าง)</b> — คานช่วยล็อกแนวศอกกาง 90° ซ้าย-ขวาสมมาตร บีบหลังบน+ไหล่หลังชัด (ดัมเบลเหมาะถ้าตึงข้อไหล่และอยากหมุนข้อมืออิสระ)',
-          cue:'ต้นแขนตั้งฉากลำตัว (90°) ดึงศอกถึงระดับแนวไหล่ (แรงบิด 100%) บีบสะบักค้าง 1 วิ ไม่เหวี่ยงศอกสูงเลยแนวหลัง'
+          eqTip:'💡 แนะนำ <b>บาร์เบล (จับกว้าง)</b> — คานช่วยล็อกแนวศอกกาง 45°–90° ซ้าย-ขวาสมมาตร บีบสะบักหลังบน+ไหล่หลังชัด (ดัมเบลเหมาะถ้าตึงข้อไหล่และอยากหมุนข้อมืออิสระ)',
+          cue:'ล็อคสะโพก กางศอก 45°–90° ดึงบาร์สูงขึ้นหาอกล่าง/ลิ้นปี่จนศอกพ้นแนวลำตัวไปด้านหลัง พร้อมบีบสะบักเข้าหากันค้าง 1 วิ (คุมไหล่ไม่ให้ห่อคว่ำ)'
         },
         {
           id:'d2_curl',cat:'arms',ex:'curl',deg:180,defW:8,defR:'10-15',maxR:15,restSec:75,
@@ -2577,14 +2836,15 @@ const WORKOUT_PLAN={
   ],
   coverage:[
     ['อกกลาง','กลุ่ม A · Bench 45° (3 เซต)'],['อกบน','กลุ่ม A · Scoop Fly 45° (3 เซต)'],
-    ['หลังแขน','กลุ่ม A · Triceps 30° (3 เซต)'],['ปีก (Lats)','กลุ่ม B · Row 45° มุม 0° (3 เซต)'],
-    ['หลังบน + ไหล่หลัง','กลุ่ม B · Row 45° มุม 90° (3 เซต)'],['หน้าแขน','กลุ่ม B · Curl 180° (3 เซต)'],
+    ['หลังแขน','กลุ่ม A · Triceps 30° (3 เซต)'],['ปีก (Lats)','กลุ่ม B · Row 55° ปีก 0° ล็อคสะบัก (3 เซต)'],
+    ['หลังบน + ไหล่หลัง','กลุ่ม B · Row 55° หลังบน 45°–90° บีบสะบัก (3 เซต)'],['หน้าแขน','กลุ่ม B · Curl 180° (3 เซต)'],
     ['ไหล่หน้า + ข้าง','กลุ่ม C · Press 60° + Raise 30° (6 เซต)'],['สะพานคอ','กลุ่ม C · Shrug 0° (3 เซต)']
   ]
 };
 
 // State & Persistent Workout Log Store
-let curCat='back',curEx='row',bb=false,rowGrip='pro',deg=45,paused=false;
+let curCat='back',curEx='row',bb=true,rowGrip='pro',deg=0,paused=false;
+let rowMode='lats',rowStanding=false,curRowLean=55*Math.PI/180,rowManualScrub=false,rowPhase=.5,rowSpeed=1.0,rowAnimClock=0,lastFrameMs=0;
 let planFilter='today',fromPlan=false,returnCat='',learnLesson='table',learnRowId='r_30_90',learnTblFilter='all',learnRowHold=false,learnSagDir='flex',learnScapDeg=30,learnRuleDeg=90,learnRuleManual=false,learnShowRef=false,chkMove='fro_low',chkDir='grav',showSheetCfg=false,syncToast='',extraPanel='';
 let planCfg={mode:'6d',offset7d:0,overrideDate:'',overrideDay:'',sheetUrl:'',sheetKey:'',weightStep:1.25};
 let workoutLogs=[];
@@ -3475,10 +3735,10 @@ const CHECKLIST_MOVES=[
     id:'sag_back',
     lbl:'หน้า–หลัง (Sagittal) · ดึง/ดันแขนไปด้านหลัง (Extension)',
     muscles:'ปีก (Lats) + ไหล่หลัง (Rear Delt)',
-    grav:'แรงโน้มถ่วงดึงลงพื้น (เช่น โน้มตัว 45° Row) → หนักสุดตอนดึงศอกชิดลำตัวถึงแนวหลัง/สะโพก',
-    cable:'แรงดึงจากด้านหน้า/ด้านบน (เช่น Cable Pullover / Seated Row ศอกแนบตัว) → ตึงตั้งแต่ช่วงยืดด้านหน้าต่อเนื่องถึงตอนดึงสุด',
-    tip:'หุบศอกแนบลำตัว (0°) แล้วดึงเฉียดเข้าหาสะโพก จะโฟกัสปีก (Lats) เต็มๆ โดยไม่โดนหลังบนแย่งงาน',
-    jump:['back','row',0,'ดู 3D: Row ศอกแนบตัว (0° ปีก)']
+    grav:'แรงโน้มถ่วงดึงลงพื้น (เช่น โน้มตัว 55° Row) → ล็อคสะโพก+ล็อคสะบัก ลากโค้งเข้าหาสะโพก/ท้องน้อยช่วง 90°→0°',
+    cable:'แรงดึงจากด้านหน้า/ด้านบน (เช่น Cable Pullover / Seated Row ศอกแนบตัว) → ตึงตั้งแต่ช่วงยืด 90° ต่อเนื่องถึง 0°',
+    tip:'หุบศอกแนบลำตัว (0°) + ล็อคสะบักให้นิ่ง คุมระยะ 90°→0° (ไม่ปล่อยเลย 90° ไปด้านหน้า) จะโฟกัสปีกเต็มๆ ไม่โดนหลังบนแย่งงาน',
+    jump:['back','row',0,'ดู 3D: Row ปีก 0° (ล็อคสะบัก 90°→0°)']
   },
   {
     id:'fro_low',
@@ -3502,10 +3762,10 @@ const CHECKLIST_MOVES=[
     id:'tra_back',
     lbl:'แนวนอน (Transverse) · กวาดแขนขนานพื้นไปด้านหลัง',
     muscles:'ไหล่หลัง (Rear Delt) + หลังบน (Mid Traps & Rhomboids)',
-    grav:'โน้มตัวกางศอก 90°–120° (ดัมเบล/บาร์เบล) → ตึงสุดตอนดึงศอกขึ้นระดับแนวหัวไหล่พอดี',
+    grav:'โน้มตัว 55° กางศอก 45°–90° (บาร์เบล/ดัมเบล) → ดึงเข้าอกล่าง/ลิ้นปี่จนศอกพ้นแนวลำตัวพร้อมบีบสะบักเข้าหากัน',
     cable:'Reverse Pec Deck / Face Pull / Cable Rear Delt Fly → แรงตึงสม่ำเสมอตลอดแนวราบไม่ต้องเกร็งหลังล่างพยุงตัว',
-    tip:'กางศอก 90° เน้นหลังบน+ไหล่หลังสมดุล · กางสูง 120° (ดัมเบลเบา) โฟกัสไหล่หลัง+กล้ามหมุนไหล่ชัดขึ้น',
-    jump:['back','row',90,'ดู 3D: Row กางศอก 90° (หลังบน/ไหล่หลัง)']
+    tip:'กางศอก 45°–90° + บีบสะบัก = หลังบน+ไหล่หลังเต็มๆ · กางสูง 120° (ดัมเบลเบา) โฟกัสไหล่หลัง+กล้ามหมุนไหล่ชัดขึ้น',
+    jump:['back','row',90,'ดู 3D: Row หลังบน (บีบสะบัก · พ้นแนว)']
   }
 ];
 
@@ -3596,26 +3856,26 @@ const ANGLE_TABLE_ROWS=[
     exJump:['chest','upper_scoop',45,'ดูท่า Scoop Fly อกบน']
   },
   {
-    id:'r_sag_ext',group:'plane',pill:'ดึงหลัง 0° → หลังตัว',pillCls:'',sub:'แนวหน้า–หลัง (Extension)',
-    pose:'หุบศอกแนบข้างลำตัว (0°) แล้วดึงแขนย้อนไปด้านหลังหาสะโพกในแผ่นสีส้ม',
+    id:'r_sag_ext',group:'plane',pill:'ดึงหลัง 90° → 0°',pillCls:'',sub:'แนวหน้า–หลัง (ปีก · ล็อคสะบัก)',
+    pose:'หุบศอกแนบข้างลำตัว (0°) + ล็อคสะบักให้นิ่ง ลากแขนโค้งเข้าหาสะโพกในแผ่นสีส้ม',
     mainM:['ปีก (Lats)','ไหล่หลัง'],
     subM:['หลังแขนหัวยาว'],
-    when:'<b>ปีก (Lats)</b> ทำงานหลักตั้งแต่เริ่มดึงลงหาสะโพก + <b>ไหล่หลัง</b>ช่วยบีบช่วงปลาย',
-    stop:'<b>หยุดที่แนวลำตัว/สะโพก (100%)</b> ค้างบีบ 1 วิ ไม่เหวี่ยงศอกเลยแนวหลัง',
+    when:'<b>ปีก (Lats)</b> ออกแรงดีที่สุดช่วง <b>90° → 0°</b> เทียบลำตัว (เลย 90° ไปด้านหน้าแขนงัดปีกจะลดลง)',
+    stop:'<b>คุม ROM 90° → 0° + ล็อคสะบัก</b> หยุดศอกระดับแนวลำตัว ไม่ปล่อยบาร์เลย 90° ไปด้านหน้า',
     mode:'sag_back',range:[0,52],peakDeg:45,scap:0,
     cam:{yaw:.88,pitch:.28,r:4.35,ty:1.24,tz:-.08},
-    exJump:['back','row',0,'ดูท่า Row ปีก 0°']
+    exJump:['back','row',0,'ดูท่า Row ปีก 0° (ล็อคสะบัก)']
   },
   {
-    id:'r_tra_ext',group:'plane',pill:'แนวนอน 90°–120°',pillCls:'tra',sub:'แนวนอน (Transverse Plane)',
-    pose:'ยกแขนขนานพื้นระดับไหล่ (แผ่นสีฟ้า) แล้วกวาดเปิดออกไปด้านหลัง',
-    mainM:['ไหล่หลัง','หลังบน (Mid Traps/Rhomboids)'],
+    id:'r_tra_ext',group:'plane',pill:'แนวนอน 45°–120°',pillCls:'tra',sub:'แนวนอน (หลังบน · บีบสะบัก)',
+    pose:'กางศอกออกข้าง 45°–90° แล้วดึงศอกพ้นแนวลำตัวไปด้านหลังพร้อมบีบสะบักเข้าหากัน',
+    mainM:['หลังบน (Mid Traps/Rhomboids)','ไหล่หลัง'],
     subM:['กล้ามหมุนไหล่'],
-    when:'<b>ไหล่หลัง + หลังบน</b> ทำงานเต็มพิกัดตลอดแนวราบ (ยิ่งกางศอกกว้างยิ่งหนีปีกมาหาหลังบน)',
-    stop:'กาง <b>90°</b> = สมดุลหลังบน+ไหล่หลัง · กาง <b>120°</b> = โฟกัสไหล่หลัง (ใช้ดัมเบลเบา)',
+    when:'หมุนที่<b>ข้อต่อสะบัก</b> — ดึงศอกพ้นแนวลำตัวพร้อมบีบสะบักเข้าหากันจะย้ายแรงจากปีกมาลงหลังบน+ไหล่หลังเต็มๆ',
+    stop:'กาง <b>45°–90°</b> + บีบสะบัก = หลังบนเต็ม · กาง <b>120°</b> = ไหล่หลัง (ใช้ดัมเบลเบา)',
     mode:'tra_back',range:[0,90],peakDeg:90,scap:0,
     cam:{yaw:.56,pitch:.66,r:4.45,ty:1.36,tz:-.05},
-    exJump:['back','row',90,'ดูท่า Row กางศอก 90°']
+    exJump:['back','row',90,'ดูท่า Row หลังบน (บีบสะบัก)']
   }
 ];
 
@@ -4555,8 +4815,8 @@ function jumpFromPlan(catId,exId,targetDeg,wantBB,optGrip){
   fromPlan=true;
   returnCat='plan';
   selectCategory(catId,exId,targetDeg);
-  if(wantBB&&EXERCISES[curEx]&&EXERCISES[curEx].hasBB){
-    bb=true;
+  if(EXERCISES[curEx]&&EXERCISES[curEx].hasBB){
+    bb=!!wantBB;
     if(optGrip==='sup'||optGrip==='pro')rowGrip=optGrip;
     updateEquipmentUI();
   }
@@ -4572,6 +4832,8 @@ function selectCategory(catId,optExId,optDeg){
   if(cat.isPlan){
     fromPlan=false;returnCat='';
     learnGroup.visible=false;
+    pelvicLockRing.visible=false;
+    rowBio3D.visible=false;
     $('#backPlanBtn').classList.add('hidden');
     $('#studioMain').classList.add('hidden');
     $('#learnView').classList.add('hidden');
@@ -4584,6 +4846,8 @@ function selectCategory(catId,optExId,optDeg){
   if(cat.isLearn){
     fromPlan=false;returnCat='';
     paused=false;
+    pelvicLockRing.visible=false;
+    rowBio3D.visible=false;
     $('#backPlanBtn').classList.add('hidden');
     $('#studioMain').classList.add('hidden');
     $('#planView').classList.add('hidden');
@@ -4623,6 +4887,62 @@ function selectCategory(catId,optExId,optDeg){
   }
   selectExercise(optExId||cat.exercises[0],optDeg);
   requestAnimationFrame(size);
+}
+
+function syncRowBioUI(){
+  const isRow=(curEx==='row');
+  const bioEl=$('#rowBio'),keyEl=$('#rowKeyCard'),alertEl=$('#rowOverAlert');
+  if(bioEl)bioEl.classList.toggle('hidden',!isRow);
+  if(keyEl)keyEl.classList.toggle('hidden',!isRow);
+  if(!isRow){
+    if(alertEl)alertEl.classList.add('hidden');
+    pelvicLockRing.visible=false;
+    rowBio3D.visible=false;
+    return;
+  }
+  pelvicLockRing.visible=true;
+  rowBio3D.visible=true;
+  const m=ROW_MODES[rowMode]||ROW_MODES.lats;
+  document.querySelectorAll('#rowModes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rm===rowMode));
+  const pBtn=$('#btnRowPosture');
+  if(pBtn){
+    pBtn.setAttribute('aria-pressed',String(rowStanding));
+    pBtn.textContent=rowStanding?'📐 กำลังยืนตรง 0° (คลิกกลับก้มตัว 55°)':'📐 พิสูจน์มุม: ก้มตัว 55° ↔ ยืนตรง 0°';
+  }
+  const sBtn=$('#btnRowSpd');
+  if(sBtn)sBtn.textContent=rowSpeed.toFixed(1)+'x';
+  $('#tqStop').innerHTML=m.tqStop;
+  if(keyEl){
+    keyEl.innerHTML=`<div><b>• จุดหมุน:</b> ${m.pivot}</div><div><b>• แนวบาร์:</b> ${m.bar}</div><div><b>• ระยะ ROM:</b> ${m.rom}</div>`;
+  }
+  // 3D pivot rings & protractor sector emphasis per mode
+  const isUB=(rowMode==='upperback');
+  const isOS=(rowMode==='overstretch');
+  rowPivotShoulders.forEach(r=>r.visible=!isUB);
+  rowPivotScapulae.forEach(r=>r.visible=isUB);
+  rowSecGreen.material.opacity=isUB?.07:(isOS?.16:.24);
+  rowSecRed.visible=!isUB;
+  rowSecRed.material.opacity=isOS?.38:.13;
+  rowSecAmber.visible=isUB;
+  rowLine90.visible=!isUB;
+  row90Lbl.visible=!isUB;
+  if(!isOS&&alertEl)alertEl.classList.add('hidden');
+}
+
+function setRowMode(mode){
+  rowMode=mode;
+  if(mode==='lats'||mode==='overstretch'){
+    deg=0;
+  }else if(mode==='upperback'){
+    if(deg<35)deg=45;
+    if(bb&&rowGrip==='sup')rowGrip='pro';
+  }
+  if(mode==='overstretch'){
+    rowManualScrub=false;
+    paused=false;
+  }
+  syncPauseBtn();
+  updateEquipmentUI();
 }
 
 function updateEquipmentUI(){
@@ -4665,7 +4985,7 @@ function updateEquipmentUI(){
         eqCmp.querySelectorAll('.cmp-tab').forEach(btn=>{
           btn.onclick=()=>{
             rowGrip=btn.dataset.grip;
-            if(rowGrip==='sup'&&deg>=70)deg=0;
+            if(rowGrip==='sup'&&deg>=70){deg=0;rowMode='lats';}
             updateEquipmentUI();
           };
         });
@@ -4677,14 +4997,20 @@ function updateEquipmentUI(){
     }
   }
   if(ex.hasGrip&&bb){
-    $('#badge').textContent=ex.badge+(rowGrip==='sup'?' · บาร์เบล (หงายมือ)':' · บาร์เบล (คว่ำมือ)');
-    $('#hint').textContent='ลากหมุนดูได้ 360° · จุดทอง = นิ้วโป้ง (เข้าใน = คว่ำมือ · ออกนอก = หงายมือ) · ลูกศรแดง = แรง g';
+    const mTag=rowMode==='overstretch'?' · โซนแดง >90°':(rowMode==='upperback'?' · หลังบน (บีบสะบัก)':' · ปีก (ล็อคสะบัก)');
+    $('#badge').textContent=ex.badge+(rowGrip==='sup'?' · บาร์เบลหงายมือ':' · บาร์เบล')+mTag;
+    $('#hint').textContent='ลากหมุนดูได้ 360° · วงแหวนฟ้า = ล็อคสะโพก · กด "หลัง" ดูสะบัก · ลูกศรแดง = แรง g';
+  }else if(curEx==='row'){
+    const mTag=rowMode==='overstretch'?' · โซนแดง >90°':(rowMode==='upperback'?' · หลังบน (บีบสะบัก)':' · ปีก (ล็อคสะบัก)');
+    $('#badge').textContent=ex.badge+' · ดัมเบล'+mTag;
+    $('#hint').textContent='ลากหมุนดูได้ 360° · วงแหวนฟ้า = ล็อคสะโพก · กด "หลัง" ดูสะบัก · ลูกศรแดง = แรง g';
   }else{
     $('#badge').textContent=ex.badge;
     $('#hint').textContent='ลากหมุนดูได้ 360° · เส้นส้ม = แนวมุม · ลูกศรแดง = แรง g';
   }
   syncGearVisibility();
-  updateAngle(deg);
+  syncRowBioUI();
+  updateAngle(deg,true);
 }
 
 function syncGearVisibility(){
@@ -4716,7 +5042,10 @@ function clearCamActive(){
 function selectExercise(exId,optDeg){
   curEx=exId;
   const ex=EXERCISES[exId];
-  paused=false;bb=false;rowGrip='pro';
+  const startDeg=(optDeg!==undefined&&optDeg!==null)?+optDeg:ex.def;
+  paused=false;bb=(exId==='row');rowGrip='pro';
+  rowStanding=false;rowManualScrub=false;curRowLean=55*Math.PI/180;
+  rowMode=(exId==='row'&&startDeg>=30)?'upperback':'lats';
   syncPauseBtn();
   clearCamActive();
   document.querySelectorAll('#exTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ex===exId));
@@ -4751,7 +5080,6 @@ function selectExercise(exId,optDeg){
   $('#sliderLbl').textContent=ex.sliderLbl;
 
   // Slider & Angle Tabs
-  const startDeg=(optDeg!==undefined&&optDeg!==null)?+optDeg:ex.def;
   const sl=$('#a');
   sl.min=ex.min;sl.max=ex.max;sl.step=ex.step;sl.value=startDeg;
   const atWrap=$('#angTabs');atWrap.innerHTML='';
@@ -4788,9 +5116,18 @@ function selectExercise(exId,optDeg){
   updateEquipmentUI();
 }
 
-function updateAngle(d){
+function updateAngle(d,fromMode){
   deg=+d;
   const ex=EXERCISES[curEx];
+  if(curEx==='row'&&!fromMode){
+    if(deg>=30&&rowMode!=='upperback'){
+      rowMode='upperback';
+      syncRowBioUI();
+    }else if(deg<30&&rowMode==='upperback'){
+      rowMode='lats';
+      syncRowBioUI();
+    }
+  }
   const sl=$('#a');
   sl.value=deg;
   const pct=ex.max>ex.min?((deg-ex.min)/(ex.max-ex.min)*100):0;
@@ -4801,7 +5138,7 @@ function updateAngle(d){
   const bars=$('#bars');
   const tierKeys=['low','mid','high'];
   ex.muscles.forEach(([mId,vals,customLbl],idx)=>{
-    const effVals=ex.muscleVals?ex.muscleVals(mId,vals,bb,rowGrip):vals;
+    const effVals=ex.muscleVals?ex.muscleVals(mId,vals,bb,rowGrip,rowMode):vals;
     const l=interp(ex.xs,effVals,deg);
     const tier=l>=2.5?2:l>=1.5?1:0;
     const col=HC[tier];
@@ -4811,7 +5148,7 @@ function updateAngle(d){
       const txtEl=row.querySelector('.m-txt');
       if(txtEl){
         const baseLbl=customLbl||MUSCLE_DEFS[mId].name;
-        txtEl.textContent=ex.muscleLbl?ex.muscleLbl(mId,baseLbl,bb,rowGrip):baseLbl;
+        txtEl.textContent=ex.muscleLbl?ex.muscleLbl(mId,baseLbl,bb,rowGrip,rowMode):baseLbl;
       }
       const u=row.querySelector('u');
       u.style.width=(l/3*100)+'%';
@@ -4823,7 +5160,7 @@ function updateAngle(d){
   });
 
   // Update text, tips, warning, active preset tab
-  const info=ex.info(deg,bb,rowGrip);
+  const info=ex.info(deg,bb,rowGrip,rowMode);
   $('#t').textContent=info.t;
   $('#tip').textContent=info.tip;
   const wb=$('#warnBox');
@@ -4845,10 +5182,30 @@ function updateAngle(d){
 $('#eqD').onclick=()=>{bb=false;updateEquipmentUI();};
 $('#eqB').onclick=()=>{bb=true;updateEquipmentUI();};
 $('#gripPro').onclick=()=>{rowGrip='pro';updateEquipmentUI();};
-$('#gripSup').onclick=()=>{rowGrip='sup';updateEquipmentUI();};
+$('#gripSup').onclick=()=>{rowGrip='sup';if(curEx==='row'&&deg>=70){deg=0;rowMode='lats';}updateEquipmentUI();};
+document.querySelectorAll('#rowModes button').forEach(btn=>{
+  btn.onclick=()=>setRowMode(btn.dataset.rm);
+});
+$('#btnRowPosture').onclick=()=>{
+  rowStanding=!rowStanding;
+  syncRowBioUI();
+};
+$('#rowScrub').oninput=e=>{
+  const val=+e.target.value;
+  e.target.style.setProperty('--fill',val+'%');
+  rowManualScrub=true;
+  rowPhase=1-(val/100);
+  paused=true;
+  syncPauseBtn();
+};
+$('#btnRowSpd').onclick=()=>{
+  rowSpeed=(rowSpeed===1.0)?.5:1.0;
+  syncRowBioUI();
+};
 $('#a').oninput=e=>updateAngle(e.target.value);
 $('#btnPause').onclick=()=>{
   paused=!paused;
+  if(!paused&&curEx==='row')rowManualScrub=false;
   if(!paused&&curCat==='learn'&&learnLesson==='rule90')learnRuleManual=false;
   if(!paused&&curCat==='learn'&&learnLesson==='table'){
     learnRowHold=false;
@@ -4989,13 +5346,47 @@ R.setAnimationLoop(ms=>{
     return;
   }
 
+  const dt=lastFrameMs?Math.min(.05,(ms-lastFrameMs)/1000):0;
+  lastFrameMs=ms;
+
   const ex=EXERCISES[curEx];
   const speed=(curEx==='shrug')?780:920;
-  const t=paused?ex.pauseT:(1-Math.cos(ms/speed))/2;
+  let t;
+  if(curEx==='row'){
+    if(rowManualScrub){
+      t=rowPhase;
+    }else if(paused){
+      t=(rowMode==='overstretch')?0:ex.pauseT;
+      rowPhase=t;
+    }else{
+      rowAnimClock+=dt*rowSpeed;
+      t=(1-Math.cos(rowAnimClock*1.12))/2;
+      rowPhase=t;
+    }
+    const scEl=$('#rowScrub');
+    if(scEl&&!rowManualScrub){
+      const sv=Math.round((1-t)*100);
+      if(+scEl.value!==sv){scEl.value=sv;scEl.style.setProperty('--fill',sv+'%');}
+    }
+  }else{
+    t=paused?ex.pauseT:(1-Math.cos(ms/speed))/2;
+  }
   const q=deg*Math.PI/180;
 
-  // Set base body posture
-  if(curEx==='row')setBodyPose('stand',Math.PI/4);
+  // Set base body posture (Row smoothly lerps between 55° Bent-Over and 0° Upright Posture Proof!)
+  if(curEx==='row'){
+    const targetLean=rowStanding?0:(55*Math.PI/180);
+    curRowLean+=(targetLean-curRowLean)*.14;
+    setBodyPose('stand',curRowLean);
+    const scapRet=(rowMode==='upperback')?t:0;
+    rowScapulae.forEach((scItem,idx)=>{
+      const sd=scItem.side;
+      scItem.mesh.position.x=sd*(.168-.048*scapRet);
+      scItem.mesh.position.z=-.205-.016*scapRet;
+      scItem.mesh.rotation.y=sd*(-.14-.26*scapRet);
+      if(rowPivotScapulae[idx])rowPivotScapulae[idx].position.x=sd*(.168-.045*scapRet);
+    });
+  }
   else if(curEx==='shrug')setBodyPose('stand',q);
   else if(curEx==='bench')setBodyPose('supine',0);
   else if(curEx==='upper_floor')setBodyPose('floor',0);
@@ -5015,9 +5406,10 @@ R.setAnimationLoop(ms=>{
     });
   }
 
-  let tq=0;
+  let tq=0,rowArmDeg=45;
   const armStates=[];
   let barY=0,barZ=0,sharedPos=new T.Vector3(),sharedAxis=new T.Vector3(1,0,0);
+  const fGrav55=v([0,-Math.cos(55*Math.PI/180),Math.sin(55*Math.PI/180)]);
 
   // Compute Left (-1) and Right (+1) Arm Kinematics per Exercise
   for(let ai=0;ai<2;ai++){
@@ -5025,30 +5417,82 @@ R.setAnimationLoop(ms=>{
     let s,e,h,dbAxis=v([0,0,1]),antHint=v([0,0,1]);
 
     if(curEx==='row'){
-      s=G.localToWorld(v([x*.40,.65,0]));
-      const d0=v([x*.06,-1,0]).normalize();
-      const d1=v([x*Math.sin(q),-Math.cos(q),-.55]).normalize().applyQuaternion(G.quaternion);
-      // Cap elbow height cleanly at horizontal/torso peak so 90°/120° never swing past peak torque
-      if(d1.y>.04){d1.y=.04;d1.normalize();}
-      const d=d0.lerp(d1,t).normalize();
-      e=s.clone().addScaledVector(d,.50);
-      h=e.clone().add(v([0,-.46,0]));
+      let sLoc,uLoc,fLoc;
+      if(rowMode==='upperback'){
+        // Scapulothoracic retraction + elbow pulls past torso line (-Z) into lower chest/sternum
+        sLoc=v([x*(.40-.025*t),.65,.04*(1-t)-.05*t]);
+        const u0=v([x*(.08+.12*Math.sin(Math.min(q,Math.PI/2))),-Math.cos(78*Math.PI/180),Math.sin(78*Math.PI/180)]).normalize();
+        const u1=v([x*Math.sin(q),-Math.cos(q)*.75,-.34]).normalize();
+        uLoc=u0.lerp(u1,t).normalize();
+        const fTop=v([0,-.18,.984]).normalize();
+        fLoc=fGrav55.clone().lerp(fTop,t).normalize();
+      }else if(rowMode==='overstretch'){
+        // Overstretch Red Zone: 122° -> 6° relative to torso (visibly passes 90° line!)
+        sLoc=v([x*.40,.65,0]);
+        const flex=(122*(1-t)+6*t)*Math.PI/180;
+        uLoc=v([x*.04,-Math.cos(flex),Math.sin(flex)]).normalize();
+        const fBot=uLoc.clone().multiplyScalar(.62).addScaledVector(fGrav55,.38).normalize();
+        const fTop=v([0,-.30,.954]).normalize();
+        fLoc=fBot.lerp(fTop,t).normalize();
+      }else{
+        // Lats 0°-90° Optimal ROM: locked scapula, sweeps 88° -> 0° cleanly into hip/lower abs
+        sLoc=v([x*.40,.65,0]);
+        const flex=(88*(1-t)+0*t)*Math.PI/180;
+        uLoc=v([x*.04,-Math.cos(flex),Math.sin(flex)]).normalize();
+        const fTop=v([0,-.30,.954]).normalize();
+        fLoc=fGrav55.clone().lerp(fTop,t).normalize();
+      }
+      const eLoc=sLoc.clone().addScaledVector(uLoc,.50);
+      const hLoc=eLoc.clone().addScaledVector(fLoc,.46);
       if(bb){
         const isSup=(rowGrip==='sup');
-        const gripX=.42+(isSup?.24:.35)*Math.sin(Math.min(q,Math.PI/2));
-        h.x=x*gripX;
+        const gripX=.42+(isSup?.20:.34)*Math.sin(Math.min(q,Math.PI/2));
+        hLoc.x=x*gripX;
         if(isSup){
-          const sweep=.045*t*Math.cos(Math.min(q,Math.PI/2));
-          h.z-=sweep;
-          h.y=e.y-Math.sqrt(Math.max(.04,.46*.46-sweep*sweep));
+          const sweep=.04*t*Math.cos(Math.min(q,Math.PI/2));
+          hLoc.y-=sweep*.45;
+          hLoc.z-=sweep*.55;
         }
-        barY=h.y;barZ=h.z;
-        // Golden thumb marker: inward (-x) for Pronated vs outward (+x) for Supinated
-        a.thumb.position.copy(h).add(v([x*(isSup?.078:-.078),.018,isSup?.028:-.022]));
       }
-      dbAxis=v([Math.sin(q)*.65,0,Math.cos(q)*.75+.25]);
+      s=G.localToWorld(sLoc.clone());
+      e=G.localToWorld(eLoc.clone());
+      h=G.localToWorld(hLoc.clone());
+      if(bb){
+        const isSup=(rowGrip==='sup');
+        barY=h.y;barZ=h.z;
+        const thOff=v([x*(isSup?.078:-.078),.018,isSup?.028:-.022]).applyQuaternion(G.quaternion);
+        a.thumb.position.copy(h).add(thOff);
+      }
+      if(ai===1){
+        rowArmDeg=rowMode==='upperback'
+          ?Math.round(Math.atan2(uLoc.z,Math.hypot(uLoc.x,uLoc.y))*180/Math.PI)
+          :Math.round(Math.atan2(uLoc.z,-uLoc.y)*180/Math.PI);
+        const rayRad=rowArmDeg*Math.PI/180;
+        const rPos=rowArmRay.geometry.attributes.position;
+        rPos.setXYZ(1,0,-Math.cos(rayRad)*.56,Math.sin(rayRad)*.56);
+        rPos.needsUpdate=true;
+        const isOver=(rowArmDeg>90);
+        const rayCol=isOver?0xff4d4f:(rowMode==='upperback'?0xfbbf24:0x34d399);
+        rowArmRayMat.color.setHex(rayCol);
+        rowPivotShoulderMat.color.setHex(isOver?0xff4d4f:0x34d399);
+        const angEl=$('#rowArmAng'),alEl=$('#rowOverAlert');
+        if(angEl){
+          const txt=isOver?`แขนเทียบตัว: ${rowArmDeg}° ⚠️`:(rowArmDeg<0?`ศอกพ้นลำตัว: ${rowArmDeg}° 🔥`:`แขนเทียบตัว: ${rowArmDeg}°`);
+          if(angEl.textContent!==txt)angEl.textContent=txt;
+          const cls='row-ang-pill'+(isOver?' warn-red':(rowArmDeg<0||rowMode==='upperback'?' warn-amb':''));
+          if(angEl.className!==cls)angEl.className=cls;
+        }
+        if(alEl){
+          alEl.classList.toggle('hidden',!isOver);
+          if(isOver){
+            const msg=`⚠️ ยืดเกิน 90° (ตอนนี้ ${rowArmDeg}°) = เลยระยะออกแรงดีที่สุดของปีก (แขนงัด/Length-Tension ลดลง)`;
+            if(alEl.textContent!==msg)alEl.textContent=msg;
+          }
+        }
+      }
+      dbAxis=v([Math.sin(q)*.65,0,Math.cos(q)*.75+.25]).applyQuaternion(G.quaternion);
       antHint=v([0,-.3,1]).applyQuaternion(G.quaternion);
-      tq=Math.min(1,Math.hypot(h.x-s.x,h.z-s.z)/.50);
+      tq=Math.min(1,Math.hypot(h.x-s.x,h.z-s.z)/.58);
     }
     else if(curEx==='shrug'){
       const elevY=.13*t,pinchX=-.022*t,retZ=-.045*t*(.35+.65*Math.sin(q));
@@ -5271,10 +5715,14 @@ R.setAnimationLoop(ms=>{
   // Update 3D Angle Guide per Exercise (right arm = armStates[1], x = +1)
   const rArm=armStates[1];
   if(curEx==='row'){
-    const orig=G.localToWorld(v([.40,.65,0]));
-    const ax0=v([0,-1,0]).applyQuaternion(G.quaternion);
-    const ax1=v([1,0,0]).applyQuaternion(G.quaternion);
-    drawSectorWorld(orig,ax0,ax1,q,.35,deg+'°',.52);
+    if(deg>=15){
+      const orig=G.localToWorld(v([.40,.65,0]));
+      const ax0=v([0,-1,0]).applyQuaternion(G.quaternion);
+      const ax1=v([1,0,0]).applyQuaternion(G.quaternion);
+      drawSectorWorld(orig,ax0,ax1,q,.35,'ศอก '+deg+'°',.50);
+    }else{
+      guideGroup.visible=false;
+    }
   }else if(curEx==='shrug'){
     // Show vertical elevation arrow next to right shoulder + lean angle arc at hip
     shrugPullArrow.visible=true;
@@ -5347,12 +5795,16 @@ R.setAnimationLoop(ms=>{
     if(t>=.88){pTxt='แรงบิดสูงสุด 100% · หยุดระดับไหปลาร้า (บีบอกบน)';pCls='peak';}
     else if(t<=.15){pTxt='จุดเริ่มข้างสะโพก (หงายฝ่ามือ)';pCls='mid';}
   }else if(curEx==='row'){
-    if(bb&&rowGrip==='sup'){
-      if(t>=.88){pTxt='แรงบิดสูงสุด ~100% · คานแตะท้องน้อย (บีบปีกค้าง 1 วิ)';pCls='peak';}
-      else if(t<=.15){pTxt='ยืดปีกลงช้า (หยุดก่อนกระตุกแขนสุด ถนอมเอ็น Biceps)';pCls='stretch';}
+    if(rowArmDeg>90){
+      pTxt=`⚠️ โซนแดง (${rowArmDeg}°) · ยืดเกิน 90° เลยช่วงแขนงัดดีที่สุดของปีก`;pCls='peak';
+    }else if(rowMode==='upperback'){
+      if(t>=.85){pTxt='ศอกพ้นแนวลำตัว + บีบสะบักสุด (โดนหลังบนเต็มๆ)';pCls='squeeze';}
+      else if(t<=.15){pTxt='เปิดสะบักยืดหลังบนลงช้า (Protraction)';pCls='stretch';}
+      else{pTxt='ดึงเข้าอกล่าง/ลิ้นปี่ (หมุนข้อต่อสะบัก)';pCls='mid';}
     }else{
-      if(t>=.88){pTxt='แรงบิดสูงสุด ~100% · หยุดแนวลำตัวบีบสะบัก';pCls='peak';}
-      else if(t<=.15){pTxt='ยืดหลัง/สะบักลงสุด (Stretch)';pCls='stretch';}
+      if(t>=.88){pTxt=bb&&rowGrip==='sup'?'0° สุดระยะปีก · คานแตะท้องน้อย (ล็อคสะบัก · บีบปีก)':'0° สุดระยะปีก · หยุดแนวลำตัว (ล็อคสะบักให้นิ่ง)';pCls='stop';}
+      else if(t<=.15){pTxt='~90° ขอบระยะยืดปีก (ไม่ปล่อยบาร์เลย 90° ไปด้านหน้า)';pCls='stretch';}
+      else{pTxt='ช่วงทองปีก 90° → 0° (หมุนเฉพาะข้อหัวไหล่)';pCls='mid';}
     }
   }else if(curEx==='shrug'){
     if(t>=.86){pTxt='จุดบีบสะพานคอสูงสุด (ค้าง 1 วิ · ไม่หมุนไหล่)';pCls='peak';}
