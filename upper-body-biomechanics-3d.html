@@ -2865,6 +2865,7 @@ if(typeof window.__BIO3D_SHEET_CFG__==='object'&&window.__BIO3D_SHEET_CFG__){
   const sc=window.__BIO3D_SHEET_CFG__;
   if(sc.url)planCfg.sheetUrl=String(sc.url).trim();
   if(sc.key!==undefined&&sc.key!==null&&String(sc.key).trim())planCfg.sheetKey=String(sc.key).trim();
+  if(sc.error)syncToast=`⚠️ ${String(sc.error).trim()}`;
   if(Array.isArray(sc.logs)&&sc.logs.length){
     const byKey=new Map();
     for(const r of workoutLogs){
@@ -3169,9 +3170,9 @@ async function pullFromSheet(){
     syncToast=`✅ ซิงก์ Google Sheets สำเร็จ (${rows.length} แถว, ใหม่ ${added}, อัปเดต ${updated}${pushTxt})`;
   }catch(_err){
     if(pushed>0){
-      syncToast=`☁️ ส่งข้อมูลใหม่ ${pushed} รายการขึ้น Sheets แล้ว (เบราว์เซอร์บล็อกการดึงกลับใน iframe — ดูประวัติครบในแท็บ 📈 สถิติ หรือรีเฟรชหน้า)`;
+      syncToast=`☁️ ส่งข้อมูลใหม่ ${pushed} รายการขึ้น Sheets แล้ว (เบราว์เซอร์บล็อกการดึงกลับใน iframe — รีเฟรชหน้าเพื่อดึงประวัติล่าสุดจาก Sheets)`;
     }else{
-      syncToast='⚠️ เบราว์เซอร์บล็อกการดึงข้อมูลจาก Apps Script ใน iframe (เช่น Brave Shield) — แต่การกด ⚡ จบ 3 เซต ยังส่งขึ้น Sheets ได้ หรือใช้แท็บ 📅 วันนี้เล่นอะไร / 📈 สถิติ แทนครับ';
+      syncToast='⚠️ เบราว์เซอร์บล็อกการดึงข้อมูลจาก Apps Script ใน iframe (เช่น Brave Shield) — แต่การกด ⚡ จบ 3 เซต ยังส่งขึ้น Sheets ได้ และรีเฟรชหน้าเพื่อดึงประวัติล่าสุดครับ';
     }
   }
   renderPlanView();
